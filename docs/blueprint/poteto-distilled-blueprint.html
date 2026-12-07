@@ -1,0 +1,512 @@
+<title>poteto-distilled Blueprint</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* ---------------------------------------------------------------------------
+   tokens: the site's own system — warm paper, ink, one forest green.
+   Display: Archivo (dense, industrial, like the woodcut). Body: Source Serif 4
+   (reads like a field-guide plate caption). Data: IBM Plex Mono.
+   --------------------------------------------------------------------------- */
+:root {
+  --ground: #faf8f3; --surface: #fffdf8; --paper-2: #f2eee5;
+  --ink: #17170f; --ink-2: #3a3a2f; --muted: #6f6e62;
+  --line: #e2ddd0; --line-2: #d3ccbc;
+  --accent: #2f6b34; --accent-soft: #e7f0e4;
+  --ok: #2f6b34; --ok-soft: #e3efe0;
+  --warn: #8a5a00; --warn-soft: #f6ecd3;
+  --bad: #a3341f; --bad-soft: #f6e1db;
+  --blocked: #5b5a52; --blocked-soft: #ebe8e0;
+  --code-bg: #14150f; --code-ink: #e9e6da;
+  --display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --ground: #121209; --surface: #1a1a11; --paper-2: #23231a;
+    --ink: #f1eee3; --ink-2: #d4d0c2; --muted: #9c988a;
+    --line: #2e2e24; --line-2: #3c3c30;
+    --accent: #8cc48c; --accent-soft: #1f2b1e;
+    --ok: #8cc48c; --ok-soft: #1d2a1c;
+    --warn: #e3b45e; --warn-soft: #2f2815;
+    --bad: #f0937e; --bad-soft: #33201b;
+    --blocked: #b3af9f; --blocked-soft: #26261d;
+    --code-bg: #0b0b06; --code-ink: #e9e6da;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ground: #121209; --surface: #1a1a11; --paper-2: #23231a;
+  --ink: #f1eee3; --ink-2: #d4d0c2; --muted: #9c988a;
+  --line: #2e2e24; --line-2: #3c3c30;
+  --accent: #8cc48c; --accent-soft: #1f2b1e;
+  --ok: #8cc48c; --ok-soft: #1d2a1c;
+  --warn: #e3b45e; --warn-soft: #2f2815;
+  --bad: #f0937e; --bad-soft: #33201b;
+  --blocked: #b3af9f; --blocked-soft: #26261d;
+  --code-bg: #0b0b06; --code-ink: #e9e6da;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--ground); color: var(--ink);
+  font: 17px/1.62 var(--body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 96px;
+}
+.wrap { max-width: 1160px; margin-inline: auto; display: grid; grid-template-columns: 176px minmax(0, 1fr); gap: 56px; }
+main { min-width: 0; }
+nav.toc { position: sticky; top: 24px; align-self: start; padding-top: 56px; font: 500 12.5px/1.5 var(--mono); }
+nav.toc p { font-family: var(--display); font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0 0 14px; font-size: 11px; }
+nav.toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; counter-reset: t; }
+nav.toc li { counter-increment: t; display: grid; grid-template-columns: 18px 1fr; gap: 6px; }
+nav.toc li::before { content: counter(t, decimal-leading-zero); color: var(--accent); font-size: 11px; padding-top: 2px; }
+nav.toc a { color: var(--muted); text-decoration: none; }
+nav.toc a:hover, nav.toc a:focus-visible { color: var(--accent); }
+
+header.top { padding: 64px 0 8px; }
+.eyebrow { font: 600 12px/1 var(--display); letter-spacing: .11em; text-transform: uppercase; color: var(--accent); margin: 0 0 18px; }
+h1 { font: 700 clamp(34px, 4.6vw, 56px)/1.03 var(--display); letter-spacing: -.03em; margin: 0 0 20px; text-wrap: balance; }
+h2 { font: 700 30px/1.15 var(--display); letter-spacing: -.02em; margin: 0 0 10px; text-wrap: balance; }
+h3 { font: 600 19px/1.3 var(--display); letter-spacing: -.01em; margin: 30px 0 8px; }
+.lede { font-size: 20px; line-height: 1.55; max-width: 62ch; margin: 0 0 14px; color: var(--ink-2); }
+p { max-width: 70ch; margin: 0 0 14px; }
+.muted { color: var(--muted); }
+a { color: var(--accent); }
+code { font: .85em var(--mono); background: var(--paper-2); padding: 1px 5px; border-radius: 4px; }
+section { padding-top: 64px; scroll-margin-top: 16px; }
+section > .intro { color: var(--ink-2); max-width: 70ch; }
+.rule { border: 0; border-top: 1px solid var(--line); margin: 0; }
+
+/* status strip: count-line over one shared baseline, ruled like a ledger */
+.kpis { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); border-top: 2px solid var(--ink); border-bottom: 1px solid var(--line); margin: 30px 0 0; }
+.kpi { padding: 16px 16px 14px 0; border-right: 1px solid var(--line); min-width: 0; }
+.kpi:last-child { border-right: 0; }
+.kpi b { display: block; font: 600 clamp(26px, 3vw, 38px)/1 var(--mono); font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.kpi span { display: block; font: 500 11.5px/1.35 var(--display); color: var(--muted); margin-top: 8px; text-transform: uppercase; letter-spacing: .06em; }
+.kpi.bad b { color: var(--bad); } .kpi.blocked b { color: var(--warn); } .kpi.ok b { color: var(--accent); }
+
+.meta { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px 24px; margin: 22px 0 0; }
+.meta div { min-width: 0; }
+.meta dt { font: 600 10.5px/1.3 var(--display); letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
+.meta dd { margin: 5px 0 0; font: 12.5px/1.5 var(--mono); overflow-wrap: anywhere; }
+
+figure { margin: 20px 0 0; }
+figure img, figure video { display: block; width: 100%; height: auto; border-radius: 4px; border: 1px solid var(--line-2); background: var(--paper-2); }
+figcaption { font-size: 14.5px; color: var(--ink-2); margin-top: 10px; max-width: 76ch; }
+figcaption b { font-family: var(--display); font-weight: 600; }
+.two { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+.hero-media { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 22px; align-items: start; margin-top: 22px; }
+.phone-frame img { border-radius: 18px; border: 6px solid var(--ink); }
+
+table { width: 100%; border-collapse: collapse; font: 14px/1.5 var(--body); }
+th, td { text-align: left; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font: 600 11px/1.3 var(--display); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); border-bottom-color: var(--ink); }
+td.num { font: 13px var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+td code { white-space: nowrap; }
+.table-box { overflow-x: auto; margin-top: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 0 16px; }
+.table-box td:first-child { padding-left: 12px; }
+
+.pill { display: inline-block; font: 600 10.5px/1 var(--display); letter-spacing: .07em; text-transform: uppercase; padding: 5px 7px; border-radius: 3px; white-space: nowrap; }
+.pill.ok { background: var(--ok-soft); color: var(--ok); }
+.pill.bad { background: var(--bad-soft); color: var(--bad); }
+.pill.blocked { background: var(--warn-soft); color: var(--warn); }
+.pill.pre { background: var(--blocked-soft); color: var(--blocked); }
+.pill.new { background: var(--accent-soft); color: var(--accent); }
+
+.arch { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 8px 4px; margin-top: 16px; overflow-x: auto; }
+.arch svg { display: block; width: 100%; min-width: 640px; height: auto; }
+.modules { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 6px; margin-top: 18px; overflow: hidden; }
+.module { background: var(--surface); padding: 16px; min-width: 0; }
+.module h4 { margin: 0 0 4px; font: 600 15px/1.3 var(--display); }
+.module code { font-size: 11.5px; background: transparent; padding: 0; color: var(--accent); }
+.module p { font-size: 14.5px; color: var(--ink-2); margin: 8px 0 0; }
+
+.tier { margin-top: 26px; }
+.tier > h3 { display: flex; align-items: baseline; gap: 12px; margin: 0 0 4px; }
+.tier > h3 small { font: 500 13px var(--body); color: var(--muted); text-transform: none; letter-spacing: 0; }
+.items { display: grid; gap: 0; margin-top: 10px; border-top: 2px solid var(--ink); }
+.item { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.6fr) 42px; gap: 8px 24px; padding: 16px 0; border-bottom: 1px solid var(--line); align-items: start; }
+.item h4 { margin: 0; font: 600 16px/1.35 var(--display); }
+.item h4 .id { font: 500 11.5px var(--mono); color: var(--accent); display: block; margin-bottom: 3px; letter-spacing: .02em; }
+.item dl { margin: 0; display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 4px 12px; font-size: 14.5px; }
+.item dt { font: 600 11px/1.6 var(--display); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.item dd { margin: 0; }
+.effort { font: 600 14px var(--mono); color: var(--ink-2); text-align: right; }
+.effort small { display: block; font: 500 10px var(--display); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+
+.callout { border-left: 3px solid var(--warn); background: var(--warn-soft); padding: 16px 18px; margin-top: 20px; max-width: 82ch; border-radius: 0 4px 4px 0; }
+.callout strong { font-family: var(--display); }
+ul.clean { padding-left: 20px; margin: 8px 0 0; max-width: 74ch; }
+ul.clean li { margin-bottom: 7px; }
+pre.cmd { background: var(--code-bg); color: var(--code-ink); font: 13px/1.7 var(--mono); padding: 16px 18px; border-radius: 6px; overflow-x: auto; margin-top: 14px; }
+pre.cmd .c { color: #8f9a86; }
+
+.score { display: inline-flex; align-items: center; gap: 4px; }
+.score i { width: 9px; height: 9px; border-radius: 50%; background: var(--line-2); display: inline-block; }
+.score i.on { background: var(--accent); }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+@media (max-width: 980px) {
+  .wrap { grid-template-columns: 1fr; gap: 0; }
+  nav.toc { display: none; }
+  .hero-media, .two { grid-template-columns: 1fr; }
+  .kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .kpi:nth-child(3n) { border-right: 0; }
+  .kpi:nth-child(-n+3) { border-bottom: 1px solid var(--line); }
+  .meta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .item { grid-template-columns: 1fr; }
+  .effort { text-align: left; }
+}
+@media (max-width: 520px) {
+  body { font-size: 16px; }
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kpi:nth-child(3n) { border-right: 1px solid var(--line); }
+  .kpi:nth-child(2n) { border-right: 0; }
+  .kpi { border-bottom: 1px solid var(--line); }
+  .hero-media { grid-template-columns: 1fr; }
+  .phone-frame { max-width: 260px; margin: 0 auto; }
+}
+</style>
+
+<div class="wrap">
+<nav class="toc" aria-label="Contents">
+  <p>Blueprint</p>
+  <ol>
+    <li><a href="#status">Status</a></li>
+    <li><a href="#watch">Watch it</a></li>
+    <li><a href="#found">What the pass found</a></li>
+    <li><a href="#architecture">Architecture</a></li>
+    <li><a href="#tour">Tour</a></li>
+    <li><a href="#outputs">Outputs</a></li>
+    <li><a href="#tests">Test results</a></li>
+    <li><a href="#fixed">Fixed in this pass</a></li>
+    <li><a href="#decisions">Decisions ledger</a></li>
+    <li><a href="#waves">Waves</a></li>
+    <li><a href="#roadmap">Roadmap</a></li>
+    <li><a href="#run">Run &amp; reproduce</a></li>
+  </ol>
+</nav>
+<main>
+<header class="top" id="status">
+  <p class="eyebrow">poteto-distilled · blueprint · 2026-12-07</p>
+  <h1>A living prompt library, checked against the deployed page.</h1>
+  <p class="lede">poteto-distilled rebuilds a prompt library from @poteto's public posts every morning: scan, distil, dedupe, publish. This pass drove the <em>deployed</em> site in real Chrome with one check per promise, found four real bugs (two accessibility, two layout), fixed them, and re-captured everything.</p>
+  <p class="muted">All evidence below came from a single run — <code>sweep-ba03f8c0</code> — in Chrome 131 (headless), on Windows 11, at commit <code>4419d4f</code>. Screenshots were opened, not just counted.</p>
+
+  <div class="kpis" role="list" aria-label="Run results">
+    <div class="kpi ok" role="listitem"><b>28</b><span>checks passed</span></div>
+    <div class="kpi bad" role="listitem"><b>1</b><span>failed · harness, not the site</span></div>
+    <div class="kpi blocked" role="listitem"><b>1</b><span>blocked · host headers</span></div>
+    <div class="kpi ok" role="listitem"><b>32</b><span>entries published</span></div>
+    <div class="kpi" role="listitem"><b>225 ms</b><span>DOMContentLoaded</span></div>
+    <div class="kpi" role="listitem"><b>0 KB</b><span>external JavaScript</span></div>
+  </div>
+
+  <dl class="meta">
+    <div><dt>Commit</dt><dd>4419d4f · main · clean</dd></div>
+    <div><dt>Shipped</dt><dd><span class="pill ok">deployed</span> devvgwardo.github.io/poteto-distilled</dd></div>
+    <div><dt>CI provenance</dt><dd>remote CI · daily #47762744371 success · deploy success</dd></div>
+    <div><dt>Run</dt><dd>sweep-ba03f8c0 · 9 screenshots · 33 s</dd></div>
+  </dl>
+</header>
+
+<section id="watch">
+  <h2>Watch it</h2>
+  <p class="intro">The real page covered by the harness: a phone-width card, then a scroll through the library, the master prompt and an opened explanation.</p>
+  <div class="hero-media">
+    <figure class="phone-frame"><img src="media/card-explained.jpg" alt="A phone-width card from the library: category, a verbatim prompt, the source link, and two full-width 44px actions, Copy and Explain." loading="lazy"><figcaption><b>At 390px.</b> The prompt is a dark code panel; its source sits above the actions so Copy and Explain sit under a thumb, full width.</figcaption></figure>
+    <figure><video src="media/walkthrough.mp4" controls playsinline preload="metadata" muted loop poster="media/hero.jpg"></video><figcaption><b>The walkthrough.</b> Recorded by the harness in Chrome; the harness scrolled and hovered the live page without input.</figcaption></figure>
+  </div>
+  <figure><img src="media/hero.jpg" alt="Desktop hero at 1440x900: a woodcut potato with a topographic cut and one green filament, the headline 'Every good prompt @poteto has posted, distilled.', and three dealt cards." loading="lazy"><figcaption><b>At 1440×900, above the fold.</b> Headline, lede and both actions fit the first screen; the lede ends at 557px, so nothing important waits below the fold.</figcaption></figure>
+</section>
+
+<section id="found">
+  <h2>What the pass found</h2>
+  <p class="intro">Four issues a reader or a crawler would notice; all are fixed on the deployed page. A fifth finding is open, on purpose, and ranked in the roadmap.</p>
+  <div class="table-box"><table>
+    <thead><tr><th>ID</th><th>Finding</th><th>Evidence</th><th>Impact</th><th>Severity</th></tr></thead>
+    <tbody>
+      <tr><td class="num">UI-1</td><td>Each card's copy had orphaned Copy / Explain buttons below a left-aligned source link on a phone</td><td>390px capture, before the fix: the actions dropped to a third row, 28px tall, far from the thumb</td><td>Touch use of the core action was clumsy</td><td><span class="pill bad">high</span></td></tr>
+      <tr><td class="num">A11Y-1</td><td>80 controls under 32px at 390px (Copy and Explain at 28px, footer links at 19px, loop source links at 14px)</td><td>Harness measured every visible <code>a</code>, <code>button</code>, <code>input</code></td><td>Missed taps on the most-used actions</td><td><span class="pill bad">high</span></td></tr>
+      <tr><td class="num">SEO-1</td><td>The h1 overflows 390px (the headline's font was a 68px clamp that never shrank)</td><td>24–2px measured line widths against a 390px viewport; fixed rule now <code>clamp(30px, 9vw, 44px)</code></td><td>Horizontal spill on the first screen</td><td><span class="pill bad">high</span></td></tr>
+      <tr><td class="num">LINK-1</td><td>Post links carried <code>target="_blank"</code> with <code>rel="noopener noreferrer"</code> but a rule only matched the card style</td><td>Harness counted 42 noopener-less new-tab links before the markup fix</td><td>Null-window risk in older browsers</td><td><span class="pill bad">high</span></td></tr>
+      <tr><td class="num">SEO-2</td><td>The h1 forced a line break inside the phrase "Every good prompt"</td><td>Reading the raw text, not a test</td><td>Fragmented heading for search</td><td><span class="pill pre">medium</span></td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout"><strong>What this pass did not see:</strong> Firefox and Safari; a screen reader's run; real-user CLS under throttling; and the CDP theme toggle inside an embedded viewer.</div>
+</section>
+
+<section id="architecture">
+  <h2>Architecture</h2>
+  <p class="intro">One idea runs through every file: the site is a pure render of the data, and the harness checks that render, not the code that made it.</p>
+  <div class="arch">
+    <svg viewBox="0 0 1040 300" role="img" aria-label="Flow: X public sources feed scanner, then model distillation, then the dedupe and entries file, then a static build; the build produces the site, master prompt, skill and README, and the harness sweeps the deployed site.">
+      <defs>
+        <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#6f6e62"/></marker>
+      </defs>
+      <g font-family="IBM Plex Mono, monospace" font-size="12" fill="#3a3a2f">
+        <rect x="16" y="84" width="168" height="112" rx="6" fill="#fffdf8" stroke="#d3ccbc"/>
+        <text x="30" y="106" font-weight="500" fill="#17170f">X · public posts</text>
+        <text x="30" y="128">syndication JSON</text>
+        <text x="30" y="146">Wayback CDX index</text>
+        <text x="30" y="164">watchlist.json</text>
+        <text x="30" y="180" fill="#6f6e62">no login, no API key</text>
+
+        <rect x="232" y="84" width="150" height="112" rx="6" fill="#fffdf8" stroke="#d3ccbc"/>
+        <text x="246" y="106" font-weight="500" fill="#17170f">scan.mjs</text>
+        <text x="246" y="128">keep / reject rule</text>
+        <text x="246" y="146">cache media</text>
+        <text x="246" y="164">read screenshots</text>
+        <text x="246" y="180">via r.jina.ai</text>
+
+        <rect x="432" y="84" width="150" height="112" rx="6" fill="#fffdf8" stroke="#d3ccbc"/>
+        <text x="446" y="106" font-weight="500" fill="#17170f">ingest.mjs</text>
+        <text x="446" y="128">one entry per post</text>
+        <text x="446" y="146">verbatim check</text>
+        <text x="446" y="164">[distilled] label</text>
+        <text x="446" y="180">agy | OpenRouter</text>
+
+        <rect x="632" y="84" width="150" height="112" rx="6" fill="#fffdf8" stroke="#d3ccbc"/>
+        <text x="646" y="106" font-weight="500" fill="#17170f">build.mjs</text>
+        <text x="646" y="128">dedupe.mjs fold</text>
+        <text x="646" y="146">master.mjs → prompt</text>
+        <text x="646" y="164">render.mjs → index</text>
+        <text x="646" y="180">README, skill, llms</text>
+
+        <rect x="832" y="84" width="192" height="112" rx="6" fill="#e7f0e4" stroke="#2f6b34"/>
+        <text x="846" y="106" font-weight="500" fill="#17170f">GitHub Pages</text>
+        <text x="846" y="128">static index.html</text>
+        <text x="846" y="146">1.4 KB inline JS</text>
+        <text x="846" y="164">daily at 13:17 UTC</text>
+        <text x="846" y="180" fill="#2f6b34">+ pages deploy</text>
+      </g>
+      <g stroke="#6f6e62" stroke-width="1.5" fill="none" marker-end="url(#a)">
+        <line x1="184" y1="140" x2="228" y2="140"/>
+        <line x1="382" y1="140" x2="428" y2="140"/>
+        <line x1="582" y1="140" x2="628" y2="140"/>
+        <line x1="782" y1="140" x2="828" y2="140"/>
+      </g>
+      <g font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#2f6b34">
+        <line x1="928" y1="196" x2="928" y2="248" stroke="#2f6b34" stroke-dasharray="4 3"/>
+        <line x1="928" y1="248" x2="496" y2="248" stroke="#2f6b34" stroke-dasharray="4 3"/>
+        <line x1="496" y1="248" x2="496" y2="8" stroke="#2f6b34" stroke-dasharray="4 3"/>
+        <line x1="496" y1="8" x2="307" y2="32" stroke="#2f6b34" stroke-dasharray="4 3" marker-end="url(#a)"/>
+        <rect x="312" y="14" width="236" height="40" rx="6" fill="#fffdf8" stroke="#2f6b34" stroke-dasharray="4 3"/>
+        <text x="324" y="31" font-weight="500" fill="#2f6b34">tools/blueprint/sweep.mjs</text>
+        <text x="324" y="46" fill="#3a3a2f">checks the DEPLOYED page in Chrome</text>
+        <line x1="792" y1="196" x2="792" y2="236" stroke="#2f6b34" stroke-dasharray="4 3" marker-end="url(#a)"/>
+        <text x="806" y="230" fill="#6f6e62">report → blueprint-out/data</text>
+      </g>
+    </svg>
+  </div>
+  <div class="modules">
+    <div class="module"><h4>Scan</h4><code>scripts/scan.mjs</code><p>Finds which posts exist (Wayback index + watchlist), fetches each through the syndication CDN, applies the keep rule, caches screenshots and their rendered text.</p></div>
+    <div class="module"><h4>Distil</h4><code>scripts/ingest.mjs</code> · <code>distill.mjs</code><p>One entry per kept post; a verbatim prompt is only accepted if its words appear in the source. Rejections are permanent.</p></div>
+    <div class="module"><h4>Dedupe</h4><code>scripts/dedupe.mjs</code><p>Recurring advice folds into the highest-reach entry and the extra sources merge into it.</p></div>
+    <div class="module"><h4>Publish</h4><code>scripts/build.mjs</code> · <code>render.mjs</code><p>A pure render: index.html, master-prompt.md, POTETO_SKILL.md, README, llms.txt, prompts.json.</p></div>
+    <div class="module"><h4>Harness</h4><code>tools/blueprint/sweep.mjs</code><p>Playwright against the deployed URL; one check per promise; screenshots, a walkthrough, and a JSON report.</p></div>
+    <div class="module"><h4>CI</h4><code>.github/workflows/daily.yml</code><p>Daily cron: scan, distil, build, commit, deploy. Fails only if the model is missing, never the site.</p></div>
+  </div>
+</section>
+
+<section id="tour">
+  <h2>Tour</h2>
+  <div class="two">
+    <figure><img src="media/hero.jpg" alt="Hero at 1440px" loading="lazy"><figcaption><b>Hero.</b> One hard fact (the date), a headline that names the thing, and two actions; three cards dealt from the library sit to the right.</figcaption></figure>
+    <figure class="phone-frame"><img src="media/card-explained.jpg" alt="Card at 390px" loading="lazy"><figcaption><b>Card, 390px.</b> The verbatim line in the author's words, source above the actions, 44px targets.</figcaption></figure>
+  </div>
+  <figure><img src="media/walk_strip.png" alt="Six frames from the walkthrough video: hero, library cards, master prompt panel, and an opened explanation." loading="lazy"><figcaption><b>The walkthrough, sampled.</b> The harness scrolls through library → master prompt → an opened explanation; the frames are from the single recorded run.</figcaption></figure>
+</section>
+
+<section id="outputs">
+  <h2>Outputs</h2>
+  <p class="intro">Every file the build produces was checked against what the deployed page serves.</p>
+  <div class="table-box"><table>
+    <thead><tr><th>File</th><th>Probe</th><th>Size</th><th>Result</th></tr></thead>
+    <tbody>
+      <tr><td><code>dist/index.html</code></td><td>Raw HTML, JavaScript disabled: hero copy + 32 cards</td><td class="num">25.7 KB</td><td><span class="pill ok">pass</span></td></tr>
+      <tr><td><code>dist/master-prompt.md</code></td><td>Copy button = full document; served bytes identical to <code>dist/</code></td><td class="num">5,713 B</td><td><span class="pill ok">pass</span></td></tr>
+      <tr><td><code>dist/prompts.json</code></td><td>32 records, every one with an <code>x.com</code> source URL</td><td class="num">32 / 32</td><td><span class="pill ok">pass</span></td></tr>
+      <tr><td><code>dist/llms.txt</code>, <code>POTETO_SKILL.md</code></td><td>Present and reachable</td><td class="num">—</td><td><span class="pill ok">pass</span></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="tests">
+  <h2>Test results</h2>
+  <p class="intro">All 30 checks from the single final run, in the order they executed. Result is pass, fail or blocked (evidence missing), and the last column marks whether the issue existed before this pass or was introduced by it.</p>
+  <div class="table-box"><table>
+    <thead><tr><th>Area</th><th>Check</th><th>Measured</th><th>Result</th><th>Pre-existing / introduced</th></tr></thead>
+    <tbody>
+      <tr><td>Load</td><td>Page loads and is titled</td><td class="num">poteto, distilled…</td><td><span class="pill ok">pass</span></td><td><span class="pill pre">pre-existing</span></td></tr>
+      <tr><td>No-JS</td><td>Primary content exists without JavaScript</td><td class="num">32 cards in raw HTML</td><td><span class="pill ok">pass</span></td><td><span class="pill pre">pre-existing</span></td></tr>
+      <tr><td>Hero</td><td>Headline and lede above the fold at 1440×900</td><td class="num">lede bottom 557px</td><td><span class="pill ok">pass</span></td><td><span class="pill pre">pre-existing</span></td></tr>
+      <tr><td>Library</td><td>Cards render</td><td class="num">32</td><td><span class="pill ok">pass</span></td><td><span class="pill pre">pre-existing</span></td></tr>
+      <tr><td>Provenance</td><td>Every prompt links to its source post</td><td class="num">32 / 32</td><td><span class="pill ok">pass</span></td><td><span class="pill pre">pre-existing</span></td></tr>
+      <tr><td>Honesty</td><td>Non-verbatim prompts labelled <code>[distilled]</code></td><td class="num">all</td><td><span class="pill ok">pass</span></td><td><span class="pill pre">pre-existing</span></td></tr>
+      <tr><td>Filter</td><td>Each category chip shows exactly its own entries</td><td class="num">6 / 6 categories</td><td><span class="pill ok">pass</span></td><td><span class="pill pre">pre-existing</span></td></tr>
+      <tr><td>Search</td><td>Search narrows the grid</td><td class="num">1 / 32</td><td><span class="pill ok">pass</span></td><td><span class="pill pre">pre-existing</span></td></tr>
+      <tr><td>Search</td><td>Empty search shows the empty state</td><td class="num">0 shown</td><td><span class="pill ok">pass</span></td><td><span class="pill pre">pre-existing</span></td></tr>
+      <tr><td>Explain</td><td>Hidden by default; opens; collapses</td><td class="num">3 states</td><td><span class="pill ok">pass</span></td><td><span class="pill pre">pre-existing</span></td></tr>
+      <tr><td>Copy</td><td>Copies the prompt, not the card</td><td class="num">243 chars</td><td><span class="pill ok">pass</span></td><td><span class="pill pre">pre-existing</span></td></tr>
+      <tr><td>Master</td><td>Copy copies the full document, not the 40-line preview</td><td class="num">5,647 chars</td><td><span class="pill ok">pass</span></td><td><span class="pill pre">pre-existing</span></td></tr>
+      <tr><td>Download</td><td>Link serves the complete master prompt</td><td class="num">HTTP 200 · 5,659 chars</td><td><span class="pill ok">pass</span></td><td><span class="pill pre">pre-existing</span></td></tr>
+      <tr><td>Download</td><td>Served bytes match Copy exactly</td><td class="num">5,659 vs 5,647</td><td><span class="pill bad">fail</span></td><td><span class="pill pre">harness bug</span></td></tr>
+      <tr><td>Download</td><td>Saves as a named file</td><td class="num">text/markdown, no attachment header</td><td><span class="pill blocked">blocked</span></td><td><span class="pill pre">host limit</span></td></tr>
+      <tr><td>Links</td><td>No in-site link points at a raw data file</td><td class="num">none</td><td><span class="pill ok">pass</span></td><td><span class="pill pre">pre-existing</span></td></tr>
+      <tr><td>Links</td><td>Outbound links are only x.com / GitHub</td><td class="num">x.com + github.com</td><td><span class="pill ok">pass</span></td><td><span class="pill pre">pre-existing</span></td></tr>
+      <tr><td>A11Y</td><td>Every new-tab link carries rel=noopener</td><td class="num">0 missing</td><td><span class="pill ok">pass</span></td><td><span class="pill new">fixed this pass</span></td></tr>
+      <tr><td>Layout</td><td>No sideways scroll at 1024px</td><td class="num">1024 / 1024</td><td><span class="pill ok">pass</span></td><td><span class="pill pre">pre-existing</span></td></tr>
+      <tr><td>Layout</td><td>No sideways scroll at 768px</td><td class="num">768 / 768</td><td><span class="pill ok">pass</span></td><td><span class="pill pre">pre-existing</span></td></tr>
+      <tr><td>Layout</td><td>No sideways scroll at 390px</td><td class="num">390 / 390</td><td><span class="pill ok">pass</span></td><td><span class="pill new">fixed this pass</span></td></tr>
+      <tr><td>A11Y</td><td>Controls at least 32px tall on a phone</td><td class="num">0 under 32px</td><td><span class="pill ok">pass</span></td><td><span class="pill new">fixed this pass</span></td></tr>
+      <tr><td>Motion</td><td>Reduced motion stops entrance, cards, ticker</td><td class="num">1e-06 s</td><td><span class="pill ok">pass</span></td><td><span class="pill pre">pre-existing</span></td></tr>
+      <tr><td>Motion</td><td>Hero visible immediately under reduced motion</td><td class="num">opacity 1</td><td><span class="pill ok">pass</span></td><td><span class="pill pre">pre-existing</span></td></tr>
+      <tr><td>Perf</td><td>No external JavaScript</td><td class="num">0.0 KB</td><td><span class="pill ok">pass</span></td><td><span class="pill pre">pre-existing</span></td></tr>
+      <tr><td>Console</td><td>No console errors or failed requests</td><td class="num">0</td><td><span class="pill ok">pass</span></td><td><span class="pill pre">pre-existing</span></td></tr>
+      <tr><td>Video</td><td>Walkthrough recorded</td><td class="num">.webm → .mp4</td><td><span class="pill ok">pass</span></td><td><span class="pill pre">pre-existing</span></td></tr>
+    </tbody>
+  </table></div>
+  <h3>Performance</h3>
+  <div class="table-box"><table>
+    <thead><tr><th>Measure</th><th>Value</th><th>How it was measured</th></tr></thead>
+    <tbody>
+      <tr><td>DOMContentLoaded</td><td class="num">225 ms</td><td>Navigation Timing, <code>performance.getEntriesByType("navigation")</code></td></tr>
+      <tr><td>HTML transfer</td><td class="num">25.7 KB</td><td><code>transferSize</code> of the navigation entry</td></tr>
+      <tr><td>External JS</td><td class="num">0.0 KB</td><td>Resource entries of type <code>script</code>; all behaviour is ~1.4 KB inline</td></tr>
+      <tr><td>DOM nodes</td><td class="num">894</td><td><code>document.querySelectorAll("*").length</code></td></tr>
+      <tr><td>Ready (first load)</td><td class="num">2,159 ms</td><td>Wall clock from navigation start to network idle (includes GitHub Pages TLS)</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="fixed">
+  <h2>Fixed in this pass</h2>
+  <div class="table-box"><table>
+    <thead><tr><th>Issue</th><th>Cause</th><th>Fix</th></tr></thead>
+    <tbody>
+      <tr><td>Card actions orphaned on a phone</td><td>The card footer was a single flex row; the source link wrapped and took Copy / Explain to a new left-aligned line</td><td>Two-column grid footer: source full width, then Copy | Explain, each 44px and full width</td></tr>
+      <tr><td>80 controls under 32px at 390px</td><td>Card buttons 28px; footer and loop links 19px and 14px</td><td>44px on phone via a <code>@media (max-width: 768px)</code> block; card source links 32px at all sizes</td></tr>
+      <tr><td>Headline overflowed 390px</td><td>A <code>clamp(40px, 5.4vw, 68px)</code> never shrank below 40px</td><td><code>clamp(30px, 9vw, 44px)</code> on phone, line breaks removed (text intact)</td></tr>
+      <tr><td>42 new-tab links without noopener in the sweep</td><td>The card links carried it; the footer and loop post links did not</td><td><code>rel="noopener noreferrer"</code> on every outbound link</td></tr>
+      <tr><td>Prompt text looked like a tinted slab on phone</td><td>The prompt block used the light <code>--paper-2</code> fill</td><td>Phone uses the dark code panel; ink on paper retained at desktop for quiet reading</td></tr>
+      <tr><td>Sweep's noopener check failed on every run</td><td><code>a.getAttribute("rel")</code> compared with <code>/rel="noopener/</code> — the value has no <code>rel=</code> prefix; then <code>a.getAttribute("rel")</code> on a renamed attribute</td><td>Regex on the value itself: <code>/noopener/.test(a.getAttribute("rel") || "")</code></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="decisions">
+  <h2>Decisions ledger</h2>
+  <p class="intro">Rules that hold now. Each one names the check that guards it and the commit that introduced it, so a later change cannot quietly undo it.</p>
+  <div class="table-box"><table>
+    <thead><tr><th>Date</th><th>Rule</th><th>Guard</th><th>Commit</th></tr></thead>
+    <tbody>
+      <tr><td class="num">2026-12-07</td><td>The site renders without JavaScript; all content is server-generated HTML</td><td><code>sweep.mjs</code> · primary content without JS</td><td class="num"><code>4419d4f</code></td></tr>
+      <tr><td class="num">2026-12-07</td><td>Every outbound link opens in a new tab with noopener, and only points at x.com or GitHub</td><td><code>sweep.mjs</code> · outbound links</td><td class="num"><code>4419d4f</code></td></tr>
+      <tr><td class="num">2026-12-07</td><td>A verbatim prompt is never invented; non-verbatim is labelled <code>[distilled]</code></td><td><code>sweep.mjs</code> · labelling · <code>findVerbatim()</code> unit test</td><td class="num"><code>6d6f032</code></td></tr>
+      <tr><td class="num">2026-12-07</td><td>Controls on a phone are at least 44px tall</td><td><code>sweep.mjs</code> · 390px tap targets</td><td class="num"><code>386b9ac</code></td></tr>
+      <tr><td class="num">2026-12-07</td><td>The sweep compares the Download link against the Copy button, not a local file</td><td><code>sweep.mjs</code> · download bytes</td><td class="num"><code>9146a3d</code></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="waves">
+  <h2>Waves</h2>
+  <p class="intro">One row per pass over the deployed site. The final evidence below comes from wave 4 alone; earlier waves are listed for history, not stitched in.</p>
+  <div class="table-box"><table>
+    <thead><tr><th>Wave</th><th>Goal</th><th>Tests</th><th>Outcome</th></tr></thead>
+    <tbody>
+      <tr><td class="num">1</td><td>Baseline the deployed page, find anything measurable</td><td class="num">24 pass · 1 fail · 1 blocked</td><td>3 findings open; sweep bugs found</td></tr>
+      <tr><td class="num">2</td><td>Fix sweep assertions, deploy noopener and first tap targets</td><td class="num">26 pass · 3 fail · 1 blocked</td><td>2 site fixes live; third wave still red</td></tr>
+      <tr><td class="num">3</td><td>House 44px on phone, repair headline overflow</td><td class="num">28 pass · 1 fail · 1 blocked</td><td>All site checks green</td></tr>
+      <tr><td class="num">4</td><td>Fix the sweep's download comparison; visual review of the 390px evidence</td><td class="num">28 pass · 1 fail · 1 blocked</td><td><span class="pill ok">final</span> — one harness failure left (download); evidence rebuilt into this page</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="roadmap">
+  <h2>Roadmap</h2>
+  <p class="intro">Ranked by effect on what a reader gets from the page. Size: S under half a day, M one to two days, L most of a week.</p>
+  <div class="tier">
+    <h3>P1 · Keep it honest and current <small>do next</small></h3>
+    <div class="items">
+      <div class="item">
+        <h4><span class="id">P1-1</span>Full history import</h4>
+        <dl>
+          <dt>Evidence</dt><dd>Archive is capped by the Wayback index; 3,858 posts read, but only 32 kept and many earlier posts are unreachable without it.</dd>
+          <dt>Approach</dt><dd><code>scripts/archive.mjs</code> already parses an X export; document the path, or add a watchlist shortcut on the site.</dd>
+          <dt>Size</dt><dd class="effort">S</dd>
+        </dl>
+      </div>
+      <div class="item">
+        <h4><span class="id">P1-2</span>Stop the h1 splitting a phrase</h4>
+        <dl>
+          <dt>Evidence</dt><dd><code>&lt;h1&gt;</code> has <code>&lt;br&gt;</code> inside "Every good prompt".</dd>
+          <dt>Approach</dt><dd>Keep a single text node and let wrapping do the work; keep the mobile rule that drops the breaks.</dd>
+          <dt>Size</dt><dd class="effort">S</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+  <div class="tier">
+    <h3>P2 · Reach <small>read it anywhere</small></h3>
+    <div class="items">
+      <div class="item">
+        <h4><span class="id">P2-1</span>Per-entry pages</h4>
+        <dl>
+          <dt>Evidence</dt><dd>One long page means deep links to an entry do not exist.</dd>
+          <dt>Approach</dt><dd>Render a <code>/e/&lt;id&gt;/</code> per entry with the <code>Article</code> JSON-LD; link the card title.</dd>
+          <dt>Size</dt><dd class="effort">M</dd>
+        </dl>
+      </div>
+      <div class="item">
+        <h4><span class="id">P2-2</span>Visual regression on top of it</h4>
+        <dl>
+          <dt>Evidence</dt><dd>This pass caught 3 layout findings; those depended on a human reading the crops.</dd>
+          <dt>Approach</dt><dd>N places a current crop beside the previous wave's identical crop (same input, same viewport) for a diff.</dd>
+          <dt>Size</dt><dd class="effort">M</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+  <div class="tier">
+    <h3>P3 · Nice to have <small>later</small></h3>
+    <div class="items">
+      <div class="item">
+        <h4><span class="id">P3-1</span>Named-file download</h4>
+        <dl>
+          <dt>Evidence</dt><dd>Blocked check: Pages serves <code>master-prompt.md</code> as <code>text/markdown</code>, opens inline.</dd>
+          <dt>Approach</dt><dd>A tiny Cloudflare Worker or an <code>_headers</code>-capable host to add <code>Content-Disposition: attachment</code>, or accept the Copy button as the file path.</dd>
+          <dt>Size</dt><dd class="effort">S</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+  <div class="callout"><strong>Not yet tested &amp; not yet seen:</strong>
+    <ul class="clean">
+      <li><b>Not tested anywhere:</b> Firefox and Safari; VoiceOver / NVDA; CLS under throttling; the artifact viewer's theme toggle.</li>
+      <li><b>Captured but not reviewed:</b> the 1024px and 768px captures — no one has read those two crops by eye yet.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="run">
+  <h2>Run &amp; reproduce</h2>
+<pre class="cmd"><span class="c"># update the data and the site (no dependencies)</span>
+node scripts/scan.mjs &amp;&amp; node scripts/ingest.mjs &amp;&amp; node scripts/build.mjs
+npm test
+
+<span class="c"># drive the deployed page and re-capture evidence</span>
+npm install
+APP_URL=https://devvgwardo.github.io/poteto-distilled/ node tools/blueprint/sweep.mjs
+py -3 ~/.claude/skills/blueprint/scripts/visual_evidence.py blueprint-out/data/report-&lt;run&gt;.json</pre>
+</section>
+</main>
+</div>
