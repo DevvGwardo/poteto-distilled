@@ -214,8 +214,9 @@ try {
   check("No in-site link points at a raw data file", badLinks.length === 0, badLinks.join(", ") || "none");
   const ext = await H(() => [...document.querySelectorAll('a[target="_blank"]')].map((a) => a.href).filter((h) => !/^https:\/\/(x\.com|github\.com)\//.test(h)));
   check("Outbound links are only x.com posts or the GitHub repo", ext.length === 0, ext.slice(0, 2).join(", ") || "x.com + github.com only");
-  const unstrusted = await H(() => [...document.querySelectorAll('a[target="_blank"]')].filter((a) => !/rel="noopener/.test(a.getAttribute("rel") || "")).length);
-  check("Every new-tab link carries rel=noopener", unstrusted === 0, `${unstrusted} missing`);
+  // a.rel is a DOMTokenList: .contains works, .split does not.
+  const unsafe = await H(() => [...document.querySelectorAll('a[target="_blank"]')].filter((a) => !a.rel.contains("noopener")).length);
+  check("Every new-tab link carries rel=noopener", unsafe === 0, `${unsafe} missing`);
 
   // ------------------------------------------------------------ desktop widths
   for (const [w, h, name] of [[1024, 768, "07-1024"], [768, 1024, "08-768"]]) {
