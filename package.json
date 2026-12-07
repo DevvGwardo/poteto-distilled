@@ -4,7 +4,9 @@
   "private": true,
   "description": "A living, self-updating distillation of @poteto's best AI-coding prompts on X.",
   "type": "module",
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "scan": "node scripts/scan.mjs",
     "ingest": "node scripts/ingest.mjs",
@@ -13,5 +15,8 @@
     "serve": "node scripts/serve.mjs",
     "test": "node --test scripts/core.test.mjs"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "devDependencies": {
+    "playwright": "^1.55.0"
+  }
 }

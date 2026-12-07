@@ -147,7 +147,7 @@ function masterSection(master, principles) {
       <div class="code-frame" role="region" aria-label="Master prompt">
         <div class="code-bar"><span class="lights"><i></i><i></i><i></i></span><span class="path">master-prompt.md</span>
           <span class="code-actions">
-            <a href="${masterHref(master)}" download>Download</a>
+            <a href="master-prompt.md" data-download="poteto-master-prompt.md">Download</a>
             <button class="copy" data-copy-target="#master-md">Copy</button>
           </span>
         </div>
@@ -164,7 +164,6 @@ function masterSection(master, principles) {
   </div>
 </section>`;
 }
-const masterHref = () => "../master-prompt.md";
 
 function library(entries, cats, byCat) {
   const filters = [`<button class="chip on" data-filter="all">All <span>${entries.length}</span></button>`]

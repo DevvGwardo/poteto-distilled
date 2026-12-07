@@ -57,6 +57,24 @@
     }, 1400);
   };
   document.addEventListener("click", (e) => {
+    const d = e.target.closest("[data-download]");
+    if (d) {
+      // The static host serves .md as text/markdown, which browsers open inline;
+      // `download` may also be ignored cross-origin. Fetch and save a blob instead.
+      e.preventDefault();
+      fetch(d.getAttribute("href"))
+        .then((r) => (r.ok ? r.blob() : Promise.reject(new Error(`HTTP ${r.status}`))))
+        .then((blob) => {
+          const url = URL.createObjectURL(blob);
+          const a = Object.assign(document.createElement("a"), { href: url, download: d.dataset.download });
+          document.body.append(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 2000);
+        })
+        .catch(() => window.open(d.getAttribute("href"), "_blank", "noopener"));
+      return;
+    }
     const b = e.target.closest("[data-copy]");
     if (b) return copy(b.dataset.copy, b);
     const t = e.target.closest("[data-copy-target]");

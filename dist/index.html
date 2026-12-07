@@ -330,7 +330,7 @@ h2 { font-size: clamp(30px, 3.4vw, 44px); line-height: 1.08; letter-spacing: -0.
       <div class="code-frame" role="region" aria-label="Master prompt">
         <div class="code-bar"><span class="lights"><i></i><i></i><i></i></span><span class="path">master-prompt.md</span>
           <span class="code-actions">
-            <a href="../master-prompt.md" download>Download</a>
+            <a href="master-prompt.md" data-download="poteto-master-prompt.md">Download</a>
             <button class="copy" data-copy-target="#master-md">Copy</button>
           </span>
         </div>
@@ -1051,7 +1051,6 @@ Highest-reach prompts
     <ul class="footer-links">
       <li><a href="master-prompt.md">Master prompt</a></li>
       <li><a href="POTETO_SKILL.md">Skill (Claude Code)</a></li>
-      <li><a href="data/entries.json">entries.json</a></li>
       <li><a href="prompts.json">prompts.json</a></li>
       <li><a href="llms.txt">llms.txt</a></li>
       <li><a href="https://github.com/DevvGwardo/poteto-distilled" data-gh>GitHub</a></li>
@@ -1122,6 +1121,24 @@ Highest-reach prompts
     }, 1400);
   };
   document.addEventListener("click", (e) => {
+    const d = e.target.closest("[data-download]");
+    if (d) {
+      // The static host serves .md as text/markdown, which browsers open inline;
+      // `download` may also be ignored cross-origin. Fetch and save a blob instead.
+      e.preventDefault();
+      fetch(d.getAttribute("href"))
+        .then((r) => (r.ok ? r.blob() : Promise.reject(new Error(`HTTP ${r.status}`))))
+        .then((blob) => {
+          const url = URL.createObjectURL(blob);
+          const a = Object.assign(document.createElement("a"), { href: url, download: d.dataset.download });
+          document.body.append(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 2000);
+        })
+        .catch(() => window.open(d.getAttribute("href"), "_blank", "noopener"));
+      return;
+    }
     const b = e.target.closest("[data-copy]");
     if (b) return copy(b.dataset.copy, b);
     const t = e.target.closest("[data-copy-target]");
