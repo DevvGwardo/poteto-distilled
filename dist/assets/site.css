@@ -251,8 +251,7 @@ h2 { font-size: clamp(30px, 3.4vw, 44px); line-height: 1.08; letter-spacing: -0.
      pushed right where a thumb lands. */
   .card-foot { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-items: center; }
   .card-foot .src { grid-column: 1 / -1; }
-  .card-foot .copy { margin-left: 0; }
-  .card-foot .more { margin-left: 0; }
+  .card-foot .copy, .card-foot .more { margin-left: 0; width: 100%; justify-content: center; }
   /* The dark code panel reads better than a tinted slab on a phone. */
   .prompt { background: var(--code-bg); border-left-color: var(--accent); }
   .prompt code { color: var(--code-ink); }
