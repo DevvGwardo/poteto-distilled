@@ -271,7 +271,6 @@ function footer(cfg, s, entries) {
     <ul class="footer-links">
       <li><a href="master-prompt.md">Master prompt</a></li>
       <li><a href="POTETO_SKILL.md">Skill (Claude Code)</a></li>
-      <li><a href="data/entries.json">entries.json</a></li>
       <li><a href="prompts.json">prompts.json</a></li>
       <li><a href="llms.txt">llms.txt</a></li>
       <li><a href="https://github.com/DevvGwardo/poteto-distilled" data-gh>GitHub</a></li>
