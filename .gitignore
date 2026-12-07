@@ -9,5 +9,6 @@ blueprint-out/
 data/*archive*.json
 data/tweet.js
 data/tweets.js
+final_report.json
 node_modules/
 shots/
