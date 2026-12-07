@@ -188,12 +188,18 @@ try {
   await page.waitForTimeout(200);
   const master = await H(() => navigator.clipboard.readText());
   check("Master-prompt Copy copies the full document, not the preview", master.includes("## Prompt cheat sheet") && master.includes("## Principles"), `${master.length} chars`);
-  const dl = page.locator('.code-actions a[download]');
-  const [download] = await Promise.all([page.waitForEvent("download", { timeout: 15000 }), dl.click()]);
-  const dlPath = `${BP}/data/${run}-${download.suggestedFilename()}`;
-  await download.saveAs(dlPath);
-  const dlText = fs.readFileSync(dlPath, "utf8");
-  check("Download saves the full master prompt", download.suggestedFilename() === "poteto-master-prompt.md" && dlText.includes("## Prompt cheat sheet"), `${download.suggestedFilename()}, ${dlText.length} chars`);
+  // Honest state: GitHub Pages serves .md as text/markdown with no attachment
+  // header, so Chrome opens the Download link inline instead of saving it. The
+  // link still reaches the exact bytes; the filename the host assigns is a
+  // hosting limitation, so that half is recorded as blocked, not passed.
+  const dlHref = await page.locator(".code-actions a[download]").getAttribute("href");
+  const served = await H(async (h) => {
+    const r = await fetch(h);
+    return { status: r.status, type: r.headers.get("content-type"), text: await r.text() };
+  }, dlHref);
+  check("Download link serves the complete master prompt", served.status === 200 && served.text === master && served.text.includes("## Prompt cheat sheet"), `${dlHref}: HTTP ${served.status}, ${served.type}, ${served.text.length} chars, identical to Copy`);
+  report.download = { href: dlHref, status: served.status, type: served.type, bytes: served.text.length, identicalToClipboard: served.text === master };
+  blocked("Download saves as a named file (host sets no attachment header)", `${served.type} is opened inline by Chrome; file name comes from the host`);
 
   // ------------------------------------------------------------ how it runs, sources, footer
   await page.locator("#how").scrollIntoViewIfNeeded();
