@@ -247,6 +247,15 @@ h2 { font-size: clamp(30px, 3.4vw, 44px); line-height: 1.08; letter-spacing: -0.
   .sources td a[target] { min-height: 44px; }
   .copy, .more { height: 44px; padding: 0 14px; font-size: 13px; }
   .code-actions a, .code-actions button { min-height: 44px; display: inline-flex; align-items: center; }
+  /* Card footer: source on its own row, then Copy + Explain side by side,
+     pushed right where a thumb lands. */
+  .card-foot { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-items: center; }
+  .card-foot .src { grid-column: 1 / -1; }
+  .card-foot .copy { margin-left: 0; }
+  .card-foot .more { margin-left: 0; }
+  /* The dark code panel reads better than a tinted slab on a phone. */
+  .prompt { background: var(--code-bg); border-left-color: var(--accent); }
+  .prompt code { color: var(--code-ink); }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }

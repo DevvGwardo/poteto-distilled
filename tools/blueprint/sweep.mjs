@@ -92,7 +92,7 @@ try {
   const shot = async (name, opts = {}) => {
     const path = `${BP}/ui/${run}/${name}.png`;
     const png = await page.screenshot({ path, ...opts });
-    report.screenshots.push({ id: name, path, timeMs: Date.now() - t0, width: png.readUInt32BE(16), height: png.readUInt32BE(20), sha256: createHash("sha256").update(png).digest("hex") });
+    report.screenshots.push({ id: name, path, group: "ui-states", kind: "ui", source: "browser-ui", timeMs: Date.now() - t0, width: png.readUInt32BE(16), height: png.readUInt32BE(20), sha256: createHash("sha256").update(png).digest("hex") });
     return path;
   };
   const vpTop = async () => H(() => scrollTo(0, 0));
@@ -237,8 +237,12 @@ try {
   const small = await pp.evaluate(() => [...document.querySelectorAll("a, button, input")].filter((e) => !e.closest(".skip") && e.offsetParent && e.getBoundingClientRect().height > 0 && e.getBoundingClientRect().height < 32).map((e) => `${e.tagName.toLowerCase()}.${(e.className||"").split(" ").join(".")}|"${(e.textContent||e.placeholder||"").trim().slice(0,20)}"|${Math.round(e.getBoundingClientRect().height)}px`));
   check("Interactive controls are at least 32px tall on a phone", small.length === 0, small.length + " under 32px");
   report.smallControls = small;
-  await pp.screenshot({ path: `${BP}/ui/${run}/09-mobile-390.png` });
-  report.screenshots.push({ id: "09-mobile-390", path: `${BP}/ui/${run}/09-mobile-390.png`, timeMs: Date.now() - t0, width: 390 * DPR, height: 844 * DPR, sha256: null });
+  const mshot = async (name, opts = {}) => {
+    const path = `${BP}/ui/${run}/${name}.png`;
+    const png = await pp.screenshot({ path, ...opts });
+    report.screenshots.push({ id: name, path, group: "ui-states", kind: "ui", source: "browser-ui", timeMs: Date.now() - t0, width: png.readUInt32BE(16), height: png.readUInt32BE(20), sha256: createHash("sha256").update(png).digest("hex") });
+  };
+  await mshot("09-mobile-390");
   await pp.screenshot({ path: `${BP}/ui/${run}/09-mobile-390-full.png`, fullPage: true });
   await phone.close();
 
