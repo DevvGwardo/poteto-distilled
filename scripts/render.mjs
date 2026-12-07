@@ -63,7 +63,7 @@ const countBy = (arr, fn) => arr.reduce((m, x) => ((m[fn(x)] = (m[fn(x)] || 0) +
 function nav(cfg, s) {
   return `<header class="nav" data-enter>
   <div class="wrap nav-in">
-    <a class="brand brand-link" href="#top" aria-label="${esc(cfg.brand.name)} home">
+    <a class="brand brand-link" href="#top" aria-label="${esc(cfg.brand.name)} home" style="min-height:44px">
       <img src="assets/brand/mark.png" width="28" height="28" alt="">
       <span>${esc(cfg.brand.name)}</span>
       <span class="badge">live</span>
@@ -202,7 +202,7 @@ function cardGrid(x) {
   <p class="card-sum">${esc(x.summary)}</p>
   <blockquote class="prompt"><code>${esc(shorten(prompt, 320))}</code></blockquote>
   <footer class="card-foot">
-    <a class="src" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(meta)} ↗</a>
+    <a class="src" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer" style="min-height:32px;display:inline-flex;align-items:center">${esc(meta)} ↗</a>
     <button class="copy" data-copy="${escAttr(prompt)}">Copy</button>
     <button class="more" aria-expanded="false" data-more>Explain</button>
   </footer>

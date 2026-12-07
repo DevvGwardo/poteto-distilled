@@ -41,8 +41,8 @@ code { font-family: var(--mono); font-size: 0.92em; }
 .wrap { width: min(var(--wrap), calc(100% - var(--gutter) * 2)); margin-inline: auto; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
-.skip { position: absolute; left: 12px; top: -40px; background: var(--ink); color: var(--paper); padding: 8px 12px; border-radius: 4px; z-index: 100; }
-.skip:focus { top: 12px; }
+.skip { position: absolute; left: 12px; top: -40px; background: var(--ink); color: var(--paper); width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.skip:focus { top: 12px; width: auto; height: auto; overflow: visible; clip: auto; padding: 8px 12px; border-radius: 4px; z-index: 100; }
 
 /* nav */
 .nav { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--paper) 86%, transparent); backdrop-filter: blur(10px) saturate(1.1); border-bottom: 1px solid transparent; transition: border-color .3s; }
@@ -76,6 +76,9 @@ code { font-family: var(--mono); font-size: 0.92em; }
 .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 50%, transparent); animation: ping 2.4s infinite; }
 @keyframes ping { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 45%, transparent); } 70%, 100% { box-shadow: 0 0 0 9px transparent; } }
 h1 { font-size: clamp(40px, 5.4vw, 68px); line-height: 1.02; letter-spacing: -0.035em; font-weight: 660; margin: 0 0 24px; }
+/* Mobile only: keep the headline as real text, never clipped (Google treats
+   display:none inside h1 as hidden text). The <br>s become line breaks. */
+h1 .l1, h1 .l2 { display: inline; }
 h1 em { font-style: normal; color: var(--accent); position: relative; }
 h1 em::after { content: ""; position: absolute; left: 0; right: 0; bottom: .06em; height: .09em; background: var(--accent); opacity: .18; }
 .lede { font-size: 18px; line-height: 1.58; color: var(--ink-2); max-width: 34em; margin: 0 0 30px; }
@@ -169,8 +172,8 @@ h2 { font-size: clamp(30px, 3.4vw, 44px); line-height: 1.08; letter-spacing: -0.
 .prompt { margin: 0 0 14px; padding: 12px 14px; background: var(--paper-2); border-left: 2px solid var(--accent); border-radius: 0 6px 6px 0; flex: 1; }
 .prompt code { display: block; font-size: 12.5px; line-height: 1.6; color: var(--ink); white-space: pre-wrap; }
 .card-foot { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
-.card-foot a { text-decoration: none; color: var(--muted); display: inline-flex; align-items: center; min-height: 32px; }
-.card-foot a:not(.src) { display: inline; }
+.card-foot a { text-decoration: none; color: var(--muted); }
+.card-foot a.src { display: inline-flex; align-items: center; min-height: 32px; }
 .card-foot a:hover { color: var(--accent); }
 .copy, .more { margin-left: auto; border: 1px solid var(--line-2); background: transparent; color: var(--ink-2); font: 500 11.5px/1 var(--font); height: 28px; padding: 0 10px; border-radius: 5px; cursor: pointer; transition: background .2s, color .2s, border-color .2s, transform .15s; }
 .copy:hover, .more:hover { border-color: var(--ink); background: var(--ink); color: var(--paper); }
@@ -197,7 +200,7 @@ h2 { font-size: clamp(30px, 3.4vw, 44px); line-height: 1.08; letter-spacing: -0.
 .sources th { text-align: left; font: 600 11px/1 var(--mono); text-transform: uppercase; letter-spacing: .09em; color: var(--muted); padding: 0 14px 12px 0; border-bottom: 1px solid var(--ink); }
 .sources td { padding: 16px 14px 16px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
 .src-date { white-space: nowrap; color: var(--muted); font-variant-numeric: tabular-nums; }
-.src-out a { color: var(--accent); text-decoration: none; font-weight: 550; }
+.src-out a { color: var(--accent); text-decoration: none; font-weight: 550; display: inline-flex; align-items: center; min-height: 32px; }
 .src-out a:hover { text-decoration: underline; }
 .sources td a[target] { font: 500 12px/1 var(--mono); color: var(--muted); text-decoration: none; display: inline-flex; align-items: center; min-height: 32px; }
 .sources td a[target]:hover { color: var(--ink); }
@@ -251,6 +254,9 @@ h2 { font-size: clamp(30px, 3.4vw, 44px); line-height: 1.08; letter-spacing: -0.
   .sources td.src-date { font: 500 11.5px/1 var(--mono); color: var(--muted); letter-spacing: .04em; }
   .sources td[data-label] { display: block; }
   .sources td.src-out a { font-size: 15px; }
+  .sources td a[target] { min-height: 44px; }
+  .copy, .more { height: 44px; padding: 0 14px; font-size: 13px; }
+  .code-actions a, .code-actions button { min-height: 44px; display: inline-flex; align-items: center; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
@@ -261,7 +267,7 @@ h2 { font-size: clamp(30px, 3.4vw, 44px); line-height: 1.08; letter-spacing: -0.
 <body>
 <header class="nav" data-enter>
   <div class="wrap nav-in">
-    <a class="brand brand-link" href="#top" aria-label="poteto, distilled home">
+    <a class="brand brand-link" href="#top" aria-label="poteto, distilled home" style="min-height:44px">
       <img src="assets/brand/mark.png" width="28" height="28" alt="">
       <span>poteto, distilled</span>
       <span class="badge">live</span>
@@ -407,7 +413,7 @@ Highest-reach prompts
   <p class="card-sum">Learn and use precise domain terms—like optimistic UI, progressive disclosure, or liveness—so you can ask coding agents for specific behaviors and guarantees.</p>
   <blockquote class="prompt"><code>[distilled] Audit this implementation for both feel and correctness: apply optimistic UI, progressive disclosure, and graceful degradation where appropriate, and verify liveness and deadlock freedom while ensuring no checks are vacuously true.</code></blockquote>
   <footer class="card-foot">
-    <a class="src" href="https://x.com/poteto/status/2128224903812006072" target="_blank" rel="noopener noreferrer">@poteto · Dec 2, 2026 ↗</a>
+    <a class="src" href="https://x.com/poteto/status/2128224903812006072" target="_blank" rel="noopener noreferrer" style="min-height:32px;display:inline-flex;align-items:center">@poteto · Dec 2, 2026 ↗</a>
     <button class="copy" data-copy="[distilled] Audit this implementation for both feel and correctness: apply optimistic UI, progressive disclosure, and graceful degradation where appropriate, and verify liveness and deadlock freedom while ensuring no checks are vacuously true.">Copy</button>
     <button class="more" aria-expanded="false" data-more>Explain</button>
   </footer>
@@ -425,7 +431,7 @@ Highest-reach prompts
   <p class="card-sum">Ask your agent to migrate scheduled routines to event-based ones so it only wakes when something actually happens.</p>
   <blockquote class="prompt"><code>[distilled] Review my current scheduled routines and convert any that can be driven by real events into event-based routines so you only wake up when needed.</code></blockquote>
   <footer class="card-foot">
-    <a class="src" href="https://x.com/poteto/status/2127826975704088770" target="_blank" rel="noopener noreferrer">@poteto · Dec 1, 2026 ↗</a>
+    <a class="src" href="https://x.com/poteto/status/2127826975704088770" target="_blank" rel="noopener noreferrer" style="min-height:32px;display:inline-flex;align-items:center">@poteto · Dec 1, 2026 ↗</a>
     <button class="copy" data-copy="[distilled] Review my current scheduled routines and convert any that can be driven by real events into event-based routines so you only wake up when needed.">Copy</button>
     <button class="more" aria-expanded="false" data-more>Explain</button>
   </footer>
@@ -444,7 +450,7 @@ Highest-reach prompts
   <blockquote class="prompt"><code>• be empirical
 • prove empirically</code></blockquote>
   <footer class="card-foot">
-    <a class="src" href="https://x.com/poteto/status/2127183911050690606" target="_blank" rel="noopener noreferrer">@poteto · Nov 29, 2026 ↗</a>
+    <a class="src" href="https://x.com/poteto/status/2127183911050690606" target="_blank" rel="noopener noreferrer" style="min-height:32px;display:inline-flex;align-items:center">@poteto · Nov 29, 2026 ↗</a>
     <button class="copy" data-copy="• be empirical • prove empirically">Copy</button>
     <button class="more" aria-expanded="false" data-more>Explain</button>
   </footer>
@@ -465,7 +471,7 @@ Highest-reach prompts
 • turn every bug we've ever fixed into a property test
 • find all implicit invariants, formally prove them or find counterexamples</code></blockquote>
   <footer class="card-foot">
-    <a class="src" href="https://x.com/poteto/status/2126754224843473374" target="_blank" rel="noopener noreferrer">@poteto · Nov 28, 2026 ↗</a>
+    <a class="src" href="https://x.com/poteto/status/2126754224843473374" target="_blank" rel="noopener noreferrer" style="min-height:32px;display:inline-flex;align-items:center">@poteto · Nov 28, 2026 ↗</a>
     <button class="copy" data-copy="• make this 100x faster • delete half the codebase without breaking anything • turn every bug we've ever fixed into a property test • find all implicit invariants, formally prove them or find counterexamples">Copy</button>
     <button class="more" aria-expanded="false" data-more>Explain</button>
   </footer>
@@ -483,7 +489,7 @@ Highest-reach prompts
   <p class="card-sum">After finding implicit state machines in your app, prompt your agent to create one formal-verification skill per subsystem and visualize key user flows as statecharts.</p>
   <blockquote class="prompt"><code>use /create-formal-verification-skill to model these state machines, one skill per subsystem. and use /statechart to visualize my most important user flows</code></blockquote>
   <footer class="card-foot">
-    <a class="src" href="https://x.com/poteto/status/2119521036660314339" target="_blank" rel="noopener noreferrer">@poteto · Nov 8, 2026 ↗</a>
+    <a class="src" href="https://x.com/poteto/status/2119521036660314339" target="_blank" rel="noopener noreferrer" style="min-height:32px;display:inline-flex;align-items:center">@poteto · Nov 8, 2026 ↗</a>
     <button class="copy" data-copy="use /create-formal-verification-skill to model these state machines, one skill per subsystem. and use /statechart to visualize my most important user flows">Copy</button>
     <button class="more" aria-expanded="false" data-more>Explain</button>
   </footer>
@@ -501,7 +507,7 @@ Highest-reach prompts
   <p class="card-sum">Spend verification tokens on empirical testing combined with formal verification instead of adversarial agent reviews.</p>
   <blockquote class="prompt"><code>[distilled] Skip adversarial self-review on this change. Instead, verify it empirically by running the relevant tests and runtime checks, and pair that with formal verification of the core invariants.</code></blockquote>
   <footer class="card-foot">
-    <a class="src" href="https://x.com/poteto/status/2117437607940681849" target="_blank" rel="noopener noreferrer">@poteto · Nov 3, 2026 ↗</a>
+    <a class="src" href="https://x.com/poteto/status/2117437607940681849" target="_blank" rel="noopener noreferrer" style="min-height:32px;display:inline-flex;align-items:center">@poteto · Nov 3, 2026 ↗</a>
     <button class="copy" data-copy="[distilled] Skip adversarial self-review on this change. Instead, verify it empirically by running the relevant tests and runtime checks, and pair that with formal verification of the core invariants.">Copy</button>
     <button class="more" aria-expanded="false" data-more>Explain</button>
   </footer>
@@ -519,7 +525,7 @@ Highest-reach prompts
   <p class="card-sum">Keep a specialized designer agent on your team whose sole job is creating and refining your other bots, rather than building every bot from scratch yourself.</p>
   <blockquote class="prompt"><code>[distilled] Act as my dedicated bot designer. Help me design a small, high-quality team of specialist agents: interview me about the recurring workflows I want to delegate, then draft each agent's role, instructions, and boundaries.</code></blockquote>
   <footer class="card-foot">
-    <a class="src" href="https://x.com/poteto/status/2116576229319233596" target="_blank" rel="noopener noreferrer">@poteto · Oct 31, 2026 ↗</a>
+    <a class="src" href="https://x.com/poteto/status/2116576229319233596" target="_blank" rel="noopener noreferrer" style="min-height:32px;display:inline-flex;align-items:center">@poteto · Oct 31, 2026 ↗</a>
     <button class="copy" data-copy="[distilled] Act as my dedicated bot designer. Help me design a small, high-quality team of specialist agents: interview me about the recurring workflows I want to delegate, then draft each agent's role, instructions, and boundaries.">Copy</button>
     <button class="more" aria-expanded="false" data-more>Explain</button>
   </footer>
@@ -537,7 +543,7 @@ Highest-reach prompts
   <p class="card-sum">Add your bots to a shared Slack channel so they can collaborate with each other and with you like teammates.</p>
   <blockquote class="prompt"><code>[distilled] @bot-a @bot-b Let's work on this together in this thread. @bot-a, take the first pass on the implementation plan; @bot-b, review it for edge cases and tag me on any open decisions.</code></blockquote>
   <footer class="card-foot">
-    <a class="src" href="https://x.com/poteto/status/2114071326411690209" target="_blank" rel="noopener noreferrer">@poteto · Oct 24, 2026 ↗</a>
+    <a class="src" href="https://x.com/poteto/status/2114071326411690209" target="_blank" rel="noopener noreferrer" style="min-height:32px;display:inline-flex;align-items:center">@poteto · Oct 24, 2026 ↗</a>
     <button class="copy" data-copy="[distilled] @bot-a @bot-b Let's work on this together in this thread. @bot-a, take the first pass on the implementation plan; @bot-b, review it for edge cases and tag me on any open decisions.">Copy</button>
     <button class="more" aria-expanded="false" data-more>Explain</button>
   </footer>
@@ -555,7 +561,7 @@ Highest-reach prompts
   <p class="card-sum">Ask your agent to draw a statechart of your code and check it against formal verification specs like TLA+ to surface bugs and clarify system behavior.</p>
   <blockquote class="prompt"><code>[distilled] Draw a statechart of this module's states and transitions, then write a TLA+ spec to formally check it for unreachable states, deadlocks, or invariant violations.</code></blockquote>
   <footer class="card-foot">
-    <a class="src" href="https://x.com/poteto/status/2113398433977659654" target="_blank" rel="noopener noreferrer">@poteto · Oct 22, 2026 ↗</a>
+    <a class="src" href="https://x.com/poteto/status/2113398433977659654" target="_blank" rel="noopener noreferrer" style="min-height:32px;display:inline-flex;align-items:center">@poteto · Oct 22, 2026 ↗</a>
     <button class="copy" data-copy="[distilled] Draw a statechart of this module's states and transitions, then write a TLA+ spec to formally check it for unreachable states, deadlocks, or invariant violations.">Copy</button>
     <button class="more" aria-expanded="false" data-more>Explain</button>
   </footer>
@@ -573,7 +579,7 @@ Highest-reach prompts
   <p class="card-sum">Improve codebase architecture, types, invariants, and module boundaries so coding agents imitate strong patterns and produce more trustworthy work.</p>
   <blockquote class="prompt"><code>[distilled] Audit this codebase for weak types, unenforced invariants, and blurry module boundaries that could cause a coding agent to copy bad patterns. Propose prioritized architectural improvements that will make future agent-generated changes safer and easier to trust.</code></blockquote>
   <footer class="card-foot">
-    <a class="src" href="https://x.com/poteto/status/2111133080526495985" target="_blank" rel="noopener noreferrer">@poteto · Oct 16, 2026 ↗</a>
+    <a class="src" href="https://x.com/poteto/status/2111133080526495985" target="_blank" rel="noopener noreferrer" style="min-height:32px;display:inline-flex;align-items:center">@poteto · Oct 16, 2026 ↗</a>
     <button class="copy" data-copy="[distilled] Audit this codebase for weak types, unenforced invariants, and blurry module boundaries that could cause a coding agent to copy bad patterns. Propose prioritized architectural improvements that will make future agent-generated changes safer and easier to trust.">Copy</button>
     <button class="more" aria-expanded="false" data-more>Explain</button>
   </footer>
@@ -591,7 +597,7 @@ Highest-reach prompts
   <p class="card-sum">Keep agent skills ultra-concise (~10-20 lines) by distilling engineering best practices into core principles rather than verbose instructions.</p>
   <blockquote class="prompt"><code>[distilled] Compress this agent skill into a ~10-20 line set of core engineering principles or a concise workflow, removing verbose step-by-step instructions that smarter models no longer need.</code></blockquote>
   <footer class="card-foot">
-    <a class="src" href="https://x.com/poteto/status/2110496830429839869" target="_blank" rel="noopener noreferrer">@poteto · Oct 14, 2026 ↗</a>
+    <a class="src" href="https://x.com/poteto/status/2110496830429839869" target="_blank" rel="noopener noreferrer" style="min-height:32px;display:inline-flex;align-items:center">@poteto · Oct 14, 2026 ↗</a>
     <button class="copy" data-copy="[distilled] Compress this agent skill into a ~10-20 line set of core engineering principles or a concise workflow, removing verbose step-by-step instructions that smarter models no longer need.">Copy</button>
     <button class="more" aria-expanded="false" data-more>Explain</button>
   </footer>
@@ -609,7 +615,7 @@ Highest-reach prompts
   <p class="card-sum">Ban and remove most or all code comments—especially ones explaining temporary workarounds—because coding agents imitate existing patterns and will propagate those workarounds across the codebase.</p>
   <blockquote class="prompt"><code>[distilled] Audit this repository for code comments—especially comments explaining temporary workarounds or hacks—and delete them, refactoring any unclear code so it is self-explanatory without comments.</code></blockquote>
   <footer class="card-foot">
-    <a class="src" href="https://x.com/poteto/status/2110149626133438732" target="_blank" rel="noopener noreferrer">@poteto · Oct 13, 2026 ↗</a>
+    <a class="src" href="https://x.com/poteto/status/2110149626133438732" target="_blank" rel="noopener noreferrer" style="min-height:32px;display:inline-flex;align-items:center">@poteto · Oct 13, 2026 ↗</a>
     <button class="copy" data-copy="[distilled] Audit this repository for code comments—especially comments explaining temporary workarounds or hacks—and delete them, refactoring any unclear code so it is self-explanatory without comments.">Copy</button>
     <button class="more" aria-expanded="false" data-more>Explain</button>
   </footer>
@@ -627,7 +633,7 @@ Highest-reach prompts
   <p class="card-sum">When juggling many parallel agent threads, ask the agent for an executive summary of changes since your last message and enough context to act on any blockers.</p>
   <blockquote class="prompt"><code>/bro catch me up on everything since my last message, and if there are any action items for me give me enough context (exec summary) to make a call</code></blockquote>
   <footer class="card-foot">
-    <a class="src" href="https://x.com/poteto/status/2109024196760305861" target="_blank" rel="noopener noreferrer">@poteto · Oct 10, 2026 ↗</a>
+    <a class="src" href="https://x.com/poteto/status/2109024196760305861" target="_blank" rel="noopener noreferrer" style="min-height:32px;display:inline-flex;align-items:center">@poteto · Oct 10, 2026 ↗</a>
     <button class="copy" data-copy="/bro catch me up on everything since my last message, and if there are any action items for me give me enough context (exec summary) to make a call">Copy</button>
     <button class="more" aria-expanded="false" data-more>Explain</button>
   </footer>
@@ -645,7 +651,7 @@ Highest-reach prompts
   <p class="card-sum">Point your agent at a community showcase thread and ask it to suggest ways it can help with your own work and life.</p>
   <blockquote class="prompt"><code>hey @bot read this whole quoted thread and suggest ideas for how you can help me with my work and my life</code></blockquote>
   <footer class="card-foot">
-    <a class="src" href="https://x.com/poteto/status/2108955829550616592" target="_blank" rel="noopener noreferrer">@poteto · Oct 10, 2026 ↗</a>
+    <a class="src" href="https://x.com/poteto/status/2108955829550616592" target="_blank" rel="noopener noreferrer" style="min-height:32px;display:inline-flex;align-items:center">@poteto · Oct 10, 2026 ↗</a>
     <button class="copy" data-copy="hey @bot read this whole quoted thread and suggest ideas for how you can help me with my work and my life">Copy</button>
     <button class="more" aria-expanded="false" data-more>Explain</button>
   </footer>
@@ -663,7 +669,7 @@ Highest-reach prompts
   <p class="card-sum">Ask your existing agent to build a dedicated engineer bot wired up with cloud agents, pstack, and project grouping for related tasks.</p>
   <blockquote class="prompt"><code>make me an engineer bot that uses cloud agents and pstack for coding work. it should make a project to group together related tasks</code></blockquote>
   <footer class="card-foot">
-    <a class="src" href="https://x.com/poteto/status/2108592835046101383" target="_blank" rel="noopener noreferrer">@poteto · Oct 9, 2026 ↗</a>
+    <a class="src" href="https://x.com/poteto/status/2108592835046101383" target="_blank" rel="noopener noreferrer" style="min-height:32px;display:inline-flex;align-items:center">@poteto · Oct 9, 2026 ↗</a>
     <button class="copy" data-copy="make me an engineer bot that uses cloud agents and pstack for coding work. it should make a project to group together related tasks">Copy</button>
     <button class="more" aria-expanded="false" data-more>Explain</button>
   </footer>
@@ -681,7 +687,7 @@ Highest-reach prompts
   <p class="card-sum">Prompt your agent to monitor a topic on X and send a daily digest that turns the best community ideas into concrete suggestions for your own workflow.</p>
   <blockquote class="prompt"><code>hi @bot look out for interesting things people are doing with Grok Bot on X and slack me a daily digest at 9am. if there’s anything relevant, pick the coolest ideas and suggest how I can use it to improve my workflow</code></blockquote>
   <footer class="card-foot">
-    <a class="src" href="https://x.com/poteto/status/2108232222163812795" target="_blank" rel="noopener noreferrer">@poteto · Oct 8, 2026 ↗</a>
+    <a class="src" href="https://x.com/poteto/status/2108232222163812795" target="_blank" rel="noopener noreferrer" style="min-height:32px;display:inline-flex;align-items:center">@poteto · Oct 8, 2026 ↗</a>
     <button class="copy" data-copy="hi @bot look out for interesting things people are doing with Grok Bot on X and slack me a daily digest at 9am. if there’s anything relevant, pick the coolest ideas and suggest how I can use it to improve my workflow">Copy</button>
     <button class="more" aria-expanded="false" data-more>Explain</button>
   </footer>
@@ -699,7 +705,7 @@ Highest-reach prompts
   <p class="card-sum">Connect your agent to your apps and services so it can gather context and help decide what work you should be doing.</p>
   <blockquote class="prompt"><code>[distilled] Pull context from my connected apps and services and recommend the most important work I should be doing right now.</code></blockquote>
   <footer class="card-foot">
-    <a class="src" href="https://x.com/poteto/status/2107510472601985336" target="_blank" rel="noopener noreferrer">@poteto · Oct 6, 2026 ↗</a>
+    <a class="src" href="https://x.com/poteto/status/2107510472601985336" target="_blank" rel="noopener noreferrer" style="min-height:32px;display:inline-flex;align-items:center">@poteto · Oct 6, 2026 ↗</a>
     <button class="copy" data-copy="[distilled] Pull context from my connected apps and services and recommend the most important work I should be doing right now.">Copy</button>
     <button class="more" aria-expanded="false" data-more>Explain</button>
   </footer>
@@ -717,7 +723,7 @@ Highest-reach prompts
   <p class="card-sum">Talk through your unstructured thoughts over voice for several minutes, then ask the agent to restate the problem and your goals.</p>
   <blockquote class="prompt"><code>[distilled] Based on everything I just said, restate the problem and my goals clearly, and flag any open questions before we start.</code></blockquote>
   <footer class="card-foot">
-    <a class="src" href="https://x.com/poteto/status/2104745542828122358" target="_blank" rel="noopener noreferrer">@poteto · Sep 29, 2026 ↗</a>
+    <a class="src" href="https://x.com/poteto/status/2104745542828122358" target="_blank" rel="noopener noreferrer" style="min-height:32px;display:inline-flex;align-items:center">@poteto · Sep 29, 2026 ↗</a>
     <button class="copy" data-copy="[distilled] Based on everything I just said, restate the problem and my goals clearly, and flag any open questions before we start.">Copy</button>
     <button class="more" aria-expanded="false" data-more>Explain</button>
   </footer>
@@ -735,7 +741,7 @@ Highest-reach prompts
   <p class="card-sum">Ask the agent to restate your goals and problem in its own words to surface misunderstandings before it starts executing.</p>
   <blockquote class="prompt"><code>restate in your own words what you think my goals are and what the problem i'm trying to solve is</code></blockquote>
   <footer class="card-foot">
-    <a class="src" href="https://x.com/poteto/status/2104744961904394699" target="_blank" rel="noopener noreferrer">@poteto · Sep 29, 2026 ↗</a>
+    <a class="src" href="https://x.com/poteto/status/2104744961904394699" target="_blank" rel="noopener noreferrer" style="min-height:32px;display:inline-flex;align-items:center">@poteto · Sep 29, 2026 ↗</a>
     <button class="copy" data-copy="restate in your own words what you think my goals are and what the problem i'm trying to solve is">Copy</button>
     <button class="more" aria-expanded="false" data-more>Explain</button>
   </footer>
@@ -753,7 +759,7 @@ Highest-reach prompts
   <p class="card-sum">Drag related agent chats into a Cursor Project so a single coordinator agent can supervise them all while keeping your sidebar clean.</p>
   <blockquote class="prompt"><code>[distilled] Review the status of all agent chats currently in this project, summarize what each one has completed or is blocked on, and tell me what needs my input next.</code></blockquote>
   <footer class="card-foot">
-    <a class="src" href="https://x.com/poteto/status/2098186080839475568" target="_blank" rel="noopener noreferrer">@poteto · Sep 10, 2026 ↗</a>
+    <a class="src" href="https://x.com/poteto/status/2098186080839475568" target="_blank" rel="noopener noreferrer" style="min-height:32px;display:inline-flex;align-items:center">@poteto · Sep 10, 2026 ↗</a>
     <button class="copy" data-copy="[distilled] Review the status of all agent chats currently in this project, summarize what each one has completed or is blocked on, and tell me what needs my input next.">Copy</button>
     <button class="more" aria-expanded="false" data-more>Explain</button>
   </footer>
@@ -771,7 +777,7 @@ Highest-reach prompts
   <p class="card-sum">Run scheduled agent routines hourly or a few times a day instead of every few minutes to prevent burning through your token budget.</p>
   <blockquote class="prompt"><code>[distilled] Before creating this scheduled routine, suggest the lowest effective cadence (such as hourly or a few times a day) rather than a high-frequency interval, and state how many times per day it will run.</code></blockquote>
   <footer class="card-foot">
-    <a class="src" href="https://x.com/poteto/status/2091368467060662497" target="_blank" rel="noopener noreferrer">@poteto · Aug 23, 2026 ↗</a>
+    <a class="src" href="https://x.com/poteto/status/2091368467060662497" target="_blank" rel="noopener noreferrer" style="min-height:32px;display:inline-flex;align-items:center">@poteto · Aug 23, 2026 ↗</a>
     <button class="copy" data-copy="[distilled] Before creating this scheduled routine, suggest the lowest effective cadence (such as hourly or a few times a day) rather than a high-frequency interval, and state how many times per day it will run.">Copy</button>
     <button class="more" aria-expanded="false" data-more>Explain</button>
   </footer>
@@ -789,7 +795,7 @@ Highest-reach prompts
   <p class="card-sum">Whenever you manually correct a coding agent, eliminate that class of mistake permanently—first via architecture or data structures, then via CI lint rules or tests.</p>
   <blockquote class="prompt"><code>[distilled] I just had to manually correct you on &lt;mistake&gt;. Don't just patch this instance—first check if we can categorically eliminate this class of bug through better architecture or data structures; if not, add a lint rule or test so CI catches it automatically.</code></blockquote>
   <footer class="card-foot">
-    <a class="src" href="https://x.com/poteto/status/2089067865098113024" target="_blank" rel="noopener noreferrer">@poteto · Aug 16, 2026 ↗</a>
+    <a class="src" href="https://x.com/poteto/status/2089067865098113024" target="_blank" rel="noopener noreferrer" style="min-height:32px;display:inline-flex;align-items:center">@poteto · Aug 16, 2026 ↗</a>
     <button class="copy" data-copy="[distilled] I just had to manually correct you on &lt;mistake&gt;. Don't just patch this instance—first check if we can categorically eliminate this class of bug through better architecture or data structures; if not, add a lint rule or test so CI catches it automatically.">Copy</button>
     <button class="more" aria-expanded="false" data-more>Explain</button>
   </footer>
@@ -807,7 +813,7 @@ Highest-reach prompts
   <p class="card-sum">Keep a single local coordinator agent to manage tasks while offloading all implementation work to cloud subagents.</p>
   <blockquote class="prompt"><code>[distilled] Act as my local coordinator agent. Do not implement the changes directly; instead, break the work into tasks, spawn cloud subagents to execute them, and manage their progress until everything is complete.</code></blockquote>
   <footer class="card-foot">
-    <a class="src" href="https://x.com/poteto/status/2084844251100438890" target="_blank" rel="noopener noreferrer">@poteto · Aug 5, 2026 ↗</a>
+    <a class="src" href="https://x.com/poteto/status/2084844251100438890" target="_blank" rel="noopener noreferrer" style="min-height:32px;display:inline-flex;align-items:center">@poteto · Aug 5, 2026 ↗</a>
     <button class="copy" data-copy="[distilled] Act as my local coordinator agent. Do not implement the changes directly; instead, break the work into tasks, spawn cloud subagents to execute them, and manage their progress until everything is complete.">Copy</button>
     <button class="more" aria-expanded="false" data-more>Explain</button>
   </footer>
@@ -825,7 +831,7 @@ Highest-reach prompts
   <p class="card-sum">Package a narrow cleanup task like deleting useless comments into a slash-command skill driven by an exaggerated, enthusiastic persona.</p>
   <blockquote class="prompt"><code>[distilled] You are the Comment Sicko, and you get a real thrill from deleting useless comments. Audit the touched files and ruthlessly remove redundant, obvious, or noise comments, keeping only those that explain non-obvious intent.</code></blockquote>
   <footer class="card-foot">
-    <a class="src" href="https://x.com/poteto/status/2084151518169895147" target="_blank" rel="noopener noreferrer">@poteto · Aug 3, 2026 ↗</a>
+    <a class="src" href="https://x.com/poteto/status/2084151518169895147" target="_blank" rel="noopener noreferrer" style="min-height:32px;display:inline-flex;align-items:center">@poteto · Aug 3, 2026 ↗</a>
     <button class="copy" data-copy="[distilled] You are the Comment Sicko, and you get a real thrill from deleting useless comments. Audit the touched files and ruthlessly remove redundant, obvious, or noise comments, keeping only those that explain non-obvious intent.">Copy</button>
     <button class="more" aria-expanded="false" data-more>Explain</button>
   </footer>
@@ -843,7 +849,7 @@ Highest-reach prompts
   <p class="card-sum">Give your coding agent a dedicated verification skill that teaches it how to run the project, and keep it maintained as the codebase evolves.</p>
   <blockquote class="prompt"><code>[distilled] Create a reusable verification skill for this repository that teaches you how to run the project and verify changes, and update it whenever the setup changes.</code></blockquote>
   <footer class="card-foot">
-    <a class="src" href="https://x.com/poteto/status/2082874054483255805" target="_blank" rel="noopener noreferrer">@poteto · Jul 30, 2026 ↗</a>
+    <a class="src" href="https://x.com/poteto/status/2082874054483255805" target="_blank" rel="noopener noreferrer" style="min-height:32px;display:inline-flex;align-items:center">@poteto · Jul 30, 2026 ↗</a>
     <button class="copy" data-copy="[distilled] Create a reusable verification skill for this repository that teaches you how to run the project and verify changes, and update it whenever the setup changes.">Copy</button>
     <button class="more" aria-expanded="false" data-more>Explain</button>
   </footer>
@@ -861,7 +867,7 @@ Highest-reach prompts
   <p class="card-sum">Spawn multiple parallel verifier agents on a pull request using a fast, cheap model instead of relying on a single verifier.</p>
   <blockquote class="prompt"><code>[distilled] Spawn a verification swarm of parallel subagents using a fast, low-cost model to verify this PR—having each check a different angle such as correctness, edge cases, regressions, and tests—then summarize all findings.</code></blockquote>
   <footer class="card-foot">
-    <a class="src" href="https://x.com/poteto/status/2082556871358251345" target="_blank" rel="noopener noreferrer">@poteto · Jul 29, 2026 ↗</a>
+    <a class="src" href="https://x.com/poteto/status/2082556871358251345" target="_blank" rel="noopener noreferrer" style="min-height:32px;display:inline-flex;align-items:center">@poteto · Jul 29, 2026 ↗</a>
     <button class="copy" data-copy="[distilled] Spawn a verification swarm of parallel subagents using a fast, low-cost model to verify this PR—having each check a different angle such as correctness, edge cases, regressions, and tests—then summarize all findings.">Copy</button>
     <button class="more" aria-expanded="false" data-more>Explain</button>
   </footer>
@@ -879,7 +885,7 @@ Highest-reach prompts
   <p class="card-sum">Pit multiple frontier models against each other in an arena on your hardest problems when token budget allows.</p>
   <blockquote class="prompt"><code>[distilled] /arena Run this task in parallel across our top frontier models, compare their proposed solutions and edge-case handling, and recommend the best implementation.</code></blockquote>
   <footer class="card-foot">
-    <a class="src" href="https://x.com/poteto/status/2075310768984326552" target="_blank" rel="noopener noreferrer">@poteto · Jul 9, 2026 ↗</a>
+    <a class="src" href="https://x.com/poteto/status/2075310768984326552" target="_blank" rel="noopener noreferrer" style="min-height:32px;display:inline-flex;align-items:center">@poteto · Jul 9, 2026 ↗</a>
     <button class="copy" data-copy="[distilled] /arena Run this task in parallel across our top frontier models, compare their proposed solutions and edge-case handling, and recommend the best implementation.">Copy</button>
     <button class="more" aria-expanded="false" data-more>Explain</button>
   </footer>
@@ -897,7 +903,7 @@ Highest-reach prompts
   <p class="card-sum">Pipe top user feedback from X via MCP into your issues channel so a coding agent can automatically triage and fix it.</p>
   <blockquote class="prompt"><code>[distilled] Using the X MCP, find the top recent user feedback and bug reports for our product, post them to our issues channel, and trigger automatic triage and fixing for actionable issues.</code></blockquote>
   <footer class="card-foot">
-    <a class="src" href="https://x.com/poteto/status/2071993461578813477" target="_blank" rel="noopener noreferrer">@poteto · Jun 30, 2026 ↗</a>
+    <a class="src" href="https://x.com/poteto/status/2071993461578813477" target="_blank" rel="noopener noreferrer" style="min-height:32px;display:inline-flex;align-items:center">@poteto · Jun 30, 2026 ↗</a>
     <button class="copy" data-copy="[distilled] Using the X MCP, find the top recent user feedback and bug reports for our product, post them to our issues channel, and trigger automatic triage and fixing for actionable issues.">Copy</button>
     <button class="more" aria-expanded="false" data-more>Explain</button>
   </footer>
@@ -915,7 +921,7 @@ Highest-reach prompts
   <p class="card-sum">Have your lead agent author codemods and custom skills for subagents before parallelizing a large refactor.</p>
   <blockquote class="prompt"><code>[distilled] Before fanning out this large refactor to subagents, write reusable codemods and custom skills for them so every parallel worker applies the migration consistently.</code></blockquote>
   <footer class="card-foot">
-    <a class="src" href="https://x.com/poteto/status/2059870196559700428" target="_blank" rel="noopener noreferrer">@poteto · May 28, 2026 ↗</a>
+    <a class="src" href="https://x.com/poteto/status/2059870196559700428" target="_blank" rel="noopener noreferrer" style="min-height:32px;display:inline-flex;align-items:center">@poteto · May 28, 2026 ↗</a>
     <button class="copy" data-copy="[distilled] Before fanning out this large refactor to subagents, write reusable codemods and custom skills for them so every parallel worker applies the migration consistently.">Copy</button>
     <button class="more" aria-expanded="false" data-more>Explain</button>
   </footer>
@@ -933,7 +939,7 @@ Highest-reach prompts
   <p class="card-sum">Use a strong manager model like Opus to orchestrate, prompt, and control other coding models rather than letting them self-orchestrate.</p>
   <blockquote class="prompt"><code>[distilled] Act as the manager agent for this workflow. Break the task into scoped steps, write the exact instructions for the worker model on each step, verify its output before advancing, and course-correct if it drifts.</code></blockquote>
   <footer class="card-foot">
-    <a class="src" href="https://x.com/poteto/status/2059793670359204225" target="_blank" rel="noopener noreferrer">@poteto · May 28, 2026 ↗</a>
+    <a class="src" href="https://x.com/poteto/status/2059793670359204225" target="_blank" rel="noopener noreferrer" style="min-height:32px;display:inline-flex;align-items:center">@poteto · May 28, 2026 ↗</a>
     <button class="copy" data-copy="[distilled] Act as the manager agent for this workflow. Break the task into scoped steps, write the exact instructions for the worker model on each step, verify its output before advancing, and course-correct if it drifts.">Copy</button>
     <button class="more" aria-expanded="false" data-more>Explain</button>
   </footer>
@@ -951,7 +957,7 @@ Highest-reach prompts
   <p class="card-sum">Give your coding agent both debug mode and programmatic app control (like CDP) so it can reproduce, inspect, and fix bugs end-to-end.</p>
   <blockquote class="prompt"><code>[distilled] Reproduce this bug by controlling the running app via CDP, inspect the runtime state in debug mode to isolate the root cause, apply the fix, and re-run the CDP reproduction steps to verify it's resolved.</code></blockquote>
   <footer class="card-foot">
-    <a class="src" href="https://x.com/poteto/status/2054428503299514677" target="_blank" rel="noopener noreferrer">@poteto · May 13, 2026 ↗</a>
+    <a class="src" href="https://x.com/poteto/status/2054428503299514677" target="_blank" rel="noopener noreferrer" style="min-height:32px;display:inline-flex;align-items:center">@poteto · May 13, 2026 ↗</a>
     <button class="copy" data-copy="[distilled] Reproduce this bug by controlling the running app via CDP, inspect the runtime state in debug mode to isolate the root cause, apply the fix, and re-run the CDP reproduction steps to verify it's resolved.">Copy</button>
     <button class="more" aria-expanded="false" data-more>Explain</button>
   </footer>
@@ -969,7 +975,7 @@ Highest-reach prompts
   <p class="card-sum">Route subagents to different frontier models based on their strengths—using Opus for prose, evals, and subplanning, and GPT for rapid performance hillclimbing.</p>
   <blockquote class="prompt"><code>[distilled] Orchestrate this task by matching each subagent's model to its role: assign Opus to subplanning, prose, and evals, and assign GPT to rapid iterative hillclimbing on performance.</code></blockquote>
   <footer class="card-foot">
-    <a class="src" href="https://x.com/poteto/status/2052436584931451009" target="_blank" rel="noopener noreferrer">@poteto · May 7, 2026 ↗</a>
+    <a class="src" href="https://x.com/poteto/status/2052436584931451009" target="_blank" rel="noopener noreferrer" style="min-height:32px;display:inline-flex;align-items:center">@poteto · May 7, 2026 ↗</a>
     <button class="copy" data-copy="[distilled] Orchestrate this task by matching each subagent's model to its role: assign Opus to subplanning, prose, and evals, and assign GPT to rapid iterative hillclimbing on performance.">Copy</button>
     <button class="more" aria-expanded="false" data-more>Explain</button>
   </footer>
