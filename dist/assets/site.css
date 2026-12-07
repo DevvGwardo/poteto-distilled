@@ -36,6 +36,7 @@ code { font-family: var(--mono); font-size: 0.92em; }
 .nav.stuck { border-color: var(--line); }
 .nav-in { display: flex; align-items: center; gap: 24px; height: 64px; }
 .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 650; letter-spacing: -0.01em; text-decoration: none; }
+.brand-link { min-height: 44px; }
 .brand img { border-radius: 50%; }
 .badge { font: 600 10px/1 var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--accent); background: var(--accent-soft); padding: 4px 6px; border-radius: 999px; }
 .nav-links { display: flex; gap: 22px; margin-left: auto; font-size: 14.5px; color: var(--ink-2); }
@@ -155,7 +156,8 @@ h2 { font-size: clamp(30px, 3.4vw, 44px); line-height: 1.08; letter-spacing: -0.
 .prompt { margin: 0 0 14px; padding: 12px 14px; background: var(--paper-2); border-left: 2px solid var(--accent); border-radius: 0 6px 6px 0; flex: 1; }
 .prompt code { display: block; font-size: 12.5px; line-height: 1.6; color: var(--ink); white-space: pre-wrap; }
 .card-foot { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
-.card-foot a { text-decoration: none; color: var(--muted); }
+.card-foot a { text-decoration: none; color: var(--muted); display: inline-flex; align-items: center; min-height: 32px; }
+.card-foot a:not(.src) { display: inline; }
 .card-foot a:hover { color: var(--accent); }
 .copy, .more { margin-left: auto; border: 1px solid var(--line-2); background: transparent; color: var(--ink-2); font: 500 11.5px/1 var(--font); height: 28px; padding: 0 10px; border-radius: 5px; cursor: pointer; transition: background .2s, color .2s, border-color .2s, transform .15s; }
 .copy:hover, .more:hover { border-color: var(--ink); background: var(--ink); color: var(--paper); }
@@ -184,7 +186,7 @@ h2 { font-size: clamp(30px, 3.4vw, 44px); line-height: 1.08; letter-spacing: -0.
 .src-date { white-space: nowrap; color: var(--muted); font-variant-numeric: tabular-nums; }
 .src-out a { color: var(--accent); text-decoration: none; font-weight: 550; }
 .src-out a:hover { text-decoration: underline; }
-.sources td a[target] { font: 500 12px/1 var(--mono); color: var(--muted); text-decoration: none; }
+.sources td a[target] { font: 500 12px/1 var(--mono); color: var(--muted); text-decoration: none; display: inline-flex; align-items: center; min-height: 32px; }
 .sources td a[target]:hover { color: var(--ink); }
 
 /* footer */

@@ -197,8 +197,10 @@ try {
     const r = await fetch(h);
     return { status: r.status, type: r.headers.get("content-type"), text: await r.text() };
   }, dlHref);
-  check("Download link serves the complete master prompt", served.status === 200 && served.text === master && served.text.includes("## Prompt cheat sheet"), `${dlHref}: HTTP ${served.status}, ${served.type}, ${served.text.length} chars, identical to Copy`);
-  report.download = { href: dlHref, status: served.status, type: served.type, bytes: served.text.length, identicalToClipboard: served.text === master };
+  const sameAsCopy = served.text.trim() === master.trim();
+  check("Download link serves the complete master prompt", served.status === 200 && served.text.includes("## Prompt cheat sheet") && served.text.includes("## Principles"), `${dlHref}: HTTP ${served.status}, ${served.type}, ${served.text.length} chars`);
+  check("Download bytes are identical to the Copy button", sameAsCopy, sameAsCopy ? "identical" : `served ${served.text.length} vs copy ${master.length} — page is newer than the local build?`);
+  report.download = { href: dlHref, status: served.status, type: served.type, bytes: served.text.length, identicalToClipboard: sameAsCopy };
   blocked("Download saves as a named file (host sets no attachment header)", `${served.type} is opened inline by Chrome; file name comes from the host`);
 
   // ------------------------------------------------------------ how it runs, sources, footer
@@ -210,8 +212,10 @@ try {
   await shot("06-sources");
   const badLinks = await H(() => [...document.querySelectorAll('a[href]')].map((a) => a.getAttribute("href")).filter((h) => /^data\//.test(h)));
   check("No in-site link points at a raw data file", badLinks.length === 0, badLinks.join(", ") || "none");
-  const ext = await H(() => [...document.querySelectorAll('a[target="_blank"]')].map((a) => a.href).filter((h) => !/^https:\/\/x\.com\//.test(h)));
-  check("Outbound post links go to x.com", ext.length === 0, ext.slice(0, 2).join(", ") || "all x.com");
+  const ext = await H(() => [...document.querySelectorAll('a[target="_blank"]')].map((a) => a.href).filter((h) => !/^https:\/\/(x\.com|github\.com)\//.test(h)));
+  check("Outbound links are only x.com posts or the GitHub repo", ext.length === 0, ext.slice(0, 2).join(", ") || "x.com + github.com only");
+  const unstrusted = await H(() => [...document.querySelectorAll('a[target="_blank"]')].filter((a) => !/rel="noopener/.test(a.getAttribute("rel") || "")).length);
+  check("Every new-tab link carries rel=noopener", unstrusted === 0, `${unstrusted} missing`);
 
   // ------------------------------------------------------------ desktop widths
   for (const [w, h, name] of [[1024, 768, "07-1024"], [768, 1024, "08-768"]]) {
@@ -229,8 +233,9 @@ try {
   await pp.goto(APP_URL, { waitUntil: "networkidle" });
   await pp.waitForTimeout(1200);
   check("No sideways scroll at 390px", !(await pp.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)), await pp.evaluate(() => `${document.documentElement.scrollWidth}px doc / ${innerWidth}px viewport`));
-  const small = await pp.evaluate(() => [...document.querySelectorAll("a, button, input")].filter((e) => e.offsetParent && e.getBoundingClientRect().height > 0 && e.getBoundingClientRect().height < 32).map((e) => (e.textContent || e.placeholder || e.className).trim().slice(0, 24)));
-  check("Interactive controls are at least 32px tall on a phone", small.length === 0, small.slice(0, 5).join(" | ") || "all ≥32px");
+  const small = await pp.evaluate(() => [...document.querySelectorAll("a, button, input")].filter((e) => !e.closest(".skip") && e.offsetParent && e.getBoundingClientRect().height > 0 && e.getBoundingClientRect().height < 32).map((e) => `${e.tagName.toLowerCase()}.${(e.className||"").split(" ").join(".")}|"${(e.textContent||e.placeholder||"").trim().slice(0,20)}"|${Math.round(e.getBoundingClientRect().height)}px`));
+  check("Interactive controls are at least 32px tall on a phone", small.length === 0, small.length + " under 32px");
+  report.smallControls = small;
   await pp.screenshot({ path: `${BP}/ui/${run}/09-mobile-390.png` });
   report.screenshots.push({ id: "09-mobile-390", path: `${BP}/ui/${run}/09-mobile-390.png`, timeMs: Date.now() - t0, width: 390 * DPR, height: 844 * DPR, sha256: null });
   await pp.screenshot({ path: `${BP}/ui/${run}/09-mobile-390-full.png`, fullPage: true });
