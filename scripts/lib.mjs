@@ -180,7 +180,9 @@ async function callOpenAICompatible({ baseURL, apiKey, model, system, user, maxT
 
 function run(cmd, args, { input, timeoutMs = 240000 } = {}) {
   return new Promise((resolve, reject) => {
-    const p = spawn(cmd, args, { stdio: ["pipe", "pipe", "pipe"], shell: process.platform === "win32", env: process.env });
+    // Only batch files need a shell on Windows; a real .exe resolves through PATH.
+    const shell = process.platform === "win32" && /\.(cmd|bat)$/i.test(cmd);
+    const p = spawn(cmd, args, { stdio: ["pipe", "pipe", "pipe"], shell, env: process.env });
     let out = "",
       err = "";
     const timer = setTimeout(() => {

@@ -55,40 +55,40 @@ export async function ingest({ limit, force = [], concurrency = 1 } = {}) {
       if (!res.relevant) {
         state.scanned[id].status = "rejected";
         state.processed[id] = { status: "rejected", at, reason: res.reason };
-        return;
+      } else {
+        for (const e of res.entries) {
+          const entry = {
+            id: makeId(rec.tweet, e.title, taken),
+            category: cfg.distill.masterCategories.includes(e.category) ? e.category : "other",
+            title: e.title,
+            summary: e.summary,
+            insight: e.insight,
+            verbatimPrompt: e.verbatimPrompt || null,
+            expansion: e.verbatimPrompt ? null : e.expansion || null,
+            tags: Array.isArray(e.tags) ? e.tags : [],
+            sources: [
+              {
+                url: rec.tweet.url,
+                author: rec.tweet.author,
+                postedAt: rec.tweet.createdAt,
+                text: rec.tweet.text,
+                quoted: rec.tweet.quoted || null,
+                likes: rec.tweet.metrics?.likes || 0,
+                views: rec.tweet.metrics?.views || null,
+                media: (rec.tweet.media || []).map((m) => ({ cached: m.cached, alt: m.alt, width: m.width, height: m.height })),
+              },
+            ],
+            addedAt: at,
+          };
+          taken.add(entry.id);
+          entries.push(entry);
+          added++;
+        }
+        state.scanned[id].status = "distilled";
+        state.processed[id] = { status: "distilled", at, entries: res.entries.length, reason: res.reason };
+        processed++;
+        log(`  ✓ ${id} → ${res.entries.length} entr${res.entries.length === 1 ? "y" : "ies"}`);
       }
-      for (const e of res.entries) {
-        const entry = {
-          id: makeId(rec.tweet, e.title, taken),
-          category: cfg.distill.masterCategories.includes(e.category) ? e.category : "other",
-          title: e.title,
-          summary: e.summary,
-          insight: e.insight,
-          verbatimPrompt: e.verbatimPrompt || null,
-          expansion: e.verbatimPrompt ? null : e.expansion || null,
-          tags: Array.isArray(e.tags) ? e.tags : [],
-          sources: [
-            {
-              url: rec.tweet.url,
-              author: rec.tweet.author,
-              postedAt: rec.tweet.createdAt,
-              text: rec.tweet.text,
-              quoted: rec.tweet.quoted || null,
-              likes: rec.tweet.metrics?.likes || 0,
-              views: rec.tweet.metrics?.views || null,
-              media: (rec.tweet.media || []).map((m) => ({ cached: m.cached, alt: m.alt, width: m.width, height: m.height })),
-            },
-          ],
-          addedAt: at,
-        };
-        taken.add(entry.id);
-        entries.push(entry);
-        added++;
-      }
-      state.scanned[id].status = "distilled";
-      state.processed[id] = { status: "distilled", at, entries: res.entries.length, reason: res.reason };
-      processed++;
-      log(`  ✓ ${id} → ${res.entries.length} entr${res.entries.length === 1 ? "y" : "ies"}`);
     } catch (e) {
       failed++;
       const quota = /limit|quota|429|exhaust/i.test(e.message);

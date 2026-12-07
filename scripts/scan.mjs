@@ -112,8 +112,10 @@ async function main() {
   const toFetch = [...candidates].filter((id) => {
     const rec = state.processed[id];
     if (rec && rec.status === "distilled") return false;
-    if (rec && rec.status !== "rejected") return !state.scanned[id] || state.scanned[id].mediaPending || state.scanned[id].renderedPending;
-    return !state.scanned[id];
+    const s = state.scanned[id];
+    if (s && (s.mediaPending || s.renderedPending)) return true;
+    if (rec && rec.status === "rejected") return false;
+    return !s;
   });
   log(`fetching ${toFetch.length} posts`);
 
@@ -126,16 +128,19 @@ async function main() {
     Array.from({ length: CONCURRENCY }, async () => {
       while (queue.length) {
         const id = queue.shift();
-        if (state.scanned[id]) continue;
+        const prev = state.scanned[id];
+        if (prev && !prev.mediaPending && !prev.renderedPending) continue;
         const t = await fetchTweet(id);
         if (!t) {
-          state.scanned[id] = { status: "missing", at: new Date().toISOString() };
+          if (!prev) state.scanned[id] = { status: "missing", at: new Date().toISOString() };
           continue;
         }
         const keep = shouldKeep(t, { handle, minChars: cfg.inclusion.minChars });
         if (!keep) {
-          state.scanned[id] = { status: "rejected", at: new Date().toISOString(), why: rejectReason(t, handle, cfg.inclusion.minChars) };
-          rejected++;
+          if (!prev) {
+            state.scanned[id] = { status: "rejected", at: new Date().toISOString(), why: rejectReason(t, handle, cfg.inclusion.minChars) };
+            rejected++;
+          }
           continue;
         }
         const media = await cacheMedia(t);
@@ -143,7 +148,7 @@ async function main() {
         const contentHash = createHash("sha1").update(t.text).digest("hex").slice(0, 12);
         state.scanned[id] = {
           status: "pending",
-          at: new Date().toISOString(),
+          at: prev?.at || new Date().toISOString(),
           tweet: { ...t, media, rendered },
           contentHash,
           mediaPending: media.some((m) => m.cached === null && m.kind === "photo"),
