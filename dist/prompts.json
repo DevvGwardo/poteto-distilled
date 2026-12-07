@@ -1,0 +1,587 @@
+[
+ {
+  "id": "2026-12-02-use-precise-domain-vocabulary",
+  "title": "Use Precise Domain Vocabulary in Prompts",
+  "category": "phrasing",
+  "summary": "Learn and use precise domain terms—like optimistic UI, progressive disclosure, or liveness—so you can ask coding agents for specific behaviors and guarantees.",
+  "insight": "You can only prompt an agent for behaviors and properties you have the vocabulary to name. Established terms from UX (perceived latency, optimistic UI, progressive disclosure, information scent), game feel (coyote time, hitstop, impact frame), and systems or formal methods (graceful degradation, liveness, deadlock freedom, linearizability, vacuously true) compress rich engineering patterns into a few words. Use them when scoping features, polishing interaction quality, or specifying correctness requirements.",
+  "prompt": null,
+  "expansion": "[distilled] Audit this implementation for both feel and correctness: apply optimistic UI, progressive disclosure, and graceful degradation where appropriate, and verify liveness and deadlock freedom while ensuring no checks are vacuously true.",
+  "tags": [
+   "vocabulary",
+   "phrasing",
+   "specificity",
+   "ux",
+   "formal-methods"
+  ],
+  "url": "https://x.com/poteto/status/2128224903812006072",
+  "postedAt": "2026-12-02T20:28:52.000Z",
+  "views": null
+ },
+ {
+  "id": "2026-12-01-convert-scheduled-routines-to",
+  "title": "Convert Scheduled Routines to Event-Based Triggers",
+  "category": "workflow",
+  "summary": "Ask your agent to migrate scheduled routines to event-based ones so it only wakes when something actually happens.",
+  "insight": "Scheduled routines waste tokens and introduce latency by repeatedly polling your apps when nothing has changed. Prompting your agent to convert existing timer-based routines into event-driven triggers lets it stay idle until a real signal—such as a reply, payment, or Slack message—arrives, then act immediately. Use this whenever your agent supports event triggers for workflows you previously ran on a schedule.",
+  "prompt": null,
+  "expansion": "[distilled] Review my current scheduled routines and convert any that can be driven by real events into event-based routines so you only wake up when needed.",
+  "tags": [
+   "event-driven",
+   "routines",
+   "token-efficiency",
+   "automation"
+  ],
+  "url": "https://x.com/poteto/status/2127826975704088770",
+  "postedAt": "2026-12-01T18:07:38.000Z",
+  "views": null
+ },
+ {
+  "id": "2026-11-29-sprinkle-empirical-ly-into",
+  "title": "Sprinkle 'Empirical(ly)' Into Your Prompts",
+  "category": "phrasing",
+  "summary": "Add short phrases like \"be empirical\" or \"prove empirically\" to push agents to test and observe real behavior instead of guessing.",
+  "insight": "Agents often default to reasoning from static code alone, which lets subtle runtime assumptions slip through. Adding \"be empirical\" or \"prove empirically\" nudges the model to run experiments, execute code, and gather observable evidence before declaring a fix or diagnosis complete. Use this phrasing whenever an agent is debugging, making performance claims, or asserting that a change works.",
+  "prompt": "• be empirical\n• prove empirically",
+  "expansion": null,
+  "tags": [
+   "phrasing",
+   "empirical",
+   "verification",
+   "debugging"
+  ],
+  "url": "https://x.com/poteto/status/2127183911050690606",
+  "postedAt": "2026-11-29T23:32:20.000Z",
+  "views": null
+ },
+ {
+  "id": "2026-11-28-write-slightly-delusional-high",
+  "title": "Write Slightly Delusional High-Ambition Prompts",
+  "category": "phrasing",
+  "summary": "Push coding agents toward ambitious, seemingly unrealistic goals—like 100x speedups, halving the codebase, or exhaustive property tests—rather than settling for incremental asks.",
+  "insight": "Most developers under-prompt coding agents by asking for safe, incremental tweaks. Framing a prompt with an ambitious, almost 'delusional' target forces the agent to explore radical simplifications, deep performance wins, or systematic verification that would be tedious by hand. Use this framing when you want step-function improvements in speed, code deletion, or correctness rather than minor patches.",
+  "prompt": "• make this 100x faster\n• delete half the codebase without breaking anything\n• turn every bug we've ever fixed into a property test\n• find all implicit invariants, formally prove them or find counterexamples",
+  "expansion": null,
+  "tags": [
+   "high-ambition",
+   "refactoring",
+   "performance",
+   "property-testing",
+   "formal-verification"
+  ],
+  "url": "https://x.com/poteto/status/2126754224843473374",
+  "postedAt": "2026-11-28T19:04:55.000Z",
+  "views": null
+ },
+ {
+  "id": "2026-11-08-model-implicit-state-machines",
+  "title": "Model Implicit State Machines Per Subsystem",
+  "category": "verification",
+  "summary": "After finding implicit state machines in your app, prompt your agent to create one formal-verification skill per subsystem and visualize key user flows as statecharts.",
+  "insight": "Implicit state machines hidden across an app are a common source of subtle bugs and agent misunderstandings. Scoping formal verification to one skill per subsystem keeps each model focused and reusable as the codebase evolves, while pairing it with statecharts of your most important user flows makes behavior easy to inspect. Run this right after asking your agent to locate implicit state machines in an existing codebase.",
+  "prompt": "use /create-formal-verification-skill to model these state machines, one skill per subsystem. and use /statechart to visualize my most important user flows",
+  "expansion": null,
+  "tags": [
+   "state-machines",
+   "formal-verification",
+   "statechart",
+   "pstack",
+   "skills"
+  ],
+  "url": "https://x.com/poteto/status/2119521036660314339",
+  "postedAt": "2026-11-08T20:02:48.000Z",
+  "views": null
+ },
+ {
+  "id": "2026-11-03-prefer-empirical-and-formal",
+  "title": "Prefer Empirical and Formal Verification",
+  "category": "verification",
+  "summary": "Spend verification tokens on empirical testing combined with formal verification instead of adversarial agent reviews.",
+  "insight": "Adversarial review loops often burn tokens without proving that code actually behaves correctly. Redirecting that token budget toward empirical verification (running real checks and tests) combined with formal verification yields stronger, more grounded confidence. Apply this when tuning your agent workflow or deciding whether to keep adversarial review skills in your stack.",
+  "prompt": null,
+  "expansion": "[distilled] Skip adversarial self-review on this change. Instead, verify it empirically by running the relevant tests and runtime checks, and pair that with formal verification of the core invariants.",
+  "tags": [
+   "verification",
+   "formal-verification",
+   "empirical-testing",
+   "token-budget"
+  ],
+  "url": "https://x.com/poteto/status/2117437607940681849",
+  "postedAt": "2026-11-03T02:04:00.000Z",
+  "views": null
+ },
+ {
+  "id": "2026-10-31-use-a-dedicated-bot",
+  "title": "Use a Dedicated Bot-Designer Agent",
+  "category": "delegation",
+  "summary": "Keep a specialized designer agent on your team whose sole job is creating and refining your other bots, rather than building every bot from scratch yourself.",
+  "insight": "Instead of hand-crafting prompts and configurations for every new agent, delegate agent design to a dedicated meta-agent (like @poteto's 'dr eggbot'). This keeps your team small and high-quality by applying consistent design standards whenever you spin up a new specialist. Use this pattern once you manage more than one or two recurring agents and want repeatable quality across your roster.",
+  "prompt": null,
+  "expansion": "[distilled] Act as my dedicated bot designer. Help me design a small, high-quality team of specialist agents: interview me about the recurring workflows I want to delegate, then draft each agent's role, instructions, and boundaries.",
+  "tags": [
+   "delegation",
+   "meta-agent",
+   "agent-design",
+   "multi-agent"
+  ],
+  "url": "https://x.com/poteto/status/2116576229319233596",
+  "postedAt": "2026-10-31T17:01:11.000Z",
+  "views": null
+ },
+ {
+  "id": "2026-10-24-put-multiple-bots-in",
+  "title": "Put Multiple Bots in Shared Slack",
+  "category": "workflow",
+  "summary": "Add your bots to a shared Slack channel so they can collaborate with each other and with you like teammates.",
+  "insight": "Instead of siloing each agent in a separate 1:1 chat where you have to manually relay context, placing multiple bots in the same Slack channel lets them see each other's output and collaborate directly. Treating bots as teammates in a shared workspace reduces copy-paste overhead and makes it easy to jump in only when human direction is needed. Use this pattern when you have specialized bots that benefit from shared context on the same project.",
+  "prompt": null,
+  "expansion": "[distilled] @bot-a @bot-b Let's work on this together in this thread. @bot-a, take the first pass on the implementation plan; @bot-b, review it for edge cases and tag me on any open decisions.",
+  "tags": [
+   "multi-agent",
+   "slack",
+   "collaboration",
+   "workflow"
+  ],
+  "url": "https://x.com/poteto/status/2114071326411690209",
+  "postedAt": "2026-10-24T19:07:36.000Z",
+  "views": null
+ },
+ {
+  "id": "2026-10-22-pair-statecharts-with-formal",
+  "title": "Pair Statecharts With Formal Verification",
+  "category": "verification",
+  "summary": "Ask your agent to draw a statechart of your code and check it against formal verification specs like TLA+ to surface bugs and clarify system behavior.",
+  "insight": "Having a coding agent visualize your code as a statechart makes complex state transitions easy to inspect at a glance. Pairing that diagram with a formal verification skill (such as TLA+ specs) turns visual exploration into rigorous bug-finding, catching edge cases that standard tests miss. Use this when working on stateful workflows, protocols, or concurrent logic where subtle transition bugs are costly.",
+  "prompt": null,
+  "expansion": "[distilled] Draw a statechart of this module's states and transitions, then write a TLA+ spec to formally check it for unreachable states, deadlocks, or invariant violations.",
+  "tags": [
+   "formal-verification",
+   "statecharts",
+   "tla-plus",
+   "diagrams",
+   "bug-finding"
+  ],
+  "url": "https://x.com/poteto/status/2113398433977659654",
+  "postedAt": "2026-10-22T22:33:46.000Z",
+  "views": null
+ },
+ {
+  "id": "2026-10-16-strengthen-types-and-boundaries",
+  "title": "Strengthen Types and Boundaries for Agents",
+  "category": "workflow",
+  "summary": "Improve codebase architecture, types, invariants, and module boundaries so coding agents imitate strong patterns and produce more trustworthy work.",
+  "insight": "Coding agents heavily imitate existing code patterns, so weak abstractions or loose types get amplified across every agent-generated change. Investing in clear boundaries, strong types, and enforced invariants constrains the solution space and makes agent output easier to trust. Apply this proactively to any codebase where you delegate substantial implementation work to agents.",
+  "prompt": null,
+  "expansion": "[distilled] Audit this codebase for weak types, unenforced invariants, and blurry module boundaries that could cause a coding agent to copy bad patterns. Propose prioritized architectural improvements that will make future agent-generated changes safer and easier to trust.",
+  "tags": [
+   "codebase-hygiene",
+   "types",
+   "invariants",
+   "architecture",
+   "trust"
+  ],
+  "url": "https://x.com/poteto/status/2111133080526495985",
+  "postedAt": "2026-10-16T16:32:04.000Z",
+  "views": null
+ },
+ {
+  "id": "2026-10-14-compress-agent-skills-into",
+  "title": "Compress Agent Skills Into Concise Principles",
+  "category": "spec",
+  "summary": "Keep agent skills ultra-concise (~10-20 lines) by distilling engineering best practices into core principles rather than verbose instructions.",
+  "insight": "As frontier models get smarter, they need less step-by-step hand-holding and respond better to durable, high-signal guidance. Encoding engineering practices as ~10-20 line skills preserves context budget and ages far better than rigid, lengthy playbooks. Use this when authoring new skills or pruning existing ones into short principles and lightweight workflows.",
+  "prompt": null,
+  "expansion": "[distilled] Compress this agent skill into a ~10-20 line set of core engineering principles or a concise workflow, removing verbose step-by-step instructions that smarter models no longer need.",
+  "tags": [
+   "skills",
+   "principles",
+   "context-efficiency",
+   "prompt-design"
+  ],
+  "url": "https://x.com/poteto/status/2110496830429839869",
+  "postedAt": "2026-10-14T22:23:50.000Z",
+  "views": null
+ },
+ {
+  "id": "2026-10-13-ban-and-delete-code",
+  "title": "Ban and Delete Code Comments",
+  "category": "workflow",
+  "summary": "Ban and remove most or all code comments—especially ones explaining temporary workarounds—because coding agents imitate existing patterns and will propagate those workarounds across the codebase.",
+  "insight": "Coding agents heavily mirror whatever conventions and hacks they see in your repository. A seemingly harmless comment documenting a temporary workaround acts like a virus: agents treat it as a sanctioned pattern and quickly spread the same shortcut elsewhere. Enforce a near-total ban on code comments and actively prune existing ones—especially workaround notes—so your codebase only models patterns you want agents to repeat.",
+  "prompt": null,
+  "expansion": "[distilled] Audit this repository for code comments—especially comments explaining temporary workarounds or hacks—and delete them, refactoring any unclear code so it is self-explanatory without comments.",
+  "tags": [
+   "code-comments",
+   "codebase-hygiene",
+   "context-pollution",
+   "agent-behavior"
+  ],
+  "url": "https://x.com/poteto/status/2110149626133438732",
+  "postedAt": "2026-10-13T23:24:10.000Z",
+  "views": null
+ },
+ {
+  "id": "2026-10-10-ask-for-decision-ready",
+  "title": "Ask for Decision-Ready Catch-Up Summaries",
+  "category": "phrasing",
+  "summary": "When juggling many parallel agent threads, ask the agent for an executive summary of changes since your last message and enough context to act on any blockers.",
+  "insight": "Running many parallel agent projects makes context switching the primary bottleneck, because scrolling through long transcripts burns time and attention. Asking specifically for what changed since your last message plus decision-ready context turns the agent into a briefing layer instead of a raw log. Use this prompt whenever you return to a long-running or background agent thread and need to quickly unblock it or make a judgment call.",
+  "prompt": "/bro catch me up on everything since my last message, and if there are any action items for me give me enough context (exec summary) to make a call",
+  "expansion": null,
+  "tags": [
+   "parallel-agents",
+   "context-switching",
+   "exec-summary",
+   "catch-up"
+  ],
+  "url": "https://x.com/poteto/status/2109024196760305861",
+  "postedAt": "2026-10-10T20:52:06.000Z",
+  "views": null
+ },
+ {
+  "id": "2026-10-10-mine-community-threads-for-2",
+  "title": "Mine Community Threads for Agent Ideas",
+  "category": "exploration",
+  "summary": "Point your agent at a community showcase thread and ask it to suggest ways it can help with your own work and life.",
+  "insight": "It is easy to underuse an agent simply because you haven't imagined what to delegate to it. Instead of manually reading through a long thread of other users' workflows and translating them to your own situation, have the agent ingest the whole thread and propose tailored ideas. Use this whenever you come across a community 'what did you get done this week' thread to rapidly discover new, practical automations.",
+  "prompt": "hey @bot read this whole quoted thread and suggest ideas for how you can help me with my work and my life",
+  "expansion": null,
+  "tags": [
+   "exploration",
+   "workflow-ideas",
+   "thread-mining",
+   "use-cases"
+  ],
+  "url": "https://x.com/poteto/status/2108955829550616592",
+  "postedAt": "2026-10-10T16:20:26.000Z",
+  "views": null
+ },
+ {
+  "id": "2026-10-09-bootstrap-an-engineer-bot",
+  "title": "Bootstrap an Engineer Bot via Meta-Prompt",
+  "category": "delegation",
+  "summary": "Ask your existing agent to build a dedicated engineer bot wired up with cloud agents, pstack, and project grouping for related tasks.",
+  "insight": "Instead of manually configuring a multi-agent coding setup from scratch, you can meta-prompt your current bot to assemble one for you. Specifying the core primitives up front—cloud agents for execution, pstack for stacked changes, and projects to group related tasks—gives the agent a clear architectural blueprint to scaffold. Use this when onboarding to agentic coding or spinning up a new specialized workflow.",
+  "prompt": "make me an engineer bot that uses cloud agents and pstack for coding work. it should make a project to group together related tasks",
+  "expansion": null,
+  "tags": [
+   "meta-prompting",
+   "cloud-agents",
+   "pstack",
+   "project-grouping"
+  ],
+  "url": "https://x.com/poteto/status/2108592835046101383",
+  "postedAt": "2026-10-09T16:18:02.000Z",
+  "views": null
+ },
+ {
+  "id": "2026-10-08-schedule-daily-workflow-improvement",
+  "title": "Schedule Daily Workflow Improvement Digests",
+  "category": "workflow",
+  "summary": "Prompt your agent to monitor a topic on X and send a daily digest that turns the best community ideas into concrete suggestions for your own workflow.",
+  "insight": "Instead of passively scrolling social feeds for tips, delegate monitoring and synthesis to a scheduled agent that delivers a curated digest at a fixed time. Asking the agent to filter for relevance and propose how to apply the best ideas to your own workflow turns raw updates into actionable improvements. Use this pattern whenever a tool or ecosystem is evolving quickly and you want to adopt new techniques without daily manual research.",
+  "prompt": "hi @bot look out for interesting things people are doing with Grok Bot on X and slack me a daily digest at 9am. if there’s anything relevant, pick the coolest ideas and suggest how I can use it to improve my workflow",
+  "expansion": null,
+  "tags": [
+   "scheduled-routine",
+   "daily-digest",
+   "monitoring",
+   "workflow-improvement"
+  ],
+  "url": "https://x.com/poteto/status/2108232222163812795",
+  "postedAt": "2026-10-08T16:25:05.000Z",
+  "views": null
+ },
+ {
+  "id": "2026-10-06-use-agents-for-the",
+  "title": "Use Agents for the First Mile",
+  "category": "workflow",
+  "summary": "Connect your agent to your apps and services so it can gather context and help decide what work you should be doing.",
+  "insight": "Instead of only delegating already-scoped tasks, use an agent for the 'first mile'—figuring out what work you should even be doing at all. Connecting the agent to the different apps and services you use lets it pull scattered context together to surface what matters. Reach for this at the start of a day or cycle when the main bottleneck is deciding what to tackle next.",
+  "prompt": null,
+  "expansion": "[distilled] Pull context from my connected apps and services and recommend the most important work I should be doing right now.",
+  "tags": [
+   "first-mile",
+   "context-gathering",
+   "prioritization",
+   "integrations"
+  ],
+  "url": "https://x.com/poteto/status/2107510472601985336",
+  "postedAt": "2026-10-06T16:37:06.000Z",
+  "views": null
+ },
+ {
+  "id": "2026-09-29-voice-dump-context-then",
+  "title": "Voice-Dump Context Then Restate Goals",
+  "category": "spec",
+  "summary": "Talk through your unstructured thoughts over voice for several minutes, then ask the agent to restate the problem and your goals.",
+  "insight": "Speaking freely is much faster than typing a polished specification, letting you offload messy context, constraints, and intuition without friction. Having the agent restate the problem and your goals turns that raw brain dump into an immediate alignment check so you can catch misunderstandings before work begins. Use this at the start of ambiguous or open-ended tasks when your requirements aren't yet written down.",
+  "prompt": null,
+  "expansion": "[distilled] Based on everything I just said, restate the problem and my goals clearly, and flag any open questions before we start.",
+  "tags": [
+   "voice-input",
+   "problem-framing",
+   "alignment",
+   "spec"
+  ],
+  "url": "https://x.com/poteto/status/2104745542828122358",
+  "postedAt": "2026-09-29T01:30:16.000Z",
+  "views": null
+ },
+ {
+  "id": "2026-09-29-have-the-agent-restate",
+  "title": "Have the Agent Restate Your Goals",
+  "category": "phrasing",
+  "summary": "Ask the agent to restate your goals and problem in its own words to surface misunderstandings before it starts executing.",
+  "insight": "Asking an agent to paraphrase your intent forces it to expose hidden assumptions, missing context, or misaligned priorities before it writes code. Catching a flawed mental model upfront is much cheaper than untangling a wrong implementation later. Use this at the start of ambiguous tasks, complex refactors, or whenever an agent's previous responses feel slightly off-track.",
+  "prompt": "restate in your own words what you think my goals are and what the problem i'm trying to solve is",
+  "expansion": null,
+  "tags": [
+   "alignment",
+   "clarification",
+   "prompt-phrasing",
+   "problem-framing"
+  ],
+  "url": "https://x.com/poteto/status/2104744961904394699",
+  "postedAt": "2026-09-29T01:27:57.000Z",
+  "views": null
+ },
+ {
+  "id": "2026-09-10-group-agent-chats-under",
+  "title": "Group Agent Chats Under a Coordinator",
+  "category": "workflow",
+  "summary": "Drag related agent chats into a Cursor Project so a single coordinator agent can supervise them all while keeping your sidebar clean.",
+  "insight": "Treating Projects as special folders for related agent sessions lets you move existing chats out of a cluttered sidebar and place them under one supervising coordinator agent. This keeps parallel workstreams organized and gives the coordinator shared visibility across the agents working inside that project. Use this whenever you have multiple related agent chats running and want centralized supervision without starting over.",
+  "prompt": null,
+  "expansion": "[distilled] Review the status of all agent chats currently in this project, summarize what each one has completed or is blocked on, and tell me what needs my input next.",
+  "tags": [
+   "cursor-projects",
+   "coordinator-agent",
+   "multi-agent",
+   "sidebar-hygiene",
+   "workflow"
+  ],
+  "url": "https://x.com/poteto/status/2098186080839475568",
+  "postedAt": "2026-09-10T23:05:18.000Z",
+  "views": null
+ },
+ {
+  "id": "2026-08-23-avoid-high-frequency-scheduled",
+  "title": "Avoid High-Frequency Scheduled Agent Routines",
+  "category": "workflow",
+  "summary": "Run scheduled agent routines hourly or a few times a day instead of every few minutes to prevent burning through your token budget.",
+  "insight": "Every trigger of a scheduled routine consumes tokens, so short intervals multiply usage fast—a 15-minute cadence runs nearly 100 times a day. For most recurring tasks, hourly or a few times a day delivers the same practical value at a fraction of the cost. Apply this when configuring automated agent checks or auditing unexpected token burn.",
+  "prompt": null,
+  "expansion": "[distilled] Before creating this scheduled routine, suggest the lowest effective cadence (such as hourly or a few times a day) rather than a high-frequency interval, and state how many times per day it will run.",
+  "tags": [
+   "scheduled-routines",
+   "token-usage",
+   "cost-control",
+   "automation"
+  ],
+  "url": "https://x.com/poteto/status/2091368467060662497",
+  "postedAt": "2026-08-23T03:34:32.000Z",
+  "views": null
+ },
+ {
+  "id": "2026-08-16-eliminate-agent-corrections-permanently",
+  "title": "Eliminate Agent Corrections Permanently",
+  "category": "workflow",
+  "summary": "Whenever you manually correct a coding agent, eliminate that class of mistake permanently—first via architecture or data structures, then via CI lint rules or tests.",
+  "insight": "Every manual intervention is a signal that your codebase or harness permits an avoidable failure mode. Rather than just fixing the one-off output, treat each correction as a prompt to harden the environment so the agent cannot make the same mistake again. In order of value, first try to categorically eliminate the problem through better architecture or data structures, and next codify the constraint as a lint rule or test so CI catches it automatically.",
+  "prompt": null,
+  "expansion": "[distilled] I just had to manually correct you on <mistake>. Don't just patch this instance—first check if we can categorically eliminate this class of bug through better architecture or data structures; if not, add a lint rule or test so CI catches it automatically.",
+  "tags": [
+   "workflow",
+   "verification",
+   "ci",
+   "lint-rules",
+   "architecture"
+  ],
+  "url": "https://x.com/poteto/status/2089067865098113024",
+  "postedAt": "2026-08-16T19:12:46.000Z",
+  "views": null
+ },
+ {
+  "id": "2026-08-05-local-coordinator-spawning-cloud",
+  "title": "Local Coordinator Spawning Cloud Subagents",
+  "category": "delegation",
+  "summary": "Keep a single local coordinator agent to manage tasks while offloading all implementation work to cloud subagents.",
+  "insight": "Instead of running heavy coding tasks locally or juggling multiple agents yourself, designate one local agent as the sole coordinator that spawns cloud subagents (such as Cursor cloud agents) to do the actual work. This keeps your local session focused on high-level management and oversight while cloud workers handle execution in parallel. Use this pattern as a default workflow when you have multiple tasks or long-running work that you want managed from a single local control plane.",
+  "prompt": null,
+  "expansion": "[distilled] Act as my local coordinator agent. Do not implement the changes directly; instead, break the work into tasks, spawn cloud subagents to execute them, and manage their progress until everything is complete.",
+  "tags": [
+   "delegation",
+   "cloud-agents",
+   "coordinator",
+   "workflow"
+  ],
+  "url": "https://x.com/poteto/status/2084844251100438890",
+  "postedAt": "2026-08-05T03:29:38.000Z",
+  "views": null
+ },
+ {
+  "id": "2026-08-03-use-obsessive-personas-for",
+  "title": "Use Obsessive Personas for Cleanup Skills",
+  "category": "phrasing",
+  "summary": "Package a narrow cleanup task like deleting useless comments into a slash-command skill driven by an exaggerated, enthusiastic persona.",
+  "insight": "Coding agents frequently leave behind redundant comments and can be overly cautious when asked to remove them. Wrapping the pass in a dedicated `/no-comments` skill that spawns an obsessive persona—a 'Comment Sicko' who gets a thrill from deleting useless comments—pushes the agent to prune decisively. Use this pattern for repeatable, single-purpose cleanup tasks where you want to overcome default agent timidity.",
+  "prompt": null,
+  "expansion": "[distilled] You are the Comment Sicko, and you get a real thrill from deleting useless comments. Audit the touched files and ruthlessly remove redundant, obvious, or noise comments, keeping only those that explain non-obvious intent.",
+  "tags": [
+   "persona",
+   "skills",
+   "code-cleanup",
+   "comments"
+  ],
+  "url": "https://x.com/poteto/status/2084151518169895147",
+  "postedAt": "2026-08-03T05:36:58.000Z",
+  "views": null
+ },
+ {
+  "id": "2026-07-30-create-and-maintain-a",
+  "title": "Create and Maintain a Verification Skill",
+  "category": "verification",
+  "summary": "Give your coding agent a dedicated verification skill that teaches it how to run the project, and keep it maintained as the codebase evolves.",
+  "insight": "Instead of re-explaining how to run your project in every session, package those instructions into a reusable verification skill your agent can invoke on demand. Pairing skill creation with a maintenance habit keeps the verification instructions accurate as the codebase changes. Use this pattern in any repository where agents need to reliably run and verify their own work.",
+  "prompt": null,
+  "expansion": "[distilled] Create a reusable verification skill for this repository that teaches you how to run the project and verify changes, and update it whenever the setup changes.",
+  "tags": [
+   "verification",
+   "skills",
+   "workflow",
+   "maintenance"
+  ],
+  "url": "https://x.com/poteto/status/2082874054483255805",
+  "postedAt": "2026-07-30T17:00:47.000Z",
+  "views": null
+ },
+ {
+  "id": "2026-07-29-use-verification-swarms-for",
+  "title": "Use Verification Swarms for PRs",
+  "category": "verification",
+  "summary": "Spawn multiple parallel verifier agents on a pull request using a fast, cheap model instead of relying on a single verifier.",
+  "insight": "Access to a good, fast, and inexpensive model changes the cost calculus of agentic review, making it practical to run 'verification swarms' rather than a single verifier. Parallelizing verification across multiple agents lets you check a PR more thoroughly without prohibitive latency or token spend. Reach for this pattern on pull requests whenever a fast, low-cost model makes multi-agent verification cheap enough to run routinely.",
+  "prompt": null,
+  "expansion": "[distilled] Spawn a verification swarm of parallel subagents using a fast, low-cost model to verify this PR—having each check a different angle such as correctness, edge cases, regressions, and tests—then summarize all findings.",
+  "tags": [
+   "verification-swarms",
+   "pr-review",
+   "parallel-agents",
+   "fast-models"
+  ],
+  "url": "https://x.com/poteto/status/2082556871358251345",
+  "postedAt": "2026-07-29T20:00:24.000Z",
+  "views": null
+ },
+ {
+  "id": "2026-07-09-run-a-multi-model",
+  "title": "Run a Multi-Model Arena on Hardest Tasks",
+  "category": "delegation",
+  "summary": "Pit multiple frontier models against each other in an arena on your hardest problems when token budget allows.",
+  "insight": "For the toughest tasks where a single model might get stuck or miss an edge case, running several frontier models in parallel via an arena (such as pstack's /arena) lets you compare approaches and pick the strongest solution. It is token-intensive, so reserve it for high-leverage, hardest-tier problems rather than routine work.",
+  "prompt": null,
+  "expansion": "[distilled] /arena Run this task in parallel across our top frontier models, compare their proposed solutions and edge-case handling, and recommend the best implementation.",
+  "tags": [
+   "multi-model",
+   "arena",
+   "delegation",
+   "hard-tasks"
+  ],
+  "url": "https://x.com/poteto/status/2075310768984326552",
+  "postedAt": "2026-07-09T20:06:59.000Z",
+  "views": null
+ },
+ {
+  "id": "2026-06-30-auto-triage-social-feedback",
+  "title": "Auto-Triage Social Feedback Into Fixes",
+  "category": "workflow",
+  "summary": "Pipe top user feedback from X via MCP into your issues channel so a coding agent can automatically triage and fix it.",
+  "insight": "Closing the loop between real-time public feedback and your codebase removes manual issue-gathering. By using an MCP-connected automation to surface top user feedback and post it to an issues channel, an autonomous coding agent can triage and start fixing high-signal reports without human handoffs. Use this pattern when your product receives steady public feedback that you want turned into fixes continuously.",
+  "prompt": null,
+  "expansion": "[distilled] Using the X MCP, find the top recent user feedback and bug reports for our product, post them to our issues channel, and trigger automatic triage and fixing for actionable issues.",
+  "tags": [
+   "mcp",
+   "triage",
+   "automation",
+   "feedback-loop"
+  ],
+  "url": "https://x.com/poteto/status/2071993461578813477",
+  "postedAt": "2026-06-30T16:25:11.000Z",
+  "views": null
+ },
+ {
+  "id": "2026-05-28-write-codemods-and-skills",
+  "title": "Write Codemods and Skills for Subagents",
+  "category": "delegation",
+  "summary": "Have your lead agent author codemods and custom skills for subagents before parallelizing a large refactor.",
+  "insight": "When tackling a large-scale migration, having the orchestrating agent first build codemods and custom skills gives parallel subagents shared tooling and instructions. This keeps parallel edits consistent and offloads mechanical transformations from manual agent turns. Use this pattern when a refactor spans many files and you want to fan out the migration across subagents.",
+  "prompt": null,
+  "expansion": "[distilled] Before fanning out this large refactor to subagents, write reusable codemods and custom skills for them so every parallel worker applies the migration consistently.",
+  "tags": [
+   "delegation",
+   "subagents",
+   "codemods",
+   "skills",
+   "refactoring"
+  ],
+  "url": "https://x.com/poteto/status/2059870196559700428",
+  "postedAt": "2026-05-28T05:31:40.000Z",
+  "views": null
+ },
+ {
+  "id": "2026-05-28-orchestrate-worker-models-with",
+  "title": "Orchestrate Worker Models With a Manager",
+  "category": "delegation",
+  "summary": "Use a strong manager model like Opus to orchestrate, prompt, and control other coding models rather than letting them self-orchestrate.",
+  "insight": "Powerful coding models like Codex can go off the rails when given complete freedom to plan, prompt, and control themselves. Splitting orchestration from execution lets a model that excels at managing agents (such as Opus) direct other models in a multi-model workflow. Use this pattern when a worker model is strong at execution but unreliable at staying on track autonomously.",
+  "prompt": null,
+  "expansion": "[distilled] Act as the manager agent for this workflow. Break the task into scoped steps, write the exact instructions for the worker model on each step, verify its output before advancing, and course-correct if it drifts.",
+  "tags": [
+   "multi-model",
+   "orchestration",
+   "delegation",
+   "agent-management"
+  ],
+  "url": "https://x.com/poteto/status/2059793670359204225",
+  "postedAt": "2026-05-28T00:27:34.000Z",
+  "views": null
+ },
+ {
+  "id": "2026-05-13-pair-debug-mode-with",
+  "title": "Pair Debug Mode With CDP Control",
+  "category": "workflow",
+  "summary": "Give your coding agent both debug mode and programmatic app control (like CDP) so it can reproduce, inspect, and fix bugs end-to-end.",
+  "insight": "Agents struggle to fix runtime bugs when they can only read static code and guess at state. Pairing an agent's debug mode with Chrome DevTools Protocol (CDP) or an equivalent automation interface lets the agent drive the running app, reproduce the issue, inspect live state, and verify the fix itself. Use this setup whenever a bug involves UI interactions, state transitions, or runtime behavior that unit tests alone don't capture.",
+  "prompt": null,
+  "expansion": "[distilled] Reproduce this bug by controlling the running app via CDP, inspect the runtime state in debug mode to isolate the root cause, apply the fix, and re-run the CDP reproduction steps to verify it's resolved.",
+  "tags": [
+   "debugging",
+   "cdp",
+   "verification",
+   "cursor",
+   "runtime-control"
+  ],
+  "url": "https://x.com/poteto/status/2054428503299514677",
+  "postedAt": "2026-05-13T05:08:19.000Z",
+  "views": null
+ },
+ {
+  "id": "2026-05-07-match-frontier-models-to",
+  "title": "Match frontier models to task types",
+  "category": "delegation",
+  "summary": "Route subagents to different frontier models based on their strengths—using Opus for prose, evals, and subplanning, and GPT for rapid performance hillclimbing.",
+  "insight": "When orchestrating recursive or multi-agent workflows, a single model rarely excels at every phase of the job. Pairing models by task type lets you use stronger planning, prose, and evaluation capabilities (such as Opus for subplanners, prose, and evals) alongside fast iterative optimization (such as GPT hillclimbing on performance). Use this pattern on complex tasks that split cleanly into planning or evaluation versus tight optimization loops.",
+  "prompt": null,
+  "expansion": "[distilled] Orchestrate this task by matching each subagent's model to its role: assign Opus to subplanning, prose, and evals, and assign GPT to rapid iterative hillclimbing on performance.",
+  "tags": [
+   "multi-agent",
+   "model-routing",
+   "delegation",
+   "hillclimbing"
+  ],
+  "url": "https://x.com/poteto/status/2052436584931451009",
+  "postedAt": "2026-05-07T17:13:08.000Z",
+  "views": null
+ }
+]

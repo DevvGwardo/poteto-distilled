@@ -1,0 +1,89 @@
+# poteto, distilled
+
+> A living prompt library from poteto's X. 32 entries, each sourced to a public post by @poteto.
+
+## Master prompt
+
+# @poteto: master prompt
+
+> The distilled prompting system of @poteto (https://x.com/poteto) — 32 entries drawn from posts between 2026-05-07 and 2026-12-02, rebuilt daily.
+> Paste this as a system prompt, or as the top of a fresh agent session. Every line below is sourced; the source for each entry is linked in the library.
+
+## Principles
+
+- **Ask for the outcome, not the steps.** The strongest prompts state a result and let the agent find the path. Name the target — fast, simple, correct — and let it choose the means. _(https://x.com/poteto/status/2054428503299514677)_
+- **Give the agent a way to check its own work.** An agent that can run the thing, read the result and try again converges; one that can only guess drifts. Wire in tests, a browser it can drive, or an eval it can call. _(https://x.com/poteto/status/2054428503299514677)_
+- **Match the model to the job.** Planning, prose and evaluation reward one model; tight optimisation loops reward another. Route subagents by task type instead of using one model for everything. _(https://x.com/poteto/status/2052436584931451009)_
+- **Make constraints explicit and verifiable.** Requirements the agent cannot check are wishes. Phrase constraints as things a test, a compiler or a reviewer could confirm.
+- **Ask for deletion, not addition.** "Delete half the codebase without breaking anything" forces simplification that "refactor this" does not. Prefer prompts that shrink the surface area.
+
+## How to run a session
+
+1. **Convert Scheduled Routines to Event-Based Triggers.** Ask your agent to migrate scheduled routines to event-based ones so it only wakes when something actually happens.
+2. **Put Multiple Bots in Shared Slack.** Add your bots to a shared Slack channel so they can collaborate with each other and with you like teammates.
+3. **Strengthen Types and Boundaries for Agents.** Improve codebase architecture, types, invariants, and module boundaries so coding agents imitate strong patterns and produce more trustworthy work.
+4. **Ban and Delete Code Comments.** Ban and remove most or all code comments—especially ones explaining temporary workarounds—because coding agents imitate existing patterns and will propagate those workarounds across the codebase.
+5. **Use Agents for the First Mile.** Connect your agent to your apps and services so it can gather context and help decide what work you should be doing.
+6. **Group Agent Chats Under a Coordinator.** Drag related agent chats into a Cursor Project so a single coordinator agent can supervise them all while keeping your sidebar clean.
+7. **Avoid High-Frequency Scheduled Agent Routines.** Run scheduled agent routines hourly or a few times a day instead of every few minutes to prevent burning through your token budget.
+8. **Eliminate Agent Corrections Permanently.** Whenever you manually correct a coding agent, eliminate that class of mistake permanently—first via architecture or data structures, then via CI lint rules or tests.
+
+## Prompt cheat sheet
+
+- `• be empirical • prove empirically` — Sprinkle 'Empirical(ly)' Into Your Prompts
+- `use /create-formal-verification-skill to model these state machines, one skill per subsystem. and use /statechart to visualize my most important user flows` — Model Implicit State Machines Per Subsystem
+- `hey @bot read this whole quoted thread and suggest ideas for how you can help me with my work and my life` — Mine Community Threads for Agent Ideas
+- `make me an engineer bot that uses cloud agents and pstack for coding work. it should make a project to group together related tasks` — Bootstrap an Engineer Bot via Meta-Prompt
+- `hi @bot look out for interesting things people are doing with Grok Bot on X and slack me a daily digest at 9am. if there’s anything relevant, pick the coolest ideas and suggest how I can use it to improve my workflow` — Schedule Daily Workflow Improvement Digests
+- `• make this 100x faster • delete half the codebase without breaking anything • turn every bug we've ever fixed into a property test • find all implicit invariants, formally prove them or find counterexamples` — Write Slightly Delusional High-Ambition Prompts
+- `/bro catch me up on everything since my last message, and if there are any action items for me give me enough context (exec summary) to make a call` — Ask for Decision-Ready Catch-Up Summaries
+- `restate in your own words what you think my goals are and what the problem i'm trying to solve is` — Have the Agent Restate Your Goals
+
+## Highest-reach prompts
+
+- `• be empirical • prove empirically` _(Nov 29, 2026, 2026-11-29)_
+- `• make this 100x faster • delete half the codebase without breaking anything • turn every bug we've ever fixed into a property test • find all implicit invariants, formally prove them or find counterexamples` _(Nov 28, 2026, 2026-11-28)_
+- `use /create-formal-verification-skill to model these state machines, one skill per subsystem. and use /statechart to visualize my most important user flows` _(Nov 8, 2026, 2026-11-08)_
+- `/bro catch me up on everything since my last message, and if there are any action items for me give me enough context (exec summary) to make a call` _(Oct 10, 2026, 2026-10-10)_
+- `hey @bot read this whole quoted thread and suggest ideas for how you can help me with my work and my life` _(Oct 10, 2026, 2026-10-10)_
+- `make me an engineer bot that uses cloud agents and pstack for coding work. it should make a project to group together related tasks` _(Oct 9, 2026, 2026-10-09)_
+
+---
+
+Use it as a starting system prompt, then delete what doesn't match your work. A prompt library is most useful as a taste to argue with, not a script to follow.
+
+
+## Entries
+
+- [Use Precise Domain Vocabulary in Prompts](https://x.com/poteto/status/2128224903812006072): Learn and use precise domain terms—like optimistic UI, progressive disclosure, or liveness—so you can ask coding agents for specific behaviors and guarantees.
+- [Convert Scheduled Routines to Event-Based Triggers](https://x.com/poteto/status/2127826975704088770): Ask your agent to migrate scheduled routines to event-based ones so it only wakes when something actually happens.
+- [Sprinkle 'Empirical(ly)' Into Your Prompts](https://x.com/poteto/status/2127183911050690606): Add short phrases like "be empirical" or "prove empirically" to push agents to test and observe real behavior instead of guessing. Prompt: • be empirical • prove empirically
+- [Write Slightly Delusional High-Ambition Prompts](https://x.com/poteto/status/2126754224843473374): Push coding agents toward ambitious, seemingly unrealistic goals—like 100x speedups, halving the codebase, or exhaustive property tests—rather than settling for incremental asks. Prompt: • make this 100x faster • delete half the codebase without breaking anything • turn every bug we've ever fixed into a property test • find all implicit invariants, formally prove them or find counterexamples
+- [Model Implicit State Machines Per Subsystem](https://x.com/poteto/status/2119521036660314339): After finding implicit state machines in your app, prompt your agent to create one formal-verification skill per subsystem and visualize key user flows as statecharts. Prompt: use /create-formal-verification-skill to model these state machines, one skill per subsystem. and use /statechart to visualize my most important user flows
+- [Prefer Empirical and Formal Verification](https://x.com/poteto/status/2117437607940681849): Spend verification tokens on empirical testing combined with formal verification instead of adversarial agent reviews.
+- [Use a Dedicated Bot-Designer Agent](https://x.com/poteto/status/2116576229319233596): Keep a specialized designer agent on your team whose sole job is creating and refining your other bots, rather than building every bot from scratch yourself.
+- [Put Multiple Bots in Shared Slack](https://x.com/poteto/status/2114071326411690209): Add your bots to a shared Slack channel so they can collaborate with each other and with you like teammates.
+- [Pair Statecharts With Formal Verification](https://x.com/poteto/status/2113398433977659654): Ask your agent to draw a statechart of your code and check it against formal verification specs like TLA+ to surface bugs and clarify system behavior.
+- [Strengthen Types and Boundaries for Agents](https://x.com/poteto/status/2111133080526495985): Improve codebase architecture, types, invariants, and module boundaries so coding agents imitate strong patterns and produce more trustworthy work.
+- [Compress Agent Skills Into Concise Principles](https://x.com/poteto/status/2110496830429839869): Keep agent skills ultra-concise (~10-20 lines) by distilling engineering best practices into core principles rather than verbose instructions.
+- [Ban and Delete Code Comments](https://x.com/poteto/status/2110149626133438732): Ban and remove most or all code comments—especially ones explaining temporary workarounds—because coding agents imitate existing patterns and will propagate those workarounds across the codebase.
+- [Ask for Decision-Ready Catch-Up Summaries](https://x.com/poteto/status/2109024196760305861): When juggling many parallel agent threads, ask the agent for an executive summary of changes since your last message and enough context to act on any blockers. Prompt: /bro catch me up on everything since my last message, and if there are any action items for me give me enough context (exec summary) to make a call
+- [Mine Community Threads for Agent Ideas](https://x.com/poteto/status/2108955829550616592): Point your agent at a community showcase thread and ask it to suggest ways it can help with your own work and life. Prompt: hey @bot read this whole quoted thread and suggest ideas for how you can help me with my work and my life
+- [Bootstrap an Engineer Bot via Meta-Prompt](https://x.com/poteto/status/2108592835046101383): Ask your existing agent to build a dedicated engineer bot wired up with cloud agents, pstack, and project grouping for related tasks. Prompt: make me an engineer bot that uses cloud agents and pstack for coding work. it should make a project to group together related tasks
+- [Schedule Daily Workflow Improvement Digests](https://x.com/poteto/status/2108232222163812795): Prompt your agent to monitor a topic on X and send a daily digest that turns the best community ideas into concrete suggestions for your own workflow. Prompt: hi @bot look out for interesting things people are doing with Grok Bot on X and slack me a daily digest at 9am. if there’s anything relevant, pick the coolest ideas and suggest how I can use it to improve my workflow
+- [Use Agents for the First Mile](https://x.com/poteto/status/2107510472601985336): Connect your agent to your apps and services so it can gather context and help decide what work you should be doing.
+- [Voice-Dump Context Then Restate Goals](https://x.com/poteto/status/2104745542828122358): Talk through your unstructured thoughts over voice for several minutes, then ask the agent to restate the problem and your goals.
+- [Have the Agent Restate Your Goals](https://x.com/poteto/status/2104744961904394699): Ask the agent to restate your goals and problem in its own words to surface misunderstandings before it starts executing. Prompt: restate in your own words what you think my goals are and what the problem i'm trying to solve is
+- [Group Agent Chats Under a Coordinator](https://x.com/poteto/status/2098186080839475568): Drag related agent chats into a Cursor Project so a single coordinator agent can supervise them all while keeping your sidebar clean.
+- [Avoid High-Frequency Scheduled Agent Routines](https://x.com/poteto/status/2091368467060662497): Run scheduled agent routines hourly or a few times a day instead of every few minutes to prevent burning through your token budget.
+- [Eliminate Agent Corrections Permanently](https://x.com/poteto/status/2089067865098113024): Whenever you manually correct a coding agent, eliminate that class of mistake permanently—first via architecture or data structures, then via CI lint rules or tests.
+- [Local Coordinator Spawning Cloud Subagents](https://x.com/poteto/status/2084844251100438890): Keep a single local coordinator agent to manage tasks while offloading all implementation work to cloud subagents.
+- [Use Obsessive Personas for Cleanup Skills](https://x.com/poteto/status/2084151518169895147): Package a narrow cleanup task like deleting useless comments into a slash-command skill driven by an exaggerated, enthusiastic persona.
+- [Create and Maintain a Verification Skill](https://x.com/poteto/status/2082874054483255805): Give your coding agent a dedicated verification skill that teaches it how to run the project, and keep it maintained as the codebase evolves.
+- [Use Verification Swarms for PRs](https://x.com/poteto/status/2082556871358251345): Spawn multiple parallel verifier agents on a pull request using a fast, cheap model instead of relying on a single verifier.
+- [Run a Multi-Model Arena on Hardest Tasks](https://x.com/poteto/status/2075310768984326552): Pit multiple frontier models against each other in an arena on your hardest problems when token budget allows.
+- [Auto-Triage Social Feedback Into Fixes](https://x.com/poteto/status/2071993461578813477): Pipe top user feedback from X via MCP into your issues channel so a coding agent can automatically triage and fix it.
+- [Write Codemods and Skills for Subagents](https://x.com/poteto/status/2059870196559700428): Have your lead agent author codemods and custom skills for subagents before parallelizing a large refactor.
+- [Orchestrate Worker Models With a Manager](https://x.com/poteto/status/2059793670359204225): Use a strong manager model like Opus to orchestrate, prompt, and control other coding models rather than letting them self-orchestrate.
+- [Pair Debug Mode With CDP Control](https://x.com/poteto/status/2054428503299514677): Give your coding agent both debug mode and programmatic app control (like CDP) so it can reproduce, inspect, and fix bugs end-to-end.
+- [Match frontier models to task types](https://x.com/poteto/status/2052436584931451009): Route subagents to different frontier models based on their strengths—using Opus for prose, evals, and subplanning, and GPT for rapid performance hillclimbing.

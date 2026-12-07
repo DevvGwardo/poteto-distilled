@@ -1,0 +1,31 @@
+{
+  "target": {
+    "handle": "poteto",
+    "display": "@poteto",
+    "url": "https://x.com/poteto"
+  },
+  "brand": {
+    "name": "poteto, distilled",
+    "tagline": "A living prompt library from poteto's X",
+    "year": 2026
+  },
+  "scan": {
+    "lookbackDays": 10
+  },
+  "inclusion": {
+    "minChars": 60
+  },
+  "distill": {
+    "batchSize": 8,
+    "maxBatchesPerRun": 6,
+    "masterCategories": [
+      "phrasing",
+      "spec",
+      "exploration",
+      "verification",
+      "delegation",
+      "workflow",
+      "other"
+    ]
+  }
+}

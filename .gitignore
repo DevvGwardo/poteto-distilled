@@ -1,0 +1,12 @@
+node_modules/
+.taste-skill/
+shots/
+*.log
+b2.log
+b3.log
+b4.log
+b5.log
+data/tweets.js
+data/tweet.js
+data/*archive*.json
+.env

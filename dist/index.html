@@ -1,0 +1,1167 @@
+<!doctype html>
+<html lang="en" data-type="software">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>poteto, distilled — a living prompt library from poteto's X</title>
+<meta name="description" content="A self-updating distillation of @poteto's AI-coding prompts: 32 sourced prompts, a master prompt, and a skill. Rebuilt every day.">
+<meta property="og:title" content="poteto, distilled">
+<meta property="og:description" content="32 sourced AI-coding prompts from @poteto, distilled daily into one master prompt.">
+<meta property="og:image" content="assets/brand/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FAF8F3">
+<link rel="icon" href="assets/brand/favicon.png" type="image/png">
+<style>/* poteto, distilled — one warm paper system, ink text, one green accent. */
+:root {
+  --paper: #faf8f3;
+  --paper-2: #f2eee5;
+  --ink: #17170f;
+  --ink-2: #3a3a2f;
+  --muted: #6f6e62;
+  --line: #e2ddd0;
+  --line-2: #d3ccbc;
+  --accent: #2f6b34;
+  --accent-ink: #ffffff;
+  --accent-soft: #e7f0e4;
+  --amber: #b06a12;
+  --code-bg: #14150f;
+  --code-ink: #e9e6da;
+  --radius: 6px;
+  --wrap: 1180px;
+  --gutter: 32px;
+  --font: "Söhne", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", "JetBrains Mono", "Cascadia Code", Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.6 var(--font); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+code { font-family: var(--mono); font-size: 0.92em; }
+.wrap { width: min(var(--wrap), calc(100% - var(--gutter) * 2)); margin-inline: auto; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+.skip { position: absolute; left: 12px; top: -40px; background: var(--ink); color: var(--paper); padding: 8px 12px; border-radius: 4px; z-index: 100; }
+.skip:focus { top: 12px; }
+
+/* nav */
+.nav { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--paper) 86%, transparent); backdrop-filter: blur(10px) saturate(1.1); border-bottom: 1px solid transparent; transition: border-color .3s; }
+.nav.stuck { border-color: var(--line); }
+.nav-in { display: flex; align-items: center; gap: 24px; height: 64px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 650; letter-spacing: -0.01em; text-decoration: none; }
+.brand img { border-radius: 50%; }
+.badge { font: 600 10px/1 var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--accent); background: var(--accent-soft); padding: 4px 6px; border-radius: 999px; }
+.nav-links { display: flex; gap: 22px; margin-left: auto; font-size: 14.5px; color: var(--ink-2); }
+.nav-links a { text-decoration: none; position: relative; padding: 4px 0; }
+.nav-links a::after { content: ""; position: absolute; left: 0; right: 100%; bottom: 0; height: 1.5px; background: var(--ink); transition: right .3s cubic-bezier(.2,.7,.2,1); }
+.nav-links a:hover::after { right: 0; }
+.nav-links sup { font: 500 10px/1 var(--mono); color: var(--muted); margin-left: 2px; }
+
+/* buttons */
+.btn { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px; border-radius: var(--radius); font-weight: 600; font-size: 15px; text-decoration: none; border: 1px solid transparent; transition: transform .15s, background-color .2s, color .2s, border-color .2s; will-change: transform; }
+.btn:active { transform: translateY(1px) scale(.99); }
+.btn-solid { background: var(--ink); color: var(--paper); }
+.btn-solid:hover { background: var(--accent); }
+.btn-ghost { border-color: var(--line-2); color: var(--ink); background: transparent; height: 38px; font-size: 14px; }
+.btn-ghost:hover { border-color: var(--ink); }
+.btn-arrow { color: var(--accent); padding: 0 6px; }
+.btn-arrow:hover { gap: 12px; }
+.btn-arrow span { transition: transform .2s; }
+
+/* hero */
+.hero { padding: 76px 0 0; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); gap: 64px; align-items: center; min-height: 520px; }
+.eyebrow { display: inline-flex; align-items: center; gap: 8px; font: 600 12px/1 var(--mono); text-transform: uppercase; letter-spacing: .1em; color: var(--muted); margin: 0 0 18px; }
+.dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 50%, transparent); animation: ping 2.4s infinite; }
+@keyframes ping { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 45%, transparent); } 70%, 100% { box-shadow: 0 0 0 9px transparent; } }
+h1 { font-size: clamp(40px, 5.4vw, 68px); line-height: 1.02; letter-spacing: -0.035em; font-weight: 660; margin: 0 0 24px; }
+h1 em { font-style: normal; color: var(--accent); position: relative; }
+h1 em::after { content: ""; position: absolute; left: 0; right: 0; bottom: .06em; height: .09em; background: var(--accent); opacity: .18; }
+.lede { font-size: 18px; line-height: 1.58; color: var(--ink-2); max-width: 34em; margin: 0 0 30px; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+.hero-facts { display: flex; gap: 36px; margin: 44px 0 0; }
+.hero-facts div { display: flex; flex-direction: column-reverse; gap: 2px; }
+.hero-facts dt { font-size: 26px; font-weight: 620; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.hero-facts dd { margin: 0; font-size: 13px; color: var(--muted); }
+@media (min-width: 769px) { .hero-facts { display: none; } }
+
+.hero-stack { position: relative; height: 470px; }
+.hv-card { position: absolute; top: calc(var(--i) * 34px); right: calc(var(--i) * -18px); width: min(360px, 88%); padding: 20px; background: #fffdf8; border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 1px 0 rgba(23,23,15,.04), 0 18px 40px -24px rgba(23,23,15,.28); transform: rotate(calc((var(--i) - 1) * 1.6deg)); transition: transform .5s cubic-bezier(.2,.7,.2,1), box-shadow .3s; animation: deal .8s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(.15s + var(--i) * .13s); }
+.hero-stack:hover .hv-card { transform: rotate(calc((var(--i) - 1) * 3deg)) translateY(calc(var(--i) * -6px)); }
+@keyframes deal { from { opacity: 0; transform: translate(60px, 30px) rotate(18deg); } to { opacity: 1; } }
+.hv-k { font: 600 10.5px/1 var(--mono); text-transform: uppercase; letter-spacing: .1em; color: var(--accent); margin-bottom: 10px; }
+.hv-t { font-weight: 650; letter-spacing: -0.01em; margin-bottom: 8px; }
+.hv-p { font-family: var(--mono); font-size: 12.5px; line-height: 1.55; color: var(--ink-2); margin: 0 0 14px; }
+.hv-card footer { font-size: 11.5px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 10px; }
+
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 64px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.stat { padding: 22px 24px; border-right: 1px solid var(--line); }
+.stat:last-child { border-right: 0; }
+.stat strong { display: block; font-size: 34px; line-height: 1.05; letter-spacing: -0.03em; font-weight: 620; font-variant-numeric: tabular-nums; }
+.stat span { font-size: 13.5px; color: var(--muted); }
+.stat.accent strong { color: var(--accent); }
+
+/* ticker */
+.ticker { overflow: hidden; border-bottom: 1px solid var(--line); padding: 14px 0; background: var(--paper-2); white-space: nowrap; font: 500 13px/1 var(--mono); color: var(--ink-2); display: flex; }
+.ticker span { display: inline-block; padding-left: 24px; animation: marquee 46s linear infinite; }
+.ticker i { color: var(--accent); font-style: normal; margin: 0 18px; }
+.ticker:hover span { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* sections */
+.section { padding: 108px 0; }
+.section + .section { border-top: 1px solid var(--line); }
+.sec-head { max-width: 640px; margin-bottom: 44px; }
+h2 { font-size: clamp(30px, 3.4vw, 44px); line-height: 1.08; letter-spacing: -0.03em; font-weight: 640; margin: 0 0 14px; }
+.sec-lede { font-size: 17px; color: var(--ink-2); margin: 0; }
+
+/* master */
+.master { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 40px; align-items: start; margin-bottom: 32px; }
+.principles { list-style: none; margin: 0; padding: 0; counter-reset: p; }
+.principles li { position: relative; padding: 0 0 20px 0; margin-bottom: 20px; border-bottom: 1px solid var(--line); font-size: 16.5px; line-height: 1.55; color: var(--ink-2); }
+.principles li:last-child { border-bottom: 0; }
+.principles strong { display: block; color: var(--ink); font-weight: 650; letter-spacing: -0.01em; margin-bottom: 4px; }
+.cheat { display: block; }
+.cheat-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
+.cheat.c-wide { margin-top: 8px; }
+.cheat ol { columns: 2; column-gap: 40px; }
+.cheat li { break-inside: avoid; }
+.code-frame { background: var(--code-bg); border-radius: 10px; overflow: hidden; border: 1px solid #000; box-shadow: 0 30px 60px -40px rgba(0,0,0,.6); }
+.code-bar { display: flex; align-items: center; gap: 14px; padding: 10px 14px; border-bottom: 1px solid #26271f; color: #a7a594; font: 500 12px/1 var(--mono); }
+.lights { display: flex; gap: 6px; }
+.lights i { width: 10px; height: 10px; border-radius: 50%; background: #33342a; }
+.lights i:first-child { background: #5d3b2e; } .lights i:nth-child(2) { background: #5a5230; } .lights i:nth-child(3) { background: #2f4a35; }
+.code-bar .path { margin-left: auto; }
+.code-actions { display: flex; gap: 12px; align-items: center; margin-left: 8px; }
+.code-actions a, .code-actions button { background: none; border: 0; color: #cfd0bf; font: 500 12px/1 var(--mono); cursor: pointer; padding: 4px; text-decoration: none; border-radius: 3px; }
+.code-actions a:hover, .code-actions button:hover { color: #fff; background: #2a2b22; }
+.code-frame pre { margin: 0; padding: 22px; max-height: 460px; overflow: auto; color: var(--code-ink); font: 13px/1.7 var(--mono); tab-size: 2; }
+.cheat { background: #fffdf8; border: 1px solid var(--line); border-radius: 10px; padding: 24px; }
+.cheat h3 { margin: 0 0 14px; font-size: 14px; text-transform: uppercase; letter-spacing: .08em; font: 600 12px/1 var(--mono); color: var(--muted); }
+.cheat ol { margin: 0 0 20px; padding: 0; list-style: none; counter-reset: c; }
+.cheat li { counter-increment: c; display: grid; grid-template-columns: 22px minmax(0,1fr); gap: 10px; padding: 10px 0; border-top: 1px dashed var(--line); font-size: 13.5px; }
+.cheat li:first-child { border-top: 0; }
+.cheat li::before { content: counter(c, decimal-leading-zero); font: 600 11px/1.7 var(--mono); color: var(--accent); }
+.cheat code { color: var(--ink); background: var(--paper-2); padding: 2px 5px; border-radius: 4px; font-size: 12px; }
+
+/* library */
+.lib-bar { display: flex; justify-content: space-between; gap: 18px; align-items: center; margin-bottom: 28px; flex-wrap: wrap; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { height: 34px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line-2); background: transparent; font: 500 13px/1 var(--font); color: var(--ink-2); cursor: pointer; transition: background .2s, color .2s, border-color .2s, transform .15s; }
+.chip span { font: 500 11px/1 var(--mono); color: var(--muted); margin-left: 5px; }
+.chip:hover { border-color: var(--ink); transform: translateY(-1px); }
+.chip.on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.chip.on span { color: color-mix(in srgb, var(--paper) 70%, transparent); }
+.search input { height: 40px; width: 280px; border: 1px solid var(--line-2); border-radius: var(--radius); background: #fffdf8; padding: 0 14px 0 34px; font: 14px var(--font); color: var(--ink); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%236f6e62' stroke-width='1.6'%3E%3Ccircle cx='7' cy='7' r='5'/%3E%3Cpath d='m11 11 4 4'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: 12px center; }
+.search input:focus { border-color: var(--ink); outline: none; box-shadow: 0 0 0 3px var(--accent-soft); }
+
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.card { position: relative; display: flex; flex-direction: column; background: #fffdf8; border: 1px solid var(--line); border-radius: 10px; padding: 20px 20px 16px; transition: transform .2s cubic-bezier(.2,.7,.2,1), box-shadow .25s, border-color .2s; }
+.card:hover { transform: translateY(-2px); box-shadow: 0 20px 40px -30px rgba(23,23,15,.45); border-color: var(--line-2); }
+.card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.tag { font: 600 10.5px/1 var(--mono); text-transform: uppercase; letter-spacing: .1em; color: var(--accent); background: var(--accent-soft); padding: 5px 7px; border-radius: 4px; }
+.kind { font: 600 10.5px/1 var(--mono); text-transform: uppercase; letter-spacing: .08em; padding: 5px 7px; border-radius: 4px; }
+.kind-verbatim { color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); }
+.kind-distilled { color: var(--amber); border: 1px solid color-mix(in srgb, var(--amber) 30%, transparent); }
+.card h3 { margin: 0 0 8px; font-size: 18px; line-height: 1.25; letter-spacing: -0.015em; font-weight: 640; }
+.card-sum { margin: 0 0 14px; font-size: 14.5px; color: var(--ink-2); }
+.prompt { margin: 0 0 14px; padding: 12px 14px; background: var(--paper-2); border-left: 2px solid var(--accent); border-radius: 0 6px 6px 0; flex: 1; }
+.prompt code { display: block; font-size: 12.5px; line-height: 1.6; color: var(--ink); white-space: pre-wrap; }
+.card-foot { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
+.card-foot a { text-decoration: none; color: var(--muted); }
+.card-foot a:hover { color: var(--accent); }
+.copy, .more { margin-left: auto; border: 1px solid var(--line-2); background: transparent; color: var(--ink-2); font: 500 11.5px/1 var(--font); height: 28px; padding: 0 10px; border-radius: 5px; cursor: pointer; transition: background .2s, color .2s, border-color .2s, transform .15s; }
+.copy:hover, .more:hover { border-color: var(--ink); background: var(--ink); color: var(--paper); }
+.copy:active, .more:active { transform: scale(.96); }
+.copy.done { background: var(--accent); border-color: var(--accent); color: #fff; }
+.more { margin-left: 0; }
+.card-insight { margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--line); font-size: 14px; color: var(--ink-2); animation: reveal .3s ease both; }
+.card-insight p { margin: 0 0 10px; }
+.taglist { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; font: 500 11.5px/1 var(--mono); color: var(--muted); }
+@keyframes reveal { from { opacity: 0; transform: translateY(-4px); } }
+.empty { text-align: center; color: var(--muted); padding: 40px 0; }
+
+/* loop */
+.loop { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; border-top: 1px solid var(--line); }
+.loop li { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 20px; padding: 28px 0; border-bottom: 1px solid var(--line); }
+.step-n { font: 600 13px/1 var(--mono); color: var(--accent); padding-top: 6px; }
+.loop h3 { margin: 0 0 6px; font-size: 20px; letter-spacing: -0.015em; font-weight: 640; }
+.loop p { margin: 0 0 8px; color: var(--ink-2); max-width: 62ch; }
+.loop a { font: 500 12px/1 var(--mono); color: var(--accent); text-decoration: none; }
+.loop a:hover { text-decoration: underline; }
+
+/* sources table */
+.sources { width: 100%; border-collapse: collapse; font-size: 14px; }
+.sources th { text-align: left; font: 600 11px/1 var(--mono); text-transform: uppercase; letter-spacing: .09em; color: var(--muted); padding: 0 14px 12px 0; border-bottom: 1px solid var(--ink); }
+.sources td { padding: 16px 14px 16px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.src-date { white-space: nowrap; color: var(--muted); font-variant-numeric: tabular-nums; }
+.src-out a { color: var(--accent); text-decoration: none; font-weight: 550; }
+.src-out a:hover { text-decoration: underline; }
+.sources td a[target] { font: 500 12px/1 var(--mono); color: var(--muted); text-decoration: none; }
+.sources td a[target]:hover { color: var(--ink); }
+
+/* footer */
+.footer { border-top: 1px solid var(--line); padding: 64px 0 32px; background: var(--paper-2); }
+.footer-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 48px; }
+.footer p { max-width: 46ch; margin: 14px 0 0; }
+.muted { color: var(--muted); font-size: 13.5px; }
+.footer-links { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 24px; font-size: 14px; }
+.footer-links a { text-decoration: none; color: var(--ink-2); }
+.footer-links a:hover { color: var(--accent); }
+.footer-line { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line-2); font: 500 12px/1.4 var(--mono); }
+
+/* entrance */
+[data-enter] { animation: enter .7s cubic-bezier(.2,.7,.2,1) both; }
+[data-enter] + [data-enter] { animation-delay: .08s; }
+@keyframes enter { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+/* responsive */
+@media (max-width: 1024px) {
+  .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+  .hero-stack { height: 360px; max-width: 520px; }
+  .hv-card { position: relative; top: auto; right: auto; width: 100%; margin-bottom: 10px; transform: none; animation: enter .6s both; }
+  .hero-stack:hover .hv-card { transform: none; }
+  .master { grid-template-columns: 1fr; }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .footer-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 768px) {
+  :root { --gutter: 20px; }
+  .nav-links { display: none; }
+  .nav-in { justify-content: space-between; gap: 12px; }
+  .nav .btn-ghost { height: 34px; padding: 0 12px; font-size: 13px; flex-shrink: 0; }
+  .cheat ol { columns: 1; }
+  .hero-actions .btn { flex: 1 1 auto; justify-content: center; }
+  .hero { padding-top: 44px; }
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .stat:nth-child(2n) { border-right: 0; }
+  .stat:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+  .section { padding: 72px 0; }
+  .grid { grid-template-columns: 1fr; }
+  .search input { width: 100%; }
+  .lib-bar { flex-direction: column; align-items: stretch; }
+  .hero-stack { display: none; }
+  .loop li { grid-template-columns: 40px minmax(0, 1fr); }
+  .sources thead { display: none; }
+  .sources, .sources tbody, .sources tr, .sources td { display: block; width: 100%; }
+  .sources tr { padding: 18px 0; border-bottom: 1px solid var(--line); }
+  .sources td { padding: 0 0 6px; border: 0; }
+  .sources td.src-date { font: 500 11.5px/1 var(--mono); color: var(--muted); letter-spacing: .04em; }
+  .sources td[data-label] { display: block; }
+  .sources td.src-out a { font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+  .ticker span { animation: none; }
+}
+</style>
+</head>
+<body>
+<header class="nav" data-enter>
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="poteto, distilled home">
+      <img src="assets/brand/mark.png" width="28" height="28" alt="">
+      <span>poteto, distilled</span>
+      <span class="badge">live</span>
+    </a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#master">Master prompt</a>
+      <a href="#library">Library<sup>32</sup></a>
+      <a href="#how">How it works</a>
+    </nav>
+    <a class="btn btn-ghost" href="https://github.com/DevvGwardo/poteto-distilled" data-gh>GitHub ↗</a>
+  </div>
+</header>
+<main>
+<section class="hero" id="top" data-enter>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="dot"></span>Updated daily · Dec 7, 2026</p>
+      <h1>Every good prompt<br>@poteto has<br>posted, <em>distilled.</em></h1>
+      <p class="lede">A bot reads @poteto's public posts each morning, keeps the ones that teach something about prompting coding agents, and turns each into an atomic prompt — in her own words where she gave them, always linked to the source.</p>
+      <div class="hero-actions">
+        <a class="btn btn-solid" href="#library">Read the library</a>
+        <a class="btn btn-arrow" href="#master">Get the master prompt →</a>
+      </div>
+      <dl class="hero-facts">
+        <div><dt>32</dt><dd>sourced prompts</dd></div>
+        <div><dt>3,858</dt><dd>posts read</dd></div>
+        <div><dt>1</dt><dd>master prompt</dd></div>
+      </dl>
+    </div>
+    <div class="hero-stack" aria-hidden="true"><article class="hv-card" style="--i:0">
+      <div class="hv-k">phrasing</div>
+      <div class="hv-t">Sprinkle 'Empirical(ly)' Into Your Prompts</div>
+      <p class="hv-p">• be empirical
+• prove empirically</p>
+      <footer>@poteto · Nov 29, 2026</footer>
+    </article><article class="hv-card" style="--i:1">
+      <div class="hv-k">phrasing</div>
+      <div class="hv-t">Write Slightly Delusional High-Ambition Prompts</div>
+      <p class="hv-p">• make this 100x faster
+• delete half the codebase without breaking anything
+• turn every bug we've ever fixed into a property test
+• find all implici</p>
+      <footer>@poteto · Nov 28, 2026</footer>
+    </article><article class="hv-card" style="--i:2">
+      <div class="hv-k">verification</div>
+      <div class="hv-t">Model Implicit State Machines Per Subsystem</div>
+      <p class="hv-p">use /create-formal-verification-skill to model these state machines, one skill per subsystem. and use /statechart to visualize my most important user </p>
+      <footer>@poteto · Nov 8, 2026</footer>
+    </article></div>
+  </div>
+  <div class="wrap stats" data-enter>
+    <div class="stat "><strong data-count="3858">3858</strong><span>public posts read</span></div>
+    <div class="stat "><strong data-count="33">33</strong><span>kept for transferable advice</span></div>
+    <div class="stat "><strong data-count="8">8</strong><span>verbatim prompts</span></div>
+    <div class="stat accent"><strong data-count="32">32</strong><span>entries in the library</span></div>
+  </div>
+</section>
+<div class="ticker" aria-hidden="true"><span>Ask for the outcome, not the steps <i>✳</i> Give the agent a way to check its own work <i>✳</i> Match the model to the job <i>✳</i> Make constraints explicit and verifiable <i>✳</i> Ask for deletion, not addition <i>✳</i></span><span>Ask for the outcome, not the steps <i>✳</i> Give the agent a way to check its own work <i>✳</i> Match the model to the job <i>✳</i> Make constraints explicit and verifiable <i>✳</i> Ask for deletion, not addition <i>✳</i></span></div>
+<section class="section" id="master" data-enter>
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">The engram</p>
+      <h2>The whole library, as one prompt.</h2>
+      <p class="sec-lede">Compressed daily into principles, a session workflow and a cheat sheet. Paste it into any agent's system prompt, or drop <code>POTETO_SKILL.md</code> into Claude Code.</p>
+    </div>
+    <div class="master">
+      <ul class="principles"><li><strong>Ask for the outcome, not the steps.</strong> The strongest prompts state a result and let the agent find the path. Name the target — fast, simple, correct — and let it choose the means.</li><li><strong>Give the agent a way to check its own work.</strong> An agent that can run the thing, read the result and try again converges; one that can only guess drifts. Wire in tests, a browser it can drive, or an eval it can call.</li><li><strong>Match the model to the job.</strong> Planning, prose and evaluation reward one model; tight optimisation loops reward another. Route subagents by task type instead of using one model for everything.</li><li><strong>Make constraints explicit and verifiable.</strong> Requirements the agent cannot check are wishes. Phrase constraints as things a test, a compiler or a reviewer could confirm.</li><li><strong>Ask for deletion, not addition.</strong> &quot;Delete half the codebase without breaking anything&quot; forces simplification that &quot;refactor this&quot; does not. Prefer prompts that shrink the surface area.</li></ul>
+      <div class="code-frame" role="region" aria-label="Master prompt">
+        <div class="code-bar"><span class="lights"><i></i><i></i><i></i></span><span class="path">master-prompt.md</span>
+          <span class="code-actions">
+            <a href="../master-prompt.md" download>Download</a>
+            <button class="copy" data-copy-target="#master-md">Copy</button>
+          </span>
+        </div>
+        <pre id="master-md" tabindex="0"><code data-md="# @poteto: master prompt &gt; The distilled prompting system of @poteto (https://x.com/poteto) — 32 entries drawn from posts between 2026-05-07 and 2026-12-02, rebuilt daily. &gt; Paste this as a system prompt, or as the top of a fresh agent session. Every line below is sourced; the source for each entry is linked in the library. ## Principles - **Ask for the outcome, not the steps.** The strongest prompts state a result and let the agent find the path. Name the target — fast, simple, correct — and let it choose the means. _(https://x.com/poteto/status/2054428503299514677)_ - **Give the agent a way to check its own work.** An agent that can run the thing, read the result and try again converges; one that can only guess drifts. Wire in tests, a browser it can drive, or an eval it can call. _(https://x.com/poteto/status/2054428503299514677)_ - **Match the model to the job.** Planning, prose and evaluation reward one model; tight optimisation loops reward another. Route subagents by task type instead of using one model for everything. _(https://x.com/poteto/status/2052436584931451009)_ - **Make constraints explicit and verifiable.** Requirements the agent cannot check are wishes. Phrase constraints as things a test, a compiler or a reviewer could confirm. - **Ask for deletion, not addition.** &quot;Delete half the codebase without breaking anything&quot; forces simplification that &quot;refactor this&quot; does not. Prefer prompts that shrink the surface area. ## How to run a session 1. **Convert Scheduled Routines to Event-Based Triggers.** Ask your agent to migrate scheduled routines to event-based ones so it only wakes when something actually happens. 2. **Put Multiple Bots in Shared Slack.** Add your bots to a shared Slack channel so they can collaborate with each other and with you like teammates. 3. **Strengthen Types and Boundaries for Agents.** Improve codebase architecture, types, invariants, and module boundaries so coding agents imitate strong patterns and produce more trustworthy work. 4. **Ban and Delete Code Comments.** Ban and remove most or all code comments—especially ones explaining temporary workarounds—because coding agents imitate existing patterns and will propagate those workarounds across the codebase. 5. **Use Agents for the First Mile.** Connect your agent to your apps and services so it can gather context and help decide what work you should be doing. 6. **Group Agent Chats Under a Coordinator.** Drag related agent chats into a Cursor Project so a single coordinator agent can supervise them all while keeping your sidebar clean. 7. **Avoid High-Frequency Scheduled Agent Routines.** Run scheduled agent routines hourly or a few times a day instead of every few minutes to prevent burning through your token budget. 8. **Eliminate Agent Corrections Permanently.** Whenever you manually correct a coding agent, eliminate that class of mistake permanently—first via architecture or data structures, then via CI lint rules or tests. ## Prompt cheat sheet - `• be empirical • prove empirically` — Sprinkle 'Empirical(ly)' Into Your Prompts - `use /create-formal-verification-skill to model these state machines, one skill per subsystem. and use /statechart to visualize my most important user flows` — Model Implicit State Machines Per Subsystem - `hey @bot read this whole quoted thread and suggest ideas for how you can help me with my work and my life` — Mine Community Threads for Agent Ideas - `make me an engineer bot that uses cloud agents and pstack for coding work. it should make a project to group together related tasks` — Bootstrap an Engineer Bot via Meta-Prompt - `hi @bot look out for interesting things people are doing with Grok Bot on X and slack me a daily digest at 9am. if there’s anything relevant, pick the coolest ideas and suggest how I can use it to improve my workflow` — Schedule Daily Workflow Improvement Digests - `• make this 100x faster • delete half the codebase without breaking anything • turn every bug we've ever fixed into a property test • find all implicit invariants, formally prove them or find counterexamples` — Write Slightly Delusional High-Ambition Prompts - `/bro catch me up on everything since my last message, and if there are any action items for me give me enough context (exec summary) to make a call` — Ask for Decision-Ready Catch-Up Summaries - `restate in your own words what you think my goals are and what the problem i'm trying to solve is` — Have the Agent Restate Your Goals ## Highest-reach prompts - `• be empirical • prove empirically` _(Nov 29, 2026, 2026-11-29)_ - `• make this 100x faster • delete half the codebase without breaking anything • turn every bug we've ever fixed into a property test • find all implicit invariants, formally prove them or find counterexamples` _(Nov 28, 2026, 2026-11-28)_ - `use /create-formal-verification-skill to model these state machines, one skill per subsystem. and use /statechart to visualize my most important user flows` _(Nov 8, 2026, 2026-11-08)_ - `/bro catch me up on everything since my last message, and if there are any action items for me give me enough context (exec summary) to make a call` _(Oct 10, 2026, 2026-10-10)_ - `hey @bot read this whole quoted thread and suggest ideas for how you can help me with my work and my life` _(Oct 10, 2026, 2026-10-10)_ - `make me an engineer bot that uses cloud agents and pstack for coding work. it should make a project to group together related tasks` _(Oct 9, 2026, 2026-10-09)_ --- Use it as a starting system prompt, then delete what doesn't match your work. A prompt library is most useful as a taste to argue with, not a script to follow.">@poteto: master prompt
+
+The distilled prompting system of @poteto (https://x.com/poteto) — 32 entries drawn from posts between 2026-05-07 and 2026-12-02, rebuilt daily.
+Paste this as a system prompt, or as the top of a fresh agent session. Every line below is sourced; the source for each entry is linked in the library.
+
+Principles
+
+• **Ask for the outcome, not the steps.** The strongest prompts state a result and let the agent find the path. Name the target — fast, simple, correct — and let it choose the means. _(https://x.com/poteto/status/2054428503299514677)_
+• **Give the agent a way to check its own work.** An agent that can run the thing, read the result and try again converges; one that can only guess drifts. Wire in tests, a browser it can drive, or an eval it can call. _(https://x.com/poteto/status/2054428503299514677)_
+• **Match the model to the job.** Planning, prose and evaluation reward one model; tight optimisation loops reward another. Route subagents by task type instead of using one model for everything. _(https://x.com/poteto/status/2052436584931451009)_
+• **Make constraints explicit and verifiable.** Requirements the agent cannot check are wishes. Phrase constraints as things a test, a compiler or a reviewer could confirm.
+• **Ask for deletion, not addition.** &quot;Delete half the codebase without breaking anything&quot; forces simplification that &quot;refactor this&quot; does not. Prefer prompts that shrink the surface area.
+
+How to run a session
+
+1. **Convert Scheduled Routines to Event-Based Triggers.** Ask your agent to migrate scheduled routines to event-based ones so it only wakes when something actually happens.
+2. **Put Multiple Bots in Shared Slack.** Add your bots to a shared Slack channel so they can collaborate with each other and with you like teammates.
+3. **Strengthen Types and Boundaries for Agents.** Improve codebase architecture, types, invariants, and module boundaries so coding agents imitate strong patterns and produce more trustworthy work.
+4. **Ban and Delete Code Comments.** Ban and remove most or all code comments—especially ones explaining temporary workarounds—because coding agents imitate existing patterns and will propagate those workarounds across the codebase.
+5. **Use Agents for the First Mile.** Connect your agent to your apps and services so it can gather context and help decide what work you should be doing.
+6. **Group Agent Chats Under a Coordinator.** Drag related agent chats into a Cursor Project so a single coordinator agent can supervise them all while keeping your sidebar clean.
+7. **Avoid High-Frequency Scheduled Agent Routines.** Run scheduled agent routines hourly or a few times a day instead of every few minutes to prevent burning through your token budget.
+8. **Eliminate Agent Corrections Permanently.** Whenever you manually correct a coding agent, eliminate that class of mistake permanently—first via architecture or data structures, then via CI lint rules or tests.
+
+Prompt cheat sheet
+
+• `• be empirical • prove empirically` — Sprinkle 'Empirical(ly)' Into Your Prompts
+• `use /create-formal-verification-skill to model these state machines, one skill per subsystem. and use /statechart to visualize my most important user flows` — Model Implicit State Machines Per Subsystem
+• `hey @bot read this whole quoted thread and suggest ideas for how you can help me with my work and my life` — Mine Community Threads for Agent Ideas
+• `make me an engineer bot that uses cloud agents and pstack for coding work. it should make a project to group together related tasks` — Bootstrap an Engineer Bot via Meta-Prompt
+• `hi @bot look out for interesting things people are doing with Grok Bot on X and slack me a daily digest at 9am. if there’s anything relevant, pick the coolest ideas and suggest how I can use it to improve my workflow` — Schedule Daily Workflow Improvement Digests
+• `• make this 100x faster • delete half the codebase without breaking anything • turn every bug we've ever fixed into a property test • find all implicit invariants, formally prove them or find counterexamples` — Write Slightly Delusional High-Ambition Prompts
+• `/bro catch me up on everything since my last message, and if there are any action items for me give me enough context (exec summary) to make a call` — Ask for Decision-Ready Catch-Up Summaries
+• `restate in your own words what you think my goals are and what the problem i'm trying to solve is` — Have the Agent Restate Your Goals
+
+Highest-reach prompts
+
+• `• be empirical • prove empirically` _(Nov 29, 2026, 2026-11-29)_
+• `• make this 100x faster • delete half the codebase without breaking anything • turn every bug we've ever fixed into a property test • find all implicit invariants, formally prove them or find counterexamples` _(Nov 28, 2026, 2026-11-28)_
+• `use /create-formal-verification-skill to model these state machines, one skill per subsystem. and use /statechart to visualize my most important user flows` _(Nov 8, 2026, 2026-11-08)_</code></pre>
+      </div>
+    </div>
+    <aside class="cheat c-wide">
+      <div class="cheat-head">
+        <h3>Prompt cheat sheet · strongest verbatim lines</h3>
+        <a class="btn btn-arrow" href="#library">All 32 entries →</a>
+      </div>
+      <ol><li><code>• be empirical • prove empirically</code></li><li><code>use /create-formal-verification-skill to model these state machines, one skill per subsystem. and use /statechart to visualize my most important user flows</code></li><li><code>hey @bot read this whole quoted thread and suggest ideas for how you can help me with my work and my life</code></li><li><code>make me an engineer bot that uses cloud agents and pstack for coding work. it should make a project to group together related tasks</code></li><li><code>hi @bot look out for interesting things people are doing with Grok Bot on X and slack me a daily digest at 9am. if there’s anything relevant, pick the coolest ideas and suggest how I can use it to improve my workflow</code></li><li><code>• make this 100x faster • delete half the codebase without breaking anything • turn every bug we've ever fixed into a property test • find all implicit invariants, formally prove them or find counterexamples</code></li></ol>
+    </aside>
+  </div>
+</section>
+<section class="section" id="library" data-enter>
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">The library</p>
+      <h2>32 prompts, each one sourced.</h2>
+      <p class="sec-lede">Sorted by when she said it. Filter to a category, search for a word, copy what you need.</p>
+    </div>
+    <div class="lib-bar">
+      <div class="chips" role="group" aria-label="Filter by category"><button class="chip on" data-filter="all">All <span>32</span></button><button class="chip" data-filter="workflow">workflow <span>11</span></button><button class="chip" data-filter="delegation">delegation <span>7</span></button><button class="chip" data-filter="phrasing">phrasing <span>6</span></button><button class="chip" data-filter="verification">verification <span>5</span></button><button class="chip" data-filter="spec">spec <span>2</span></button><button class="chip" data-filter="exploration">exploration <span>1</span></button></div>
+      <label class="search"><span class="sr">Search the library</span><input type="search" placeholder="Search prompts, e.g. “property test”" data-search></label>
+    </div>
+    <div class="grid" data-grid><article class="card" data-cat="phrasing" data-text="use precise domain vocabulary in prompts learn and use precise domain terms—like optimistic ui, progressive disclosure, or liveness—so you can ask coding agents for specific behaviors and guarantees. phrasing vocabulary phrasing specificity ux formal-methods [distilled] audit this implementation for both feel and correctness: apply optimistic ui, progressive disclosure, and graceful degradation where appropriate, and verify liveness and deadlock freedom while ensuring no checks are vacuously true.">
+  <header class="card-head">
+    <span class="tag">phrasing</span>
+    <span class="kind kind-distilled">distilled</span>
+  </header>
+  <h3>Use Precise Domain Vocabulary in Prompts</h3>
+  <p class="card-sum">Learn and use precise domain terms—like optimistic UI, progressive disclosure, or liveness—so you can ask coding agents for specific behaviors and guarantees.</p>
+  <blockquote class="prompt"><code>[distilled] Audit this implementation for both feel and correctness: apply optimistic UI, progressive disclosure, and graceful degradation where appropriate, and verify liveness and deadlock freedom while ensuring no checks are vacuously true.</code></blockquote>
+  <footer class="card-foot">
+    <a href="https://x.com/poteto/status/2128224903812006072" target="_blank" rel="noopener">@poteto · Dec 2, 2026 ↗</a>
+    <button class="copy" data-copy="[distilled] Audit this implementation for both feel and correctness: apply optimistic UI, progressive disclosure, and graceful degradation where appropriate, and verify liveness and deadlock freedom while ensuring no checks are vacuously true.">Copy</button>
+    <button class="more" aria-expanded="false" data-more>Explain</button>
+  </footer>
+  <div class="card-insight" hidden>
+    <p>You can only prompt an agent for behaviors and properties you have the vocabulary to name. Established terms from UX (perceived latency, optimistic UI, progressive disclosure, information scent), game feel (coyote time, hitstop, impact frame), and systems or formal methods (graceful degradation, liveness, deadlock freedom, linearizability, vacuously true) compress rich engineering patterns into a few words. Use them when scoping features, polishing interaction quality, or specifying correctness requirements.</p>
+    <ul class="taglist"><li>#vocabulary</li><li>#phrasing</li><li>#specificity</li><li>#ux</li><li>#formal-methods</li></ul>
+  </div>
+</article>
+<article class="card" data-cat="workflow" data-text="convert scheduled routines to event-based triggers ask your agent to migrate scheduled routines to event-based ones so it only wakes when something actually happens. workflow event-driven routines token-efficiency automation [distilled] review my current scheduled routines and convert any that can be driven by real events into event-based routines so you only wake up when needed.">
+  <header class="card-head">
+    <span class="tag">workflow</span>
+    <span class="kind kind-distilled">distilled</span>
+  </header>
+  <h3>Convert Scheduled Routines to Event-Based Triggers</h3>
+  <p class="card-sum">Ask your agent to migrate scheduled routines to event-based ones so it only wakes when something actually happens.</p>
+  <blockquote class="prompt"><code>[distilled] Review my current scheduled routines and convert any that can be driven by real events into event-based routines so you only wake up when needed.</code></blockquote>
+  <footer class="card-foot">
+    <a href="https://x.com/poteto/status/2127826975704088770" target="_blank" rel="noopener">@poteto · Dec 1, 2026 ↗</a>
+    <button class="copy" data-copy="[distilled] Review my current scheduled routines and convert any that can be driven by real events into event-based routines so you only wake up when needed.">Copy</button>
+    <button class="more" aria-expanded="false" data-more>Explain</button>
+  </footer>
+  <div class="card-insight" hidden>
+    <p>Scheduled routines waste tokens and introduce latency by repeatedly polling your apps when nothing has changed. Prompting your agent to convert existing timer-based routines into event-driven triggers lets it stay idle until a real signal—such as a reply, payment, or Slack message—arrives, then act immediately. Use this whenever your agent supports event triggers for workflows you previously ran on a schedule.</p>
+    <ul class="taglist"><li>#event-driven</li><li>#routines</li><li>#token-efficiency</li><li>#automation</li></ul>
+  </div>
+</article>
+<article class="card" data-cat="phrasing" data-text="sprinkle 'empirical(ly)' into your prompts add short phrases like &quot;be empirical&quot; or &quot;prove empirically&quot; to push agents to test and observe real behavior instead of guessing. phrasing phrasing empirical verification debugging • be empirical • prove empirically">
+  <header class="card-head">
+    <span class="tag">phrasing</span>
+    <span class="kind kind-verbatim">verbatim</span>
+  </header>
+  <h3>Sprinkle 'Empirical(ly)' Into Your Prompts</h3>
+  <p class="card-sum">Add short phrases like &quot;be empirical&quot; or &quot;prove empirically&quot; to push agents to test and observe real behavior instead of guessing.</p>
+  <blockquote class="prompt"><code>• be empirical
+• prove empirically</code></blockquote>
+  <footer class="card-foot">
+    <a href="https://x.com/poteto/status/2127183911050690606" target="_blank" rel="noopener">@poteto · Nov 29, 2026 ↗</a>
+    <button class="copy" data-copy="• be empirical • prove empirically">Copy</button>
+    <button class="more" aria-expanded="false" data-more>Explain</button>
+  </footer>
+  <div class="card-insight" hidden>
+    <p>Agents often default to reasoning from static code alone, which lets subtle runtime assumptions slip through. Adding &quot;be empirical&quot; or &quot;prove empirically&quot; nudges the model to run experiments, execute code, and gather observable evidence before declaring a fix or diagnosis complete. Use this phrasing whenever an agent is debugging, making performance claims, or asserting that a change works.</p>
+    <ul class="taglist"><li>#phrasing</li><li>#empirical</li><li>#verification</li><li>#debugging</li></ul>
+  </div>
+</article>
+<article class="card" data-cat="phrasing" data-text="write slightly delusional high-ambition prompts push coding agents toward ambitious, seemingly unrealistic goals—like 100x speedups, halving the codebase, or exhaustive property tests—rather than settling for incremental asks. phrasing high-ambition refactoring performance property-testing formal-verification • make this 100x faster • delete half the codebase without breaking anything • turn every bug we've ever fixed into a property test • find all implicit invariants, formally prove them or find counterexamples">
+  <header class="card-head">
+    <span class="tag">phrasing</span>
+    <span class="kind kind-verbatim">verbatim</span>
+  </header>
+  <h3>Write Slightly Delusional High-Ambition Prompts</h3>
+  <p class="card-sum">Push coding agents toward ambitious, seemingly unrealistic goals—like 100x speedups, halving the codebase, or exhaustive property tests—rather than settling for incremental asks.</p>
+  <blockquote class="prompt"><code>• make this 100x faster
+• delete half the codebase without breaking anything
+• turn every bug we've ever fixed into a property test
+• find all implicit invariants, formally prove them or find counterexamples</code></blockquote>
+  <footer class="card-foot">
+    <a href="https://x.com/poteto/status/2126754224843473374" target="_blank" rel="noopener">@poteto · Nov 28, 2026 ↗</a>
+    <button class="copy" data-copy="• make this 100x faster • delete half the codebase without breaking anything • turn every bug we've ever fixed into a property test • find all implicit invariants, formally prove them or find counterexamples">Copy</button>
+    <button class="more" aria-expanded="false" data-more>Explain</button>
+  </footer>
+  <div class="card-insight" hidden>
+    <p>Most developers under-prompt coding agents by asking for safe, incremental tweaks. Framing a prompt with an ambitious, almost 'delusional' target forces the agent to explore radical simplifications, deep performance wins, or systematic verification that would be tedious by hand. Use this framing when you want step-function improvements in speed, code deletion, or correctness rather than minor patches.</p>
+    <ul class="taglist"><li>#high-ambition</li><li>#refactoring</li><li>#performance</li><li>#property-testing</li><li>#formal-verification</li></ul>
+  </div>
+</article>
+<article class="card" data-cat="verification" data-text="model implicit state machines per subsystem after finding implicit state machines in your app, prompt your agent to create one formal-verification skill per subsystem and visualize key user flows as statecharts. verification state-machines formal-verification statechart pstack skills use /create-formal-verification-skill to model these state machines, one skill per subsystem. and use /statechart to visualize my most important user flows">
+  <header class="card-head">
+    <span class="tag">verification</span>
+    <span class="kind kind-verbatim">verbatim</span>
+  </header>
+  <h3>Model Implicit State Machines Per Subsystem</h3>
+  <p class="card-sum">After finding implicit state machines in your app, prompt your agent to create one formal-verification skill per subsystem and visualize key user flows as statecharts.</p>
+  <blockquote class="prompt"><code>use /create-formal-verification-skill to model these state machines, one skill per subsystem. and use /statechart to visualize my most important user flows</code></blockquote>
+  <footer class="card-foot">
+    <a href="https://x.com/poteto/status/2119521036660314339" target="_blank" rel="noopener">@poteto · Nov 8, 2026 ↗</a>
+    <button class="copy" data-copy="use /create-formal-verification-skill to model these state machines, one skill per subsystem. and use /statechart to visualize my most important user flows">Copy</button>
+    <button class="more" aria-expanded="false" data-more>Explain</button>
+  </footer>
+  <div class="card-insight" hidden>
+    <p>Implicit state machines hidden across an app are a common source of subtle bugs and agent misunderstandings. Scoping formal verification to one skill per subsystem keeps each model focused and reusable as the codebase evolves, while pairing it with statecharts of your most important user flows makes behavior easy to inspect. Run this right after asking your agent to locate implicit state machines in an existing codebase.</p>
+    <ul class="taglist"><li>#state-machines</li><li>#formal-verification</li><li>#statechart</li><li>#pstack</li><li>#skills</li></ul>
+  </div>
+</article>
+<article class="card" data-cat="verification" data-text="prefer empirical and formal verification spend verification tokens on empirical testing combined with formal verification instead of adversarial agent reviews. verification verification formal-verification empirical-testing token-budget [distilled] skip adversarial self-review on this change. instead, verify it empirically by running the relevant tests and runtime checks, and pair that with formal verification of the core invariants.">
+  <header class="card-head">
+    <span class="tag">verification</span>
+    <span class="kind kind-distilled">distilled</span>
+  </header>
+  <h3>Prefer Empirical and Formal Verification</h3>
+  <p class="card-sum">Spend verification tokens on empirical testing combined with formal verification instead of adversarial agent reviews.</p>
+  <blockquote class="prompt"><code>[distilled] Skip adversarial self-review on this change. Instead, verify it empirically by running the relevant tests and runtime checks, and pair that with formal verification of the core invariants.</code></blockquote>
+  <footer class="card-foot">
+    <a href="https://x.com/poteto/status/2117437607940681849" target="_blank" rel="noopener">@poteto · Nov 3, 2026 ↗</a>
+    <button class="copy" data-copy="[distilled] Skip adversarial self-review on this change. Instead, verify it empirically by running the relevant tests and runtime checks, and pair that with formal verification of the core invariants.">Copy</button>
+    <button class="more" aria-expanded="false" data-more>Explain</button>
+  </footer>
+  <div class="card-insight" hidden>
+    <p>Adversarial review loops often burn tokens without proving that code actually behaves correctly. Redirecting that token budget toward empirical verification (running real checks and tests) combined with formal verification yields stronger, more grounded confidence. Apply this when tuning your agent workflow or deciding whether to keep adversarial review skills in your stack.</p>
+    <ul class="taglist"><li>#verification</li><li>#formal-verification</li><li>#empirical-testing</li><li>#token-budget</li></ul>
+  </div>
+</article>
+<article class="card" data-cat="delegation" data-text="use a dedicated bot-designer agent keep a specialized designer agent on your team whose sole job is creating and refining your other bots, rather than building every bot from scratch yourself. delegation delegation meta-agent agent-design multi-agent [distilled] act as my dedicated bot designer. help me design a small, high-quality team of specialist agents: interview me about the recurring workflows i want to delegate, then draft each agent's role, instructions, and boundaries.">
+  <header class="card-head">
+    <span class="tag">delegation</span>
+    <span class="kind kind-distilled">distilled</span>
+  </header>
+  <h3>Use a Dedicated Bot-Designer Agent</h3>
+  <p class="card-sum">Keep a specialized designer agent on your team whose sole job is creating and refining your other bots, rather than building every bot from scratch yourself.</p>
+  <blockquote class="prompt"><code>[distilled] Act as my dedicated bot designer. Help me design a small, high-quality team of specialist agents: interview me about the recurring workflows I want to delegate, then draft each agent's role, instructions, and boundaries.</code></blockquote>
+  <footer class="card-foot">
+    <a href="https://x.com/poteto/status/2116576229319233596" target="_blank" rel="noopener">@poteto · Oct 31, 2026 ↗</a>
+    <button class="copy" data-copy="[distilled] Act as my dedicated bot designer. Help me design a small, high-quality team of specialist agents: interview me about the recurring workflows I want to delegate, then draft each agent's role, instructions, and boundaries.">Copy</button>
+    <button class="more" aria-expanded="false" data-more>Explain</button>
+  </footer>
+  <div class="card-insight" hidden>
+    <p>Instead of hand-crafting prompts and configurations for every new agent, delegate agent design to a dedicated meta-agent (like @poteto's 'dr eggbot'). This keeps your team small and high-quality by applying consistent design standards whenever you spin up a new specialist. Use this pattern once you manage more than one or two recurring agents and want repeatable quality across your roster.</p>
+    <ul class="taglist"><li>#delegation</li><li>#meta-agent</li><li>#agent-design</li><li>#multi-agent</li></ul>
+  </div>
+</article>
+<article class="card" data-cat="workflow" data-text="put multiple bots in shared slack add your bots to a shared slack channel so they can collaborate with each other and with you like teammates. workflow multi-agent slack collaboration workflow [distilled] @bot-a @bot-b let's work on this together in this thread. @bot-a, take the first pass on the implementation plan; @bot-b, review it for edge cases and tag me on any open decisions.">
+  <header class="card-head">
+    <span class="tag">workflow</span>
+    <span class="kind kind-distilled">distilled</span>
+  </header>
+  <h3>Put Multiple Bots in Shared Slack</h3>
+  <p class="card-sum">Add your bots to a shared Slack channel so they can collaborate with each other and with you like teammates.</p>
+  <blockquote class="prompt"><code>[distilled] @bot-a @bot-b Let's work on this together in this thread. @bot-a, take the first pass on the implementation plan; @bot-b, review it for edge cases and tag me on any open decisions.</code></blockquote>
+  <footer class="card-foot">
+    <a href="https://x.com/poteto/status/2114071326411690209" target="_blank" rel="noopener">@poteto · Oct 24, 2026 ↗</a>
+    <button class="copy" data-copy="[distilled] @bot-a @bot-b Let's work on this together in this thread. @bot-a, take the first pass on the implementation plan; @bot-b, review it for edge cases and tag me on any open decisions.">Copy</button>
+    <button class="more" aria-expanded="false" data-more>Explain</button>
+  </footer>
+  <div class="card-insight" hidden>
+    <p>Instead of siloing each agent in a separate 1:1 chat where you have to manually relay context, placing multiple bots in the same Slack channel lets them see each other's output and collaborate directly. Treating bots as teammates in a shared workspace reduces copy-paste overhead and makes it easy to jump in only when human direction is needed. Use this pattern when you have specialized bots that benefit from shared context on the same project.</p>
+    <ul class="taglist"><li>#multi-agent</li><li>#slack</li><li>#collaboration</li><li>#workflow</li></ul>
+  </div>
+</article>
+<article class="card" data-cat="verification" data-text="pair statecharts with formal verification ask your agent to draw a statechart of your code and check it against formal verification specs like tla+ to surface bugs and clarify system behavior. verification formal-verification statecharts tla-plus diagrams bug-finding [distilled] draw a statechart of this module's states and transitions, then write a tla+ spec to formally check it for unreachable states, deadlocks, or invariant violations.">
+  <header class="card-head">
+    <span class="tag">verification</span>
+    <span class="kind kind-distilled">distilled</span>
+  </header>
+  <h3>Pair Statecharts With Formal Verification</h3>
+  <p class="card-sum">Ask your agent to draw a statechart of your code and check it against formal verification specs like TLA+ to surface bugs and clarify system behavior.</p>
+  <blockquote class="prompt"><code>[distilled] Draw a statechart of this module's states and transitions, then write a TLA+ spec to formally check it for unreachable states, deadlocks, or invariant violations.</code></blockquote>
+  <footer class="card-foot">
+    <a href="https://x.com/poteto/status/2113398433977659654" target="_blank" rel="noopener">@poteto · Oct 22, 2026 ↗</a>
+    <button class="copy" data-copy="[distilled] Draw a statechart of this module's states and transitions, then write a TLA+ spec to formally check it for unreachable states, deadlocks, or invariant violations.">Copy</button>
+    <button class="more" aria-expanded="false" data-more>Explain</button>
+  </footer>
+  <div class="card-insight" hidden>
+    <p>Having a coding agent visualize your code as a statechart makes complex state transitions easy to inspect at a glance. Pairing that diagram with a formal verification skill (such as TLA+ specs) turns visual exploration into rigorous bug-finding, catching edge cases that standard tests miss. Use this when working on stateful workflows, protocols, or concurrent logic where subtle transition bugs are costly.</p>
+    <ul class="taglist"><li>#formal-verification</li><li>#statecharts</li><li>#tla-plus</li><li>#diagrams</li><li>#bug-finding</li></ul>
+  </div>
+</article>
+<article class="card" data-cat="workflow" data-text="strengthen types and boundaries for agents improve codebase architecture, types, invariants, and module boundaries so coding agents imitate strong patterns and produce more trustworthy work. workflow codebase-hygiene types invariants architecture trust [distilled] audit this codebase for weak types, unenforced invariants, and blurry module boundaries that could cause a coding agent to copy bad patterns. propose prioritized architectural improvements that will make future agent-generated changes safer and easier to trust.">
+  <header class="card-head">
+    <span class="tag">workflow</span>
+    <span class="kind kind-distilled">distilled</span>
+  </header>
+  <h3>Strengthen Types and Boundaries for Agents</h3>
+  <p class="card-sum">Improve codebase architecture, types, invariants, and module boundaries so coding agents imitate strong patterns and produce more trustworthy work.</p>
+  <blockquote class="prompt"><code>[distilled] Audit this codebase for weak types, unenforced invariants, and blurry module boundaries that could cause a coding agent to copy bad patterns. Propose prioritized architectural improvements that will make future agent-generated changes safer and easier to trust.</code></blockquote>
+  <footer class="card-foot">
+    <a href="https://x.com/poteto/status/2111133080526495985" target="_blank" rel="noopener">@poteto · Oct 16, 2026 ↗</a>
+    <button class="copy" data-copy="[distilled] Audit this codebase for weak types, unenforced invariants, and blurry module boundaries that could cause a coding agent to copy bad patterns. Propose prioritized architectural improvements that will make future agent-generated changes safer and easier to trust.">Copy</button>
+    <button class="more" aria-expanded="false" data-more>Explain</button>
+  </footer>
+  <div class="card-insight" hidden>
+    <p>Coding agents heavily imitate existing code patterns, so weak abstractions or loose types get amplified across every agent-generated change. Investing in clear boundaries, strong types, and enforced invariants constrains the solution space and makes agent output easier to trust. Apply this proactively to any codebase where you delegate substantial implementation work to agents.</p>
+    <ul class="taglist"><li>#codebase-hygiene</li><li>#types</li><li>#invariants</li><li>#architecture</li><li>#trust</li></ul>
+  </div>
+</article>
+<article class="card" data-cat="spec" data-text="compress agent skills into concise principles keep agent skills ultra-concise (~10-20 lines) by distilling engineering best practices into core principles rather than verbose instructions. spec skills principles context-efficiency prompt-design [distilled] compress this agent skill into a ~10-20 line set of core engineering principles or a concise workflow, removing verbose step-by-step instructions that smarter models no longer need.">
+  <header class="card-head">
+    <span class="tag">spec</span>
+    <span class="kind kind-distilled">distilled</span>
+  </header>
+  <h3>Compress Agent Skills Into Concise Principles</h3>
+  <p class="card-sum">Keep agent skills ultra-concise (~10-20 lines) by distilling engineering best practices into core principles rather than verbose instructions.</p>
+  <blockquote class="prompt"><code>[distilled] Compress this agent skill into a ~10-20 line set of core engineering principles or a concise workflow, removing verbose step-by-step instructions that smarter models no longer need.</code></blockquote>
+  <footer class="card-foot">
+    <a href="https://x.com/poteto/status/2110496830429839869" target="_blank" rel="noopener">@poteto · Oct 14, 2026 ↗</a>
+    <button class="copy" data-copy="[distilled] Compress this agent skill into a ~10-20 line set of core engineering principles or a concise workflow, removing verbose step-by-step instructions that smarter models no longer need.">Copy</button>
+    <button class="more" aria-expanded="false" data-more>Explain</button>
+  </footer>
+  <div class="card-insight" hidden>
+    <p>As frontier models get smarter, they need less step-by-step hand-holding and respond better to durable, high-signal guidance. Encoding engineering practices as ~10-20 line skills preserves context budget and ages far better than rigid, lengthy playbooks. Use this when authoring new skills or pruning existing ones into short principles and lightweight workflows.</p>
+    <ul class="taglist"><li>#skills</li><li>#principles</li><li>#context-efficiency</li><li>#prompt-design</li></ul>
+  </div>
+</article>
+<article class="card" data-cat="workflow" data-text="ban and delete code comments ban and remove most or all code comments—especially ones explaining temporary workarounds—because coding agents imitate existing patterns and will propagate those workarounds across the codebase. workflow code-comments codebase-hygiene context-pollution agent-behavior [distilled] audit this repository for code comments—especially comments explaining temporary workarounds or hacks—and delete them, refactoring any unclear code so it is self-explanatory without comments.">
+  <header class="card-head">
+    <span class="tag">workflow</span>
+    <span class="kind kind-distilled">distilled</span>
+  </header>
+  <h3>Ban and Delete Code Comments</h3>
+  <p class="card-sum">Ban and remove most or all code comments—especially ones explaining temporary workarounds—because coding agents imitate existing patterns and will propagate those workarounds across the codebase.</p>
+  <blockquote class="prompt"><code>[distilled] Audit this repository for code comments—especially comments explaining temporary workarounds or hacks—and delete them, refactoring any unclear code so it is self-explanatory without comments.</code></blockquote>
+  <footer class="card-foot">
+    <a href="https://x.com/poteto/status/2110149626133438732" target="_blank" rel="noopener">@poteto · Oct 13, 2026 ↗</a>
+    <button class="copy" data-copy="[distilled] Audit this repository for code comments—especially comments explaining temporary workarounds or hacks—and delete them, refactoring any unclear code so it is self-explanatory without comments.">Copy</button>
+    <button class="more" aria-expanded="false" data-more>Explain</button>
+  </footer>
+  <div class="card-insight" hidden>
+    <p>Coding agents heavily mirror whatever conventions and hacks they see in your repository. A seemingly harmless comment documenting a temporary workaround acts like a virus: agents treat it as a sanctioned pattern and quickly spread the same shortcut elsewhere. Enforce a near-total ban on code comments and actively prune existing ones—especially workaround notes—so your codebase only models patterns you want agents to repeat.</p>
+    <ul class="taglist"><li>#code-comments</li><li>#codebase-hygiene</li><li>#context-pollution</li><li>#agent-behavior</li></ul>
+  </div>
+</article>
+<article class="card" data-cat="phrasing" data-text="ask for decision-ready catch-up summaries when juggling many parallel agent threads, ask the agent for an executive summary of changes since your last message and enough context to act on any blockers. phrasing parallel-agents context-switching exec-summary catch-up /bro catch me up on everything since my last message, and if there are any action items for me give me enough context (exec summary) to make a call">
+  <header class="card-head">
+    <span class="tag">phrasing</span>
+    <span class="kind kind-verbatim">verbatim</span>
+  </header>
+  <h3>Ask for Decision-Ready Catch-Up Summaries</h3>
+  <p class="card-sum">When juggling many parallel agent threads, ask the agent for an executive summary of changes since your last message and enough context to act on any blockers.</p>
+  <blockquote class="prompt"><code>/bro catch me up on everything since my last message, and if there are any action items for me give me enough context (exec summary) to make a call</code></blockquote>
+  <footer class="card-foot">
+    <a href="https://x.com/poteto/status/2109024196760305861" target="_blank" rel="noopener">@poteto · Oct 10, 2026 ↗</a>
+    <button class="copy" data-copy="/bro catch me up on everything since my last message, and if there are any action items for me give me enough context (exec summary) to make a call">Copy</button>
+    <button class="more" aria-expanded="false" data-more>Explain</button>
+  </footer>
+  <div class="card-insight" hidden>
+    <p>Running many parallel agent projects makes context switching the primary bottleneck, because scrolling through long transcripts burns time and attention. Asking specifically for what changed since your last message plus decision-ready context turns the agent into a briefing layer instead of a raw log. Use this prompt whenever you return to a long-running or background agent thread and need to quickly unblock it or make a judgment call.</p>
+    <ul class="taglist"><li>#parallel-agents</li><li>#context-switching</li><li>#exec-summary</li><li>#catch-up</li></ul>
+  </div>
+</article>
+<article class="card" data-cat="exploration" data-text="mine community threads for agent ideas point your agent at a community showcase thread and ask it to suggest ways it can help with your own work and life. exploration exploration workflow-ideas thread-mining use-cases hey @bot read this whole quoted thread and suggest ideas for how you can help me with my work and my life">
+  <header class="card-head">
+    <span class="tag">exploration</span>
+    <span class="kind kind-verbatim">verbatim</span>
+  </header>
+  <h3>Mine Community Threads for Agent Ideas</h3>
+  <p class="card-sum">Point your agent at a community showcase thread and ask it to suggest ways it can help with your own work and life.</p>
+  <blockquote class="prompt"><code>hey @bot read this whole quoted thread and suggest ideas for how you can help me with my work and my life</code></blockquote>
+  <footer class="card-foot">
+    <a href="https://x.com/poteto/status/2108955829550616592" target="_blank" rel="noopener">@poteto · Oct 10, 2026 ↗</a>
+    <button class="copy" data-copy="hey @bot read this whole quoted thread and suggest ideas for how you can help me with my work and my life">Copy</button>
+    <button class="more" aria-expanded="false" data-more>Explain</button>
+  </footer>
+  <div class="card-insight" hidden>
+    <p>It is easy to underuse an agent simply because you haven't imagined what to delegate to it. Instead of manually reading through a long thread of other users' workflows and translating them to your own situation, have the agent ingest the whole thread and propose tailored ideas. Use this whenever you come across a community 'what did you get done this week' thread to rapidly discover new, practical automations.</p>
+    <ul class="taglist"><li>#exploration</li><li>#workflow-ideas</li><li>#thread-mining</li><li>#use-cases</li></ul>
+  </div>
+</article>
+<article class="card" data-cat="delegation" data-text="bootstrap an engineer bot via meta-prompt ask your existing agent to build a dedicated engineer bot wired up with cloud agents, pstack, and project grouping for related tasks. delegation meta-prompting cloud-agents pstack project-grouping make me an engineer bot that uses cloud agents and pstack for coding work. it should make a project to group together related tasks">
+  <header class="card-head">
+    <span class="tag">delegation</span>
+    <span class="kind kind-verbatim">verbatim</span>
+  </header>
+  <h3>Bootstrap an Engineer Bot via Meta-Prompt</h3>
+  <p class="card-sum">Ask your existing agent to build a dedicated engineer bot wired up with cloud agents, pstack, and project grouping for related tasks.</p>
+  <blockquote class="prompt"><code>make me an engineer bot that uses cloud agents and pstack for coding work. it should make a project to group together related tasks</code></blockquote>
+  <footer class="card-foot">
+    <a href="https://x.com/poteto/status/2108592835046101383" target="_blank" rel="noopener">@poteto · Oct 9, 2026 ↗</a>
+    <button class="copy" data-copy="make me an engineer bot that uses cloud agents and pstack for coding work. it should make a project to group together related tasks">Copy</button>
+    <button class="more" aria-expanded="false" data-more>Explain</button>
+  </footer>
+  <div class="card-insight" hidden>
+    <p>Instead of manually configuring a multi-agent coding setup from scratch, you can meta-prompt your current bot to assemble one for you. Specifying the core primitives up front—cloud agents for execution, pstack for stacked changes, and projects to group related tasks—gives the agent a clear architectural blueprint to scaffold. Use this when onboarding to agentic coding or spinning up a new specialized workflow.</p>
+    <ul class="taglist"><li>#meta-prompting</li><li>#cloud-agents</li><li>#pstack</li><li>#project-grouping</li></ul>
+  </div>
+</article>
+<article class="card" data-cat="workflow" data-text="schedule daily workflow improvement digests prompt your agent to monitor a topic on x and send a daily digest that turns the best community ideas into concrete suggestions for your own workflow. workflow scheduled-routine daily-digest monitoring workflow-improvement hi @bot look out for interesting things people are doing with grok bot on x and slack me a daily digest at 9am. if there’s anything relevant, pick the coolest ideas and suggest how i can use it to improve my workflow">
+  <header class="card-head">
+    <span class="tag">workflow</span>
+    <span class="kind kind-verbatim">verbatim</span>
+  </header>
+  <h3>Schedule Daily Workflow Improvement Digests</h3>
+  <p class="card-sum">Prompt your agent to monitor a topic on X and send a daily digest that turns the best community ideas into concrete suggestions for your own workflow.</p>
+  <blockquote class="prompt"><code>hi @bot look out for interesting things people are doing with Grok Bot on X and slack me a daily digest at 9am. if there’s anything relevant, pick the coolest ideas and suggest how I can use it to improve my workflow</code></blockquote>
+  <footer class="card-foot">
+    <a href="https://x.com/poteto/status/2108232222163812795" target="_blank" rel="noopener">@poteto · Oct 8, 2026 ↗</a>
+    <button class="copy" data-copy="hi @bot look out for interesting things people are doing with Grok Bot on X and slack me a daily digest at 9am. if there’s anything relevant, pick the coolest ideas and suggest how I can use it to improve my workflow">Copy</button>
+    <button class="more" aria-expanded="false" data-more>Explain</button>
+  </footer>
+  <div class="card-insight" hidden>
+    <p>Instead of passively scrolling social feeds for tips, delegate monitoring and synthesis to a scheduled agent that delivers a curated digest at a fixed time. Asking the agent to filter for relevance and propose how to apply the best ideas to your own workflow turns raw updates into actionable improvements. Use this pattern whenever a tool or ecosystem is evolving quickly and you want to adopt new techniques without daily manual research.</p>
+    <ul class="taglist"><li>#scheduled-routine</li><li>#daily-digest</li><li>#monitoring</li><li>#workflow-improvement</li></ul>
+  </div>
+</article>
+<article class="card" data-cat="workflow" data-text="use agents for the first mile connect your agent to your apps and services so it can gather context and help decide what work you should be doing. workflow first-mile context-gathering prioritization integrations [distilled] pull context from my connected apps and services and recommend the most important work i should be doing right now.">
+  <header class="card-head">
+    <span class="tag">workflow</span>
+    <span class="kind kind-distilled">distilled</span>
+  </header>
+  <h3>Use Agents for the First Mile</h3>
+  <p class="card-sum">Connect your agent to your apps and services so it can gather context and help decide what work you should be doing.</p>
+  <blockquote class="prompt"><code>[distilled] Pull context from my connected apps and services and recommend the most important work I should be doing right now.</code></blockquote>
+  <footer class="card-foot">
+    <a href="https://x.com/poteto/status/2107510472601985336" target="_blank" rel="noopener">@poteto · Oct 6, 2026 ↗</a>
+    <button class="copy" data-copy="[distilled] Pull context from my connected apps and services and recommend the most important work I should be doing right now.">Copy</button>
+    <button class="more" aria-expanded="false" data-more>Explain</button>
+  </footer>
+  <div class="card-insight" hidden>
+    <p>Instead of only delegating already-scoped tasks, use an agent for the 'first mile'—figuring out what work you should even be doing at all. Connecting the agent to the different apps and services you use lets it pull scattered context together to surface what matters. Reach for this at the start of a day or cycle when the main bottleneck is deciding what to tackle next.</p>
+    <ul class="taglist"><li>#first-mile</li><li>#context-gathering</li><li>#prioritization</li><li>#integrations</li></ul>
+  </div>
+</article>
+<article class="card" data-cat="spec" data-text="voice-dump context then restate goals talk through your unstructured thoughts over voice for several minutes, then ask the agent to restate the problem and your goals. spec voice-input problem-framing alignment spec [distilled] based on everything i just said, restate the problem and my goals clearly, and flag any open questions before we start.">
+  <header class="card-head">
+    <span class="tag">spec</span>
+    <span class="kind kind-distilled">distilled</span>
+  </header>
+  <h3>Voice-Dump Context Then Restate Goals</h3>
+  <p class="card-sum">Talk through your unstructured thoughts over voice for several minutes, then ask the agent to restate the problem and your goals.</p>
+  <blockquote class="prompt"><code>[distilled] Based on everything I just said, restate the problem and my goals clearly, and flag any open questions before we start.</code></blockquote>
+  <footer class="card-foot">
+    <a href="https://x.com/poteto/status/2104745542828122358" target="_blank" rel="noopener">@poteto · Sep 29, 2026 ↗</a>
+    <button class="copy" data-copy="[distilled] Based on everything I just said, restate the problem and my goals clearly, and flag any open questions before we start.">Copy</button>
+    <button class="more" aria-expanded="false" data-more>Explain</button>
+  </footer>
+  <div class="card-insight" hidden>
+    <p>Speaking freely is much faster than typing a polished specification, letting you offload messy context, constraints, and intuition without friction. Having the agent restate the problem and your goals turns that raw brain dump into an immediate alignment check so you can catch misunderstandings before work begins. Use this at the start of ambiguous or open-ended tasks when your requirements aren't yet written down.</p>
+    <ul class="taglist"><li>#voice-input</li><li>#problem-framing</li><li>#alignment</li><li>#spec</li></ul>
+  </div>
+</article>
+<article class="card" data-cat="phrasing" data-text="have the agent restate your goals ask the agent to restate your goals and problem in its own words to surface misunderstandings before it starts executing. phrasing alignment clarification prompt-phrasing problem-framing restate in your own words what you think my goals are and what the problem i'm trying to solve is">
+  <header class="card-head">
+    <span class="tag">phrasing</span>
+    <span class="kind kind-verbatim">verbatim</span>
+  </header>
+  <h3>Have the Agent Restate Your Goals</h3>
+  <p class="card-sum">Ask the agent to restate your goals and problem in its own words to surface misunderstandings before it starts executing.</p>
+  <blockquote class="prompt"><code>restate in your own words what you think my goals are and what the problem i'm trying to solve is</code></blockquote>
+  <footer class="card-foot">
+    <a href="https://x.com/poteto/status/2104744961904394699" target="_blank" rel="noopener">@poteto · Sep 29, 2026 ↗</a>
+    <button class="copy" data-copy="restate in your own words what you think my goals are and what the problem i'm trying to solve is">Copy</button>
+    <button class="more" aria-expanded="false" data-more>Explain</button>
+  </footer>
+  <div class="card-insight" hidden>
+    <p>Asking an agent to paraphrase your intent forces it to expose hidden assumptions, missing context, or misaligned priorities before it writes code. Catching a flawed mental model upfront is much cheaper than untangling a wrong implementation later. Use this at the start of ambiguous tasks, complex refactors, or whenever an agent's previous responses feel slightly off-track.</p>
+    <ul class="taglist"><li>#alignment</li><li>#clarification</li><li>#prompt-phrasing</li><li>#problem-framing</li></ul>
+  </div>
+</article>
+<article class="card" data-cat="workflow" data-text="group agent chats under a coordinator drag related agent chats into a cursor project so a single coordinator agent can supervise them all while keeping your sidebar clean. workflow cursor-projects coordinator-agent multi-agent sidebar-hygiene workflow [distilled] review the status of all agent chats currently in this project, summarize what each one has completed or is blocked on, and tell me what needs my input next.">
+  <header class="card-head">
+    <span class="tag">workflow</span>
+    <span class="kind kind-distilled">distilled</span>
+  </header>
+  <h3>Group Agent Chats Under a Coordinator</h3>
+  <p class="card-sum">Drag related agent chats into a Cursor Project so a single coordinator agent can supervise them all while keeping your sidebar clean.</p>
+  <blockquote class="prompt"><code>[distilled] Review the status of all agent chats currently in this project, summarize what each one has completed or is blocked on, and tell me what needs my input next.</code></blockquote>
+  <footer class="card-foot">
+    <a href="https://x.com/poteto/status/2098186080839475568" target="_blank" rel="noopener">@poteto · Sep 10, 2026 ↗</a>
+    <button class="copy" data-copy="[distilled] Review the status of all agent chats currently in this project, summarize what each one has completed or is blocked on, and tell me what needs my input next.">Copy</button>
+    <button class="more" aria-expanded="false" data-more>Explain</button>
+  </footer>
+  <div class="card-insight" hidden>
+    <p>Treating Projects as special folders for related agent sessions lets you move existing chats out of a cluttered sidebar and place them under one supervising coordinator agent. This keeps parallel workstreams organized and gives the coordinator shared visibility across the agents working inside that project. Use this whenever you have multiple related agent chats running and want centralized supervision without starting over.</p>
+    <ul class="taglist"><li>#cursor-projects</li><li>#coordinator-agent</li><li>#multi-agent</li><li>#sidebar-hygiene</li><li>#workflow</li></ul>
+  </div>
+</article>
+<article class="card" data-cat="workflow" data-text="avoid high-frequency scheduled agent routines run scheduled agent routines hourly or a few times a day instead of every few minutes to prevent burning through your token budget. workflow scheduled-routines token-usage cost-control automation [distilled] before creating this scheduled routine, suggest the lowest effective cadence (such as hourly or a few times a day) rather than a high-frequency interval, and state how many times per day it will run.">
+  <header class="card-head">
+    <span class="tag">workflow</span>
+    <span class="kind kind-distilled">distilled</span>
+  </header>
+  <h3>Avoid High-Frequency Scheduled Agent Routines</h3>
+  <p class="card-sum">Run scheduled agent routines hourly or a few times a day instead of every few minutes to prevent burning through your token budget.</p>
+  <blockquote class="prompt"><code>[distilled] Before creating this scheduled routine, suggest the lowest effective cadence (such as hourly or a few times a day) rather than a high-frequency interval, and state how many times per day it will run.</code></blockquote>
+  <footer class="card-foot">
+    <a href="https://x.com/poteto/status/2091368467060662497" target="_blank" rel="noopener">@poteto · Aug 23, 2026 ↗</a>
+    <button class="copy" data-copy="[distilled] Before creating this scheduled routine, suggest the lowest effective cadence (such as hourly or a few times a day) rather than a high-frequency interval, and state how many times per day it will run.">Copy</button>
+    <button class="more" aria-expanded="false" data-more>Explain</button>
+  </footer>
+  <div class="card-insight" hidden>
+    <p>Every trigger of a scheduled routine consumes tokens, so short intervals multiply usage fast—a 15-minute cadence runs nearly 100 times a day. For most recurring tasks, hourly or a few times a day delivers the same practical value at a fraction of the cost. Apply this when configuring automated agent checks or auditing unexpected token burn.</p>
+    <ul class="taglist"><li>#scheduled-routines</li><li>#token-usage</li><li>#cost-control</li><li>#automation</li></ul>
+  </div>
+</article>
+<article class="card" data-cat="workflow" data-text="eliminate agent corrections permanently whenever you manually correct a coding agent, eliminate that class of mistake permanently—first via architecture or data structures, then via ci lint rules or tests. workflow workflow verification ci lint-rules architecture [distilled] i just had to manually correct you on &lt;mistake&gt;. don't just patch this instance—first check if we can categorically eliminate this class of bug through better architecture or data structures; if not, add a lint rule or test so ci catches it automatically.">
+  <header class="card-head">
+    <span class="tag">workflow</span>
+    <span class="kind kind-distilled">distilled</span>
+  </header>
+  <h3>Eliminate Agent Corrections Permanently</h3>
+  <p class="card-sum">Whenever you manually correct a coding agent, eliminate that class of mistake permanently—first via architecture or data structures, then via CI lint rules or tests.</p>
+  <blockquote class="prompt"><code>[distilled] I just had to manually correct you on &lt;mistake&gt;. Don't just patch this instance—first check if we can categorically eliminate this class of bug through better architecture or data structures; if not, add a lint rule or test so CI catches it automatically.</code></blockquote>
+  <footer class="card-foot">
+    <a href="https://x.com/poteto/status/2089067865098113024" target="_blank" rel="noopener">@poteto · Aug 16, 2026 ↗</a>
+    <button class="copy" data-copy="[distilled] I just had to manually correct you on &lt;mistake&gt;. Don't just patch this instance—first check if we can categorically eliminate this class of bug through better architecture or data structures; if not, add a lint rule or test so CI catches it automatically.">Copy</button>
+    <button class="more" aria-expanded="false" data-more>Explain</button>
+  </footer>
+  <div class="card-insight" hidden>
+    <p>Every manual intervention is a signal that your codebase or harness permits an avoidable failure mode. Rather than just fixing the one-off output, treat each correction as a prompt to harden the environment so the agent cannot make the same mistake again. In order of value, first try to categorically eliminate the problem through better architecture or data structures, and next codify the constraint as a lint rule or test so CI catches it automatically.</p>
+    <ul class="taglist"><li>#workflow</li><li>#verification</li><li>#ci</li><li>#lint-rules</li><li>#architecture</li></ul>
+  </div>
+</article>
+<article class="card" data-cat="delegation" data-text="local coordinator spawning cloud subagents keep a single local coordinator agent to manage tasks while offloading all implementation work to cloud subagents. delegation delegation cloud-agents coordinator workflow [distilled] act as my local coordinator agent. do not implement the changes directly; instead, break the work into tasks, spawn cloud subagents to execute them, and manage their progress until everything is complete.">
+  <header class="card-head">
+    <span class="tag">delegation</span>
+    <span class="kind kind-distilled">distilled</span>
+  </header>
+  <h3>Local Coordinator Spawning Cloud Subagents</h3>
+  <p class="card-sum">Keep a single local coordinator agent to manage tasks while offloading all implementation work to cloud subagents.</p>
+  <blockquote class="prompt"><code>[distilled] Act as my local coordinator agent. Do not implement the changes directly; instead, break the work into tasks, spawn cloud subagents to execute them, and manage their progress until everything is complete.</code></blockquote>
+  <footer class="card-foot">
+    <a href="https://x.com/poteto/status/2084844251100438890" target="_blank" rel="noopener">@poteto · Aug 5, 2026 ↗</a>
+    <button class="copy" data-copy="[distilled] Act as my local coordinator agent. Do not implement the changes directly; instead, break the work into tasks, spawn cloud subagents to execute them, and manage their progress until everything is complete.">Copy</button>
+    <button class="more" aria-expanded="false" data-more>Explain</button>
+  </footer>
+  <div class="card-insight" hidden>
+    <p>Instead of running heavy coding tasks locally or juggling multiple agents yourself, designate one local agent as the sole coordinator that spawns cloud subagents (such as Cursor cloud agents) to do the actual work. This keeps your local session focused on high-level management and oversight while cloud workers handle execution in parallel. Use this pattern as a default workflow when you have multiple tasks or long-running work that you want managed from a single local control plane.</p>
+    <ul class="taglist"><li>#delegation</li><li>#cloud-agents</li><li>#coordinator</li><li>#workflow</li></ul>
+  </div>
+</article>
+<article class="card" data-cat="phrasing" data-text="use obsessive personas for cleanup skills package a narrow cleanup task like deleting useless comments into a slash-command skill driven by an exaggerated, enthusiastic persona. phrasing persona skills code-cleanup comments [distilled] you are the comment sicko, and you get a real thrill from deleting useless comments. audit the touched files and ruthlessly remove redundant, obvious, or noise comments, keeping only those that explain non-obvious intent.">
+  <header class="card-head">
+    <span class="tag">phrasing</span>
+    <span class="kind kind-distilled">distilled</span>
+  </header>
+  <h3>Use Obsessive Personas for Cleanup Skills</h3>
+  <p class="card-sum">Package a narrow cleanup task like deleting useless comments into a slash-command skill driven by an exaggerated, enthusiastic persona.</p>
+  <blockquote class="prompt"><code>[distilled] You are the Comment Sicko, and you get a real thrill from deleting useless comments. Audit the touched files and ruthlessly remove redundant, obvious, or noise comments, keeping only those that explain non-obvious intent.</code></blockquote>
+  <footer class="card-foot">
+    <a href="https://x.com/poteto/status/2084151518169895147" target="_blank" rel="noopener">@poteto · Aug 3, 2026 ↗</a>
+    <button class="copy" data-copy="[distilled] You are the Comment Sicko, and you get a real thrill from deleting useless comments. Audit the touched files and ruthlessly remove redundant, obvious, or noise comments, keeping only those that explain non-obvious intent.">Copy</button>
+    <button class="more" aria-expanded="false" data-more>Explain</button>
+  </footer>
+  <div class="card-insight" hidden>
+    <p>Coding agents frequently leave behind redundant comments and can be overly cautious when asked to remove them. Wrapping the pass in a dedicated `/no-comments` skill that spawns an obsessive persona—a 'Comment Sicko' who gets a thrill from deleting useless comments—pushes the agent to prune decisively. Use this pattern for repeatable, single-purpose cleanup tasks where you want to overcome default agent timidity.</p>
+    <ul class="taglist"><li>#persona</li><li>#skills</li><li>#code-cleanup</li><li>#comments</li></ul>
+  </div>
+</article>
+<article class="card" data-cat="verification" data-text="create and maintain a verification skill give your coding agent a dedicated verification skill that teaches it how to run the project, and keep it maintained as the codebase evolves. verification verification skills workflow maintenance [distilled] create a reusable verification skill for this repository that teaches you how to run the project and verify changes, and update it whenever the setup changes.">
+  <header class="card-head">
+    <span class="tag">verification</span>
+    <span class="kind kind-distilled">distilled</span>
+  </header>
+  <h3>Create and Maintain a Verification Skill</h3>
+  <p class="card-sum">Give your coding agent a dedicated verification skill that teaches it how to run the project, and keep it maintained as the codebase evolves.</p>
+  <blockquote class="prompt"><code>[distilled] Create a reusable verification skill for this repository that teaches you how to run the project and verify changes, and update it whenever the setup changes.</code></blockquote>
+  <footer class="card-foot">
+    <a href="https://x.com/poteto/status/2082874054483255805" target="_blank" rel="noopener">@poteto · Jul 30, 2026 ↗</a>
+    <button class="copy" data-copy="[distilled] Create a reusable verification skill for this repository that teaches you how to run the project and verify changes, and update it whenever the setup changes.">Copy</button>
+    <button class="more" aria-expanded="false" data-more>Explain</button>
+  </footer>
+  <div class="card-insight" hidden>
+    <p>Instead of re-explaining how to run your project in every session, package those instructions into a reusable verification skill your agent can invoke on demand. Pairing skill creation with a maintenance habit keeps the verification instructions accurate as the codebase changes. Use this pattern in any repository where agents need to reliably run and verify their own work.</p>
+    <ul class="taglist"><li>#verification</li><li>#skills</li><li>#workflow</li><li>#maintenance</li></ul>
+  </div>
+</article>
+<article class="card" data-cat="verification" data-text="use verification swarms for prs spawn multiple parallel verifier agents on a pull request using a fast, cheap model instead of relying on a single verifier. verification verification-swarms pr-review parallel-agents fast-models [distilled] spawn a verification swarm of parallel subagents using a fast, low-cost model to verify this pr—having each check a different angle such as correctness, edge cases, regressions, and tests—then summarize all findings.">
+  <header class="card-head">
+    <span class="tag">verification</span>
+    <span class="kind kind-distilled">distilled</span>
+  </header>
+  <h3>Use Verification Swarms for PRs</h3>
+  <p class="card-sum">Spawn multiple parallel verifier agents on a pull request using a fast, cheap model instead of relying on a single verifier.</p>
+  <blockquote class="prompt"><code>[distilled] Spawn a verification swarm of parallel subagents using a fast, low-cost model to verify this PR—having each check a different angle such as correctness, edge cases, regressions, and tests—then summarize all findings.</code></blockquote>
+  <footer class="card-foot">
+    <a href="https://x.com/poteto/status/2082556871358251345" target="_blank" rel="noopener">@poteto · Jul 29, 2026 ↗</a>
+    <button class="copy" data-copy="[distilled] Spawn a verification swarm of parallel subagents using a fast, low-cost model to verify this PR—having each check a different angle such as correctness, edge cases, regressions, and tests—then summarize all findings.">Copy</button>
+    <button class="more" aria-expanded="false" data-more>Explain</button>
+  </footer>
+  <div class="card-insight" hidden>
+    <p>Access to a good, fast, and inexpensive model changes the cost calculus of agentic review, making it practical to run 'verification swarms' rather than a single verifier. Parallelizing verification across multiple agents lets you check a PR more thoroughly without prohibitive latency or token spend. Reach for this pattern on pull requests whenever a fast, low-cost model makes multi-agent verification cheap enough to run routinely.</p>
+    <ul class="taglist"><li>#verification-swarms</li><li>#pr-review</li><li>#parallel-agents</li><li>#fast-models</li></ul>
+  </div>
+</article>
+<article class="card" data-cat="delegation" data-text="run a multi-model arena on hardest tasks pit multiple frontier models against each other in an arena on your hardest problems when token budget allows. delegation multi-model arena delegation hard-tasks [distilled] /arena run this task in parallel across our top frontier models, compare their proposed solutions and edge-case handling, and recommend the best implementation.">
+  <header class="card-head">
+    <span class="tag">delegation</span>
+    <span class="kind kind-distilled">distilled</span>
+  </header>
+  <h3>Run a Multi-Model Arena on Hardest Tasks</h3>
+  <p class="card-sum">Pit multiple frontier models against each other in an arena on your hardest problems when token budget allows.</p>
+  <blockquote class="prompt"><code>[distilled] /arena Run this task in parallel across our top frontier models, compare their proposed solutions and edge-case handling, and recommend the best implementation.</code></blockquote>
+  <footer class="card-foot">
+    <a href="https://x.com/poteto/status/2075310768984326552" target="_blank" rel="noopener">@poteto · Jul 9, 2026 ↗</a>
+    <button class="copy" data-copy="[distilled] /arena Run this task in parallel across our top frontier models, compare their proposed solutions and edge-case handling, and recommend the best implementation.">Copy</button>
+    <button class="more" aria-expanded="false" data-more>Explain</button>
+  </footer>
+  <div class="card-insight" hidden>
+    <p>For the toughest tasks where a single model might get stuck or miss an edge case, running several frontier models in parallel via an arena (such as pstack's /arena) lets you compare approaches and pick the strongest solution. It is token-intensive, so reserve it for high-leverage, hardest-tier problems rather than routine work.</p>
+    <ul class="taglist"><li>#multi-model</li><li>#arena</li><li>#delegation</li><li>#hard-tasks</li></ul>
+  </div>
+</article>
+<article class="card" data-cat="workflow" data-text="auto-triage social feedback into fixes pipe top user feedback from x via mcp into your issues channel so a coding agent can automatically triage and fix it. workflow mcp triage automation feedback-loop [distilled] using the x mcp, find the top recent user feedback and bug reports for our product, post them to our issues channel, and trigger automatic triage and fixing for actionable issues.">
+  <header class="card-head">
+    <span class="tag">workflow</span>
+    <span class="kind kind-distilled">distilled</span>
+  </header>
+  <h3>Auto-Triage Social Feedback Into Fixes</h3>
+  <p class="card-sum">Pipe top user feedback from X via MCP into your issues channel so a coding agent can automatically triage and fix it.</p>
+  <blockquote class="prompt"><code>[distilled] Using the X MCP, find the top recent user feedback and bug reports for our product, post them to our issues channel, and trigger automatic triage and fixing for actionable issues.</code></blockquote>
+  <footer class="card-foot">
+    <a href="https://x.com/poteto/status/2071993461578813477" target="_blank" rel="noopener">@poteto · Jun 30, 2026 ↗</a>
+    <button class="copy" data-copy="[distilled] Using the X MCP, find the top recent user feedback and bug reports for our product, post them to our issues channel, and trigger automatic triage and fixing for actionable issues.">Copy</button>
+    <button class="more" aria-expanded="false" data-more>Explain</button>
+  </footer>
+  <div class="card-insight" hidden>
+    <p>Closing the loop between real-time public feedback and your codebase removes manual issue-gathering. By using an MCP-connected automation to surface top user feedback and post it to an issues channel, an autonomous coding agent can triage and start fixing high-signal reports without human handoffs. Use this pattern when your product receives steady public feedback that you want turned into fixes continuously.</p>
+    <ul class="taglist"><li>#mcp</li><li>#triage</li><li>#automation</li><li>#feedback-loop</li></ul>
+  </div>
+</article>
+<article class="card" data-cat="delegation" data-text="write codemods and skills for subagents have your lead agent author codemods and custom skills for subagents before parallelizing a large refactor. delegation delegation subagents codemods skills refactoring [distilled] before fanning out this large refactor to subagents, write reusable codemods and custom skills for them so every parallel worker applies the migration consistently.">
+  <header class="card-head">
+    <span class="tag">delegation</span>
+    <span class="kind kind-distilled">distilled</span>
+  </header>
+  <h3>Write Codemods and Skills for Subagents</h3>
+  <p class="card-sum">Have your lead agent author codemods and custom skills for subagents before parallelizing a large refactor.</p>
+  <blockquote class="prompt"><code>[distilled] Before fanning out this large refactor to subagents, write reusable codemods and custom skills for them so every parallel worker applies the migration consistently.</code></blockquote>
+  <footer class="card-foot">
+    <a href="https://x.com/poteto/status/2059870196559700428" target="_blank" rel="noopener">@poteto · May 28, 2026 ↗</a>
+    <button class="copy" data-copy="[distilled] Before fanning out this large refactor to subagents, write reusable codemods and custom skills for them so every parallel worker applies the migration consistently.">Copy</button>
+    <button class="more" aria-expanded="false" data-more>Explain</button>
+  </footer>
+  <div class="card-insight" hidden>
+    <p>When tackling a large-scale migration, having the orchestrating agent first build codemods and custom skills gives parallel subagents shared tooling and instructions. This keeps parallel edits consistent and offloads mechanical transformations from manual agent turns. Use this pattern when a refactor spans many files and you want to fan out the migration across subagents.</p>
+    <ul class="taglist"><li>#delegation</li><li>#subagents</li><li>#codemods</li><li>#skills</li><li>#refactoring</li></ul>
+  </div>
+</article>
+<article class="card" data-cat="delegation" data-text="orchestrate worker models with a manager use a strong manager model like opus to orchestrate, prompt, and control other coding models rather than letting them self-orchestrate. delegation multi-model orchestration delegation agent-management [distilled] act as the manager agent for this workflow. break the task into scoped steps, write the exact instructions for the worker model on each step, verify its output before advancing, and course-correct if it drifts.">
+  <header class="card-head">
+    <span class="tag">delegation</span>
+    <span class="kind kind-distilled">distilled</span>
+  </header>
+  <h3>Orchestrate Worker Models With a Manager</h3>
+  <p class="card-sum">Use a strong manager model like Opus to orchestrate, prompt, and control other coding models rather than letting them self-orchestrate.</p>
+  <blockquote class="prompt"><code>[distilled] Act as the manager agent for this workflow. Break the task into scoped steps, write the exact instructions for the worker model on each step, verify its output before advancing, and course-correct if it drifts.</code></blockquote>
+  <footer class="card-foot">
+    <a href="https://x.com/poteto/status/2059793670359204225" target="_blank" rel="noopener">@poteto · May 28, 2026 ↗</a>
+    <button class="copy" data-copy="[distilled] Act as the manager agent for this workflow. Break the task into scoped steps, write the exact instructions for the worker model on each step, verify its output before advancing, and course-correct if it drifts.">Copy</button>
+    <button class="more" aria-expanded="false" data-more>Explain</button>
+  </footer>
+  <div class="card-insight" hidden>
+    <p>Powerful coding models like Codex can go off the rails when given complete freedom to plan, prompt, and control themselves. Splitting orchestration from execution lets a model that excels at managing agents (such as Opus) direct other models in a multi-model workflow. Use this pattern when a worker model is strong at execution but unreliable at staying on track autonomously.</p>
+    <ul class="taglist"><li>#multi-model</li><li>#orchestration</li><li>#delegation</li><li>#agent-management</li></ul>
+  </div>
+</article>
+<article class="card" data-cat="workflow" data-text="pair debug mode with cdp control give your coding agent both debug mode and programmatic app control (like cdp) so it can reproduce, inspect, and fix bugs end-to-end. workflow debugging cdp verification cursor runtime-control [distilled] reproduce this bug by controlling the running app via cdp, inspect the runtime state in debug mode to isolate the root cause, apply the fix, and re-run the cdp reproduction steps to verify it's resolved.">
+  <header class="card-head">
+    <span class="tag">workflow</span>
+    <span class="kind kind-distilled">distilled</span>
+  </header>
+  <h3>Pair Debug Mode With CDP Control</h3>
+  <p class="card-sum">Give your coding agent both debug mode and programmatic app control (like CDP) so it can reproduce, inspect, and fix bugs end-to-end.</p>
+  <blockquote class="prompt"><code>[distilled] Reproduce this bug by controlling the running app via CDP, inspect the runtime state in debug mode to isolate the root cause, apply the fix, and re-run the CDP reproduction steps to verify it's resolved.</code></blockquote>
+  <footer class="card-foot">
+    <a href="https://x.com/poteto/status/2054428503299514677" target="_blank" rel="noopener">@poteto · May 13, 2026 ↗</a>
+    <button class="copy" data-copy="[distilled] Reproduce this bug by controlling the running app via CDP, inspect the runtime state in debug mode to isolate the root cause, apply the fix, and re-run the CDP reproduction steps to verify it's resolved.">Copy</button>
+    <button class="more" aria-expanded="false" data-more>Explain</button>
+  </footer>
+  <div class="card-insight" hidden>
+    <p>Agents struggle to fix runtime bugs when they can only read static code and guess at state. Pairing an agent's debug mode with Chrome DevTools Protocol (CDP) or an equivalent automation interface lets the agent drive the running app, reproduce the issue, inspect live state, and verify the fix itself. Use this setup whenever a bug involves UI interactions, state transitions, or runtime behavior that unit tests alone don't capture.</p>
+    <ul class="taglist"><li>#debugging</li><li>#cdp</li><li>#verification</li><li>#cursor</li><li>#runtime-control</li></ul>
+  </div>
+</article>
+<article class="card" data-cat="delegation" data-text="match frontier models to task types route subagents to different frontier models based on their strengths—using opus for prose, evals, and subplanning, and gpt for rapid performance hillclimbing. delegation multi-agent model-routing delegation hillclimbing [distilled] orchestrate this task by matching each subagent's model to its role: assign opus to subplanning, prose, and evals, and assign gpt to rapid iterative hillclimbing on performance.">
+  <header class="card-head">
+    <span class="tag">delegation</span>
+    <span class="kind kind-distilled">distilled</span>
+  </header>
+  <h3>Match frontier models to task types</h3>
+  <p class="card-sum">Route subagents to different frontier models based on their strengths—using Opus for prose, evals, and subplanning, and GPT for rapid performance hillclimbing.</p>
+  <blockquote class="prompt"><code>[distilled] Orchestrate this task by matching each subagent's model to its role: assign Opus to subplanning, prose, and evals, and assign GPT to rapid iterative hillclimbing on performance.</code></blockquote>
+  <footer class="card-foot">
+    <a href="https://x.com/poteto/status/2052436584931451009" target="_blank" rel="noopener">@poteto · May 7, 2026 ↗</a>
+    <button class="copy" data-copy="[distilled] Orchestrate this task by matching each subagent's model to its role: assign Opus to subplanning, prose, and evals, and assign GPT to rapid iterative hillclimbing on performance.">Copy</button>
+    <button class="more" aria-expanded="false" data-more>Explain</button>
+  </footer>
+  <div class="card-insight" hidden>
+    <p>When orchestrating recursive or multi-agent workflows, a single model rarely excels at every phase of the job. Pairing models by task type lets you use stronger planning, prose, and evaluation capabilities (such as Opus for subplanners, prose, and evals) alongside fast iterative optimization (such as GPT hillclimbing on performance). Use this pattern on complex tasks that split cleanly into planning or evaluation versus tight optimization loops.</p>
+    <ul class="taglist"><li>#multi-agent</li><li>#model-routing</li><li>#delegation</li><li>#hillclimbing</li></ul>
+  </div>
+</article></div>
+    <p class="empty" hidden>Nothing matches — try a broader search.</p>
+  </div>
+</section>
+<section class="section" id="how" data-enter>
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">How it runs</p>
+      <h2>The loop, in four steps.</h2>
+      <p class="sec-lede">The same daily pipeline, each step with its source post.</p>
+    </div>
+    <ol class="loop"><li>
+      <span class="step-n">01</span>
+      <div><h3>Read everything, keep almost nothing</h3><p>Every morning the bot reads every public post it can reach from the last stretch. A post only enters the library if it contains advice a developer could reuse when prompting an agent; announcements, replies and quips are rejected and never revisited.</p><a href="https://github.com/DevvGwardo/poteto-distilled" target="_blank" rel="noopener">source ↗</a></div>
+    </li><li>
+      <span class="step-n">02</span>
+      <div><h3>Distil to one idea, one prompt</h3><p>Each kept post becomes an atomic entry: a title, a one-sentence summary, a short explanation of why it moves the needle, and the author's own prompt in her words — only when she actually gave one.</p><a href="https://github.com/DevvGwardo/poteto-distilled" target="_blank" rel="noopener">source ↗</a></div>
+    </li><li>
+      <span class="step-n">03</span>
+      <div><h3>Compress the whole thing into a master prompt</h3><p>The library is rebuilt daily into one system prompt: principles, a session workflow and a cheat sheet of the strongest verbatim lines, each linked back to its source.</p><a href="https://github.com/DevvGwardo/poteto-distilled" target="_blank" rel="noopener">source ↗</a></div>
+    </li><li>
+      <span class="step-n">04</span>
+      <div><h3>Ship it as a skill</h3><p>POTETO_SKILL.md packages the master prompt and the full index as a Claude Code / OpenCode skill, so any agent session can load the whole library at once.</p><a href="https://github.com/DevvGwardo/poteto-distilled" target="_blank" rel="noopener">source ↗</a></div>
+    </li></ol>
+  </div>
+</section>
+<section class="section section-sources" id="sources" data-enter>
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Provenance</p>
+      <h2>Latest posts → latest entries.</h2>
+      <p class="sec-lede">The last few posts it read and what came out. Everything stays linked to the original.</p>
+    </div>
+    <table class="sources"><thead><tr><th>Posted</th><th>Post</th><th>Entry</th><th></th></tr></thead><tbody><tr>
+      <td class="src-date">Dec 2, 2026</td>
+      <td class="src-text">learn new words. you can only ask for what you can imagine • coyote time • hitstop • impact frame • perceived latency • optimistic UI • gra…</td>
+      <td class="src-out"><a href="#library">Use Precise Domain Vocabulary in Prompts ↓</a></td>
+      <td><a href="https://x.com/poteto/status/2128224903812006072" target="_blank" rel="noopener">X ↗</a></td>
+    </tr><tr>
+      <td class="src-date">Dec 1, 2026</td>
+      <td class="src-text">grok @bot gets more efficient! ask your bot to convert your routines to event based ones so it only wakes when it needs to!</td>
+      <td class="src-out"><a href="#library">Convert Scheduled Routines to Event-Based Triggers ↓</a></td>
+      <td><a href="https://x.com/poteto/status/2127826975704088770" target="_blank" rel="noopener">X ↗</a></td>
+    </tr><tr>
+      <td class="src-date">Nov 29, 2026</td>
+      <td class="src-text">it’s kind of a cheat code to sprinkle in “empirical(ly)” into your prompts • be empirical • prove empirically</td>
+      <td class="src-out"><a href="#library">Sprinkle 'Empirical(ly)' Into Your Prompts ↓</a></td>
+      <td><a href="https://x.com/poteto/status/2127183911050690606" target="_blank" rel="noopener">X ↗</a></td>
+    </tr><tr>
+      <td class="src-date">Nov 28, 2026</td>
+      <td class="src-text">your prompts should feel a little delusional • make this 100x faster • delete half the codebase without breaking anything • turn every bug…</td>
+      <td class="src-out"><a href="#library">Write Slightly Delusional High-Ambition Prompts ↓</a></td>
+      <td><a href="https://x.com/poteto/status/2126754224843473374" target="_blank" rel="noopener">X ↗</a></td>
+    </tr><tr>
+      <td class="src-date">Nov 8, 2026</td>
+      <td class="src-text">try this next “use /create-formal-verification-skill to model these state machines, one skill per subsystem. and use /statechart to visuali…</td>
+      <td class="src-out"><a href="#library">Model Implicit State Machines Per Subsystem ↓</a></td>
+      <td><a href="https://x.com/poteto/status/2119521036660314339" target="_blank" rel="noopener">X ↗</a></td>
+    </tr><tr>
+      <td class="src-date">Nov 3, 2026</td>
+      <td class="src-text">maybe a hot take but i now consider adversarial reviews mostly a waste of tokens. far better to use those tokens on empirical combined with…</td>
+      <td class="src-out"><a href="#library">Prefer Empirical and Formal Verification ↓</a></td>
+      <td><a href="https://x.com/poteto/status/2117437607940681849" target="_blank" rel="noopener">X ↗</a></td>
+    </tr></tbody></table>
+  </div>
+</section>
+</main>
+<footer class="footer">
+  <div class="wrap footer-grid">
+    <div>
+      <div class="brand"><img src="assets/brand/mark.png" width="24" height="24" alt=""><span>poteto, distilled</span></div>
+      <p class="muted">An unofficial, automated reading of @poteto's public posts on X. Not affiliated with or endorsed by the author. Quoted text is hers; the links point home.</p>
+    </div>
+    <ul class="footer-links">
+      <li><a href="master-prompt.md">Master prompt</a></li>
+      <li><a href="POTETO_SKILL.md">Skill (Claude Code)</a></li>
+      <li><a href="data/entries.json">entries.json</a></li>
+      <li><a href="prompts.json">prompts.json</a></li>
+      <li><a href="llms.txt">llms.txt</a></li>
+      <li><a href="https://github.com/DevvGwardo/poteto-distilled" data-gh>GitHub</a></li>
+    </ul>
+  </div>
+  <div class="wrap footer-line muted">
+    <span>Rebuilt Mon, 07 Dec 2026 04:16:32 GMT</span>
+    <span>3858 posts read · 33 on topic · 32 entries</span>
+    <span>MIT code · text © its author</span>
+  </div>
+</footer>
+<script>// Filters, search, copy and explain toggles. Progressive: the page reads
+// without any of it.
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+  // sticky nav line
+  const nav = $(".nav");
+  addEventListener("scroll", () => nav.classList.toggle("stuck", scrollY > 8), { passive: true });
+
+  // filter + search
+  const cards = $$("[data-grid] .card");
+  const chips = $$(".chip");
+  const search = $("[data-search]");
+  const empty = $(".empty");
+  let cat = "all";
+  const apply = () => {
+    const q = (search?.value || "").trim().toLowerCase();
+    let n = 0;
+    for (const c of cards) {
+      const okCat = cat === "all" || c.dataset.cat === cat;
+      const okQ = !q || c.dataset.text.includes(q) || c.querySelector("h3").textContent.toLowerCase().includes(q);
+      const show = okCat && okQ;
+      c.hidden = !show;
+      if (show) n++;
+    }
+    if (empty) empty.hidden = n > 0;
+  };
+  chips.forEach((b) =>
+    b.addEventListener("click", () => {
+      chips.forEach((x) => x.classList.remove("on"));
+      b.classList.add("on");
+      cat = b.dataset.filter;
+      apply();
+    }),
+  );
+  search?.addEventListener("input", apply);
+
+  // copy
+  const copy = async (text, btn) => {
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.append(ta);
+      ta.select();
+      document.execCommand("copy");
+      ta.remove();
+    }
+    const old = btn.textContent;
+    btn.textContent = "Copied";
+    btn.classList.add("done");
+    setTimeout(() => {
+      btn.textContent = old;
+      btn.classList.remove("done");
+    }, 1400);
+  };
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-copy]");
+    if (b) return copy(b.dataset.copy, b);
+    const t = e.target.closest("[data-copy-target]");
+    if (t) {
+      const src = $(t.dataset.copyTarget);
+      const full = src?.querySelector("[data-md]")?.dataset.md;
+      return copy(full || (src ? src.innerText : ""), t);
+    }
+    const m = e.target.closest("[data-more]");
+    if (m) {
+      const box = m.closest(".card").querySelector(".card-insight");
+      const open = m.getAttribute("aria-expanded") === "true";
+      m.setAttribute("aria-expanded", String(!open));
+      m.textContent = open ? "Explain" : "Close";
+      box.hidden = open;
+    }
+  });
+
+  // count-up stats
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const io = new IntersectionObserver(
+      (es) =>
+        es.forEach((en) => {
+          if (!en.isIntersecting) return;
+          const el = en.target;
+          io.unobserve(el);
+          const to = Number(el.dataset.count || 0);
+          const t0 = performance.now();
+          const step = (t) => {
+            const k = Math.min(1, (t - t0) / 900);
+            el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))).toLocaleString();
+            if (k < 1) requestAnimationFrame(step);
+          };
+          requestAnimationFrame(step);
+        }),
+      { threshold: 0.4 },
+    );
+    $$("[data-count]").forEach((el) => io.observe(el));
+  }
+})();
+</script>
+</body>
+</html>

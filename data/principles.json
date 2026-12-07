@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "curatedAt": "2026-12-06",
+  "note": "Editorial layer. Principles and the session loop are written by a human from the library; every principle links to the entries that justify it. The build fails nothing if an id disappears — missing cites are dropped.",
+  "principles": [
+    {
+      "title": "Ask for the outcome, not the steps",
+      "text": "The strongest prompts state a result and let the agent find the path. Name the target — fast, simple, correct — and let it choose the means.",
+      "entries": ["2026-11-28-your-prompts-should-feel", "2026-05-13-pair-debug-mode-with"]
+    },
+    {
+      "title": "Give the agent a way to check its own work",
+      "text": "An agent that can run the thing, read the result and try again converges; one that can only guess drifts. Wire in tests, a browser it can drive, or an eval it can call.",
+      "entries": ["2026-05-13-pair-debug-mode-with"]
+    },
+    {
+      "title": "Match the model to the job",
+      "text": "Planning, prose and evaluation reward one model; tight optimisation loops reward another. Route subagents by task type instead of using one model for everything.",
+      "entries": ["2026-05-07-match-frontier-models-to"]
+    },
+    {
+      "title": "Make constraints explicit and verifiable",
+      "text": "Requirements the agent cannot check are wishes. Phrase constraints as things a test, a compiler or a reviewer could confirm.",
+      "entries": []
+    },
+    {
+      "title": "Ask for deletion, not addition",
+      "text": "\"Delete half the codebase without breaking anything\" forces simplification that \"refactor this\" does not. Prefer prompts that shrink the surface area.",
+      "entries": []
+    }
+  ],
+  "loop": [
+    {
+      "title": "Read everything, keep almost nothing",
+      "text": "Every morning the bot reads every public post it can reach from the last stretch. A post only enters the library if it contains advice a developer could reuse when prompting an agent; announcements, replies and quips are rejected and never revisited.",
+      "source": "https://github.com/DevvGwardo/poteto-distilled"
+    },
+    {
+      "title": "Distil to one idea, one prompt",
+      "text": "Each kept post becomes an atomic entry: a title, a one-sentence summary, a short explanation of why it moves the needle, and the author's own prompt in her words — only when she actually gave one.",
+      "source": "https://github.com/DevvGwardo/poteto-distilled"
+    },
+    {
+      "title": "Compress the whole thing into a master prompt",
+      "text": "The library is rebuilt daily into one system prompt: principles, a session workflow and a cheat sheet of the strongest verbatim lines, each linked back to its source.",
+      "source": "https://github.com/DevvGwardo/poteto-distilled"
+    },
+    {
+      "title": "Ship it as a skill",
+      "text": "POTETO_SKILL.md packages the master prompt and the full index as a Claude Code / OpenCode skill, so any agent session can load the whole library at once.",
+      "source": "https://github.com/DevvGwardo/poteto-distilled"
+    }
+  ],
+  "closing": "Use it as a starting system prompt, then delete what doesn't match your work. A prompt library is most useful as a taste to argue with, not a script to follow."
+}

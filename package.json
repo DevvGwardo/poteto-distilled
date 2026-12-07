@@ -1,0 +1,17 @@
+{
+  "name": "poteto-distilled",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A living, self-updating distillation of @poteto's best AI-coding prompts on X.",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "scan": "node scripts/scan.mjs",
+    "ingest": "node scripts/ingest.mjs",
+    "daily": "node scripts/scan.mjs && node scripts/ingest.mjs && node scripts/build.mjs",
+    "build": "node scripts/build.mjs",
+    "serve": "node scripts/serve.mjs",
+    "test": "node --test scripts/core.test.mjs"
+  },
+  "license": "MIT"
+}

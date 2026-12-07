@@ -1,0 +1,105 @@
+{
+  "updatedAt": "2026-12-07T04:21:59.742Z",
+  "version": 1,
+  "target": {
+    "handle": "poteto",
+    "display": "@poteto",
+    "url": "https://x.com/poteto"
+  },
+  "counts": {
+    "entries": 32,
+    "withVerbatim": 8,
+    "categories": 6
+  },
+  "featured": [
+    {
+      "id": "2026-11-29-sprinkle-empirical-ly-into",
+      "title": "Sprinkle 'Empirical(ly)' Into Your Prompts",
+      "prompt": "• be empirical\n• prove empirically",
+      "url": "https://x.com/poteto/status/2127183911050690606"
+    },
+    {
+      "id": "2026-11-28-write-slightly-delusional-high",
+      "title": "Write Slightly Delusional High-Ambition Prompts",
+      "prompt": "• make this 100x faster\n• delete half the codebase without breaking anything\n• turn every bug we've ever fixed into a property test\n• find all implicit invariants, formally prove them or find counterexamples",
+      "url": "https://x.com/poteto/status/2126754224843473374"
+    },
+    {
+      "id": "2026-11-08-model-implicit-state-machines",
+      "title": "Model Implicit State Machines Per Subsystem",
+      "prompt": "use /create-formal-verification-skill to model these state machines, one skill per subsystem. and use /statechart to visualize my most important user flows",
+      "url": "https://x.com/poteto/status/2119521036660314339"
+    },
+    {
+      "id": "2026-10-10-ask-for-decision-ready",
+      "title": "Ask for Decision-Ready Catch-Up Summaries",
+      "prompt": "/bro catch me up on everything since my last message, and if there are any action items for me give me enough context (exec summary) to make a call",
+      "url": "https://x.com/poteto/status/2109024196760305861"
+    },
+    {
+      "id": "2026-10-10-mine-community-threads-for-2",
+      "title": "Mine Community Threads for Agent Ideas",
+      "prompt": "hey @bot read this whole quoted thread and suggest ideas for how you can help me with my work and my life",
+      "url": "https://x.com/poteto/status/2108955829550616592"
+    },
+    {
+      "id": "2026-10-09-bootstrap-an-engineer-bot",
+      "title": "Bootstrap an Engineer Bot via Meta-Prompt",
+      "prompt": "make me an engineer bot that uses cloud agents and pstack for coding work. it should make a project to group together related tasks",
+      "url": "https://x.com/poteto/status/2108592835046101383"
+    }
+  ],
+  "cheatSheet": [
+    {
+      "id": "2026-11-29-sprinkle-empirical-ly-into",
+      "title": "Sprinkle 'Empirical(ly)' Into Your Prompts",
+      "prompt": "• be empirical\n• prove empirically",
+      "url": "https://x.com/poteto/status/2127183911050690606"
+    },
+    {
+      "id": "2026-11-08-model-implicit-state-machines",
+      "title": "Model Implicit State Machines Per Subsystem",
+      "prompt": "use /create-formal-verification-skill to model these state machines, one skill per subsystem. and use /statechart to visualize my most important user flows",
+      "url": "https://x.com/poteto/status/2119521036660314339"
+    },
+    {
+      "id": "2026-10-10-mine-community-threads-for-2",
+      "title": "Mine Community Threads for Agent Ideas",
+      "prompt": "hey @bot read this whole quoted thread and suggest ideas for how you can help me with my work and my life",
+      "url": "https://x.com/poteto/status/2108955829550616592"
+    },
+    {
+      "id": "2026-10-09-bootstrap-an-engineer-bot",
+      "title": "Bootstrap an Engineer Bot via Meta-Prompt",
+      "prompt": "make me an engineer bot that uses cloud agents and pstack for coding work. it should make a project to group together related tasks",
+      "url": "https://x.com/poteto/status/2108592835046101383"
+    },
+    {
+      "id": "2026-10-08-schedule-daily-workflow-improvement",
+      "title": "Schedule Daily Workflow Improvement Digests",
+      "prompt": "hi @bot look out for interesting things people are doing with Grok Bot on X and slack me a daily digest at 9am. if there’s anything relevant, pick the coolest ideas and suggest how I can use it to improve my workflow",
+      "url": "https://x.com/poteto/status/2108232222163812795"
+    },
+    {
+      "id": "2026-11-28-write-slightly-delusional-high",
+      "title": "Write Slightly Delusional High-Ambition Prompts",
+      "prompt": "• make this 100x faster\n• delete half the codebase without breaking anything\n• turn every bug we've ever fixed into a property test\n• find all implicit invariants, formally prove them or find counterexamples",
+      "url": "https://x.com/poteto/status/2126754224843473374"
+    },
+    {
+      "id": "2026-10-10-ask-for-decision-ready",
+      "title": "Ask for Decision-Ready Catch-Up Summaries",
+      "prompt": "/bro catch me up on everything since my last message, and if there are any action items for me give me enough context (exec summary) to make a call",
+      "url": "https://x.com/poteto/status/2109024196760305861"
+    },
+    {
+      "id": "2026-09-29-have-the-agent-restate",
+      "title": "Have the Agent Restate Your Goals",
+      "prompt": "restate in your own words what you think my goals are and what the problem i'm trying to solve is",
+      "url": "https://x.com/poteto/status/2104744961904394699"
+    }
+  ],
+  "markdown": "# @poteto: master prompt\n\n> The distilled prompting system of @poteto (https://x.com/poteto) — 32 entries drawn from posts between 2026-05-07 and 2026-12-02, rebuilt daily.\n> Paste this as a system prompt, or as the top of a fresh agent session. Every line below is sourced; the source for each entry is linked in the library.\n\n## Principles\n\n- **Ask for the outcome, not the steps.** The strongest prompts state a result and let the agent find the path. Name the target — fast, simple, correct — and let it choose the means. _(https://x.com/poteto/status/2054428503299514677)_\n- **Give the agent a way to check its own work.** An agent that can run the thing, read the result and try again converges; one that can only guess drifts. Wire in tests, a browser it can drive, or an eval it can call. _(https://x.com/poteto/status/2054428503299514677)_\n- **Match the model to the job.** Planning, prose and evaluation reward one model; tight optimisation loops reward another. Route subagents by task type instead of using one model for everything. _(https://x.com/poteto/status/2052436584931451009)_\n- **Make constraints explicit and verifiable.** Requirements the agent cannot check are wishes. Phrase constraints as things a test, a compiler or a reviewer could confirm.\n- **Ask for deletion, not addition.** \"Delete half the codebase without breaking anything\" forces simplification that \"refactor this\" does not. Prefer prompts that shrink the surface area.\n\n## How to run a session\n\n1. **Convert Scheduled Routines to Event-Based Triggers.** Ask your agent to migrate scheduled routines to event-based ones so it only wakes when something actually happens.\n2. **Put Multiple Bots in Shared Slack.** Add your bots to a shared Slack channel so they can collaborate with each other and with you like teammates.\n3. **Strengthen Types and Boundaries for Agents.** Improve codebase architecture, types, invariants, and module boundaries so coding agents imitate strong patterns and produce more trustworthy work.\n4. **Ban and Delete Code Comments.** Ban and remove most or all code comments—especially ones explaining temporary workarounds—because coding agents imitate existing patterns and will propagate those workarounds across the codebase.\n5. **Use Agents for the First Mile.** Connect your agent to your apps and services so it can gather context and help decide what work you should be doing.\n6. **Group Agent Chats Under a Coordinator.** Drag related agent chats into a Cursor Project so a single coordinator agent can supervise them all while keeping your sidebar clean.\n7. **Avoid High-Frequency Scheduled Agent Routines.** Run scheduled agent routines hourly or a few times a day instead of every few minutes to prevent burning through your token budget.\n8. **Eliminate Agent Corrections Permanently.** Whenever you manually correct a coding agent, eliminate that class of mistake permanently—first via architecture or data structures, then via CI lint rules or tests.\n\n## Prompt cheat sheet\n\n- `• be empirical • prove empirically` — Sprinkle 'Empirical(ly)' Into Your Prompts\n- `use /create-formal-verification-skill to model these state machines, one skill per subsystem. and use /statechart to visualize my most important user flows` — Model Implicit State Machines Per Subsystem\n- `hey @bot read this whole quoted thread and suggest ideas for how you can help me with my work and my life` — Mine Community Threads for Agent Ideas\n- `make me an engineer bot that uses cloud agents and pstack for coding work. it should make a project to group together related tasks` — Bootstrap an Engineer Bot via Meta-Prompt\n- `hi @bot look out for interesting things people are doing with Grok Bot on X and slack me a daily digest at 9am. if there’s anything relevant, pick the coolest ideas and suggest how I can use it to improve my workflow` — Schedule Daily Workflow Improvement Digests\n- `• make this 100x faster • delete half the codebase without breaking anything • turn every bug we've ever fixed into a property test • find all implicit invariants, formally prove them or find counterexamples` — Write Slightly Delusional High-Ambition Prompts\n- `/bro catch me up on everything since my last message, and if there are any action items for me give me enough context (exec summary) to make a call` — Ask for Decision-Ready Catch-Up Summaries\n- `restate in your own words what you think my goals are and what the problem i'm trying to solve is` — Have the Agent Restate Your Goals\n\n## Highest-reach prompts\n\n- `• be empirical • prove empirically` _(Nov 29, 2026, 2026-11-29)_\n- `• make this 100x faster • delete half the codebase without breaking anything • turn every bug we've ever fixed into a property test • find all implicit invariants, formally prove them or find counterexamples` _(Nov 28, 2026, 2026-11-28)_\n- `use /create-formal-verification-skill to model these state machines, one skill per subsystem. and use /statechart to visualize my most important user flows` _(Nov 8, 2026, 2026-11-08)_\n- `/bro catch me up on everything since my last message, and if there are any action items for me give me enough context (exec summary) to make a call` _(Oct 10, 2026, 2026-10-10)_\n- `hey @bot read this whole quoted thread and suggest ideas for how you can help me with my work and my life` _(Oct 10, 2026, 2026-10-10)_\n- `make me an engineer bot that uses cloud agents and pstack for coding work. it should make a project to group together related tasks` _(Oct 9, 2026, 2026-10-09)_\n\n---\n\nUse it as a starting system prompt, then delete what doesn't match your work. A prompt library is most useful as a taste to argue with, not a script to follow.\n",
+  "preview": "@poteto: master prompt\n\nThe distilled prompting system of @poteto (https://x.com/poteto) — 32 entries drawn from posts between 2026-05-07 and 2026-12-02, rebuilt daily.\nPaste this as a system prompt, or as the top of a fresh agent session. Every line below is sourced; the source for each entry is linked in the library.\n\nPrinciples\n\n• **Ask for the outcome, not the steps.** The strongest prompts state a result and let the agent find the path. Name the target — fast, simple, correct — and let it choose the means. _(https://x.com/poteto/status/2054428503299514677)_\n• **Give the agent a way to check its own work.** An agent that can run the thing, read the result and try again converges; one that can only guess drifts. Wire in tests, a browser it can drive, or an eval it can call. _(https://x.com/poteto/status/2054428503299514677)_\n• **Match the model to the job.** Planning, prose and evaluation reward one model; tight optimisation loops reward another. Route subagents by task type instead of using one model for everything. _(https://x.com/poteto/status/2052436584931451009)_\n• **Make constraints explicit and verifiable.** Requirements the agent cannot check are wishes. Phrase constraints as things a test, a compiler or a reviewer could confirm.\n• **Ask for deletion, not addition.** \"Delete half the codebase without breaking anything\" forces simplification that \"refactor this\" does not. Prefer prompts that shrink the surface area.\n\nHow to run a session\n\n1. **Convert Scheduled Routines to Event-Based Triggers.** Ask your agent to migrate scheduled routines to event-based ones so it only wakes when something actually happens.\n2. **Put Multiple Bots in Shared Slack.** Add your bots to a shared Slack channel so they can collaborate with each other and with you like teammates.\n3. **Strengthen Types and Boundaries for Agents.** Improve codebase architecture, types, invariants, and module boundaries so coding agents imitate strong patterns and produce more trustworthy work.\n4. **Ban and Delete Code Comments.** Ban and remove most or all code comments—especially ones explaining temporary workarounds—because coding agents imitate existing patterns and will propagate those workarounds across the codebase.\n5. **Use Agents for the First Mile.** Connect your agent to your apps and services so it can gather context and help decide what work you should be doing.\n6. **Group Agent Chats Under a Coordinator.** Drag related agent chats into a Cursor Project so a single coordinator agent can supervise them all while keeping your sidebar clean.\n7. **Avoid High-Frequency Scheduled Agent Routines.** Run scheduled agent routines hourly or a few times a day instead of every few minutes to prevent burning through your token budget.\n8. **Eliminate Agent Corrections Permanently.** Whenever you manually correct a coding agent, eliminate that class of mistake permanently—first via architecture or data structures, then via CI lint rules or tests.\n\nPrompt cheat sheet\n\n• `• be empirical • prove empirically` — Sprinkle 'Empirical(ly)' Into Your Prompts\n• `use /create-formal-verification-skill to model these state machines, one skill per subsystem. and use /statechart to visualize my most important user flows` — Model Implicit State Machines Per Subsystem\n• `hey @bot read this whole quoted thread and suggest ideas for how you can help me with my work and my life` — Mine Community Threads for Agent Ideas\n• `make me an engineer bot that uses cloud agents and pstack for coding work. it should make a project to group together related tasks` — Bootstrap an Engineer Bot via Meta-Prompt\n• `hi @bot look out for interesting things people are doing with Grok Bot on X and slack me a daily digest at 9am. if there’s anything relevant, pick the coolest ideas and suggest how I can use it to improve my workflow` — Schedule Daily Workflow Improvement Digests\n• `• make this 100x faster • delete half the codebase without breaking anything • turn every bug we've ever fixed into a property test • find all implicit invariants, formally prove them or find counterexamples` — Write Slightly Delusional High-Ambition Prompts\n• `/bro catch me up on everything since my last message, and if there are any action items for me give me enough context (exec summary) to make a call` — Ask for Decision-Ready Catch-Up Summaries\n• `restate in your own words what you think my goals are and what the problem i'm trying to solve is` — Have the Agent Restate Your Goals\n\nHighest-reach prompts\n\n• `• be empirical • prove empirically` _(Nov 29, 2026, 2026-11-29)_\n• `• make this 100x faster • delete half the codebase without breaking anything • turn every bug we've ever fixed into a property test • find all implicit invariants, formally prove them or find counterexamples` _(Nov 28, 2026, 2026-11-28)_\n• `use /create-formal-verification-skill to model these state machines, one skill per subsystem. and use /statechart to visualize my most important user flows` _(Nov 8, 2026, 2026-11-08)_",
+  "principlesHTML": ""
+}
