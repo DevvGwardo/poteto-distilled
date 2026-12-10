@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2026-12-07T06:19:51.354Z",
+  "updatedAt": "2026-12-10T12:19:38.207Z",
   "profileHead": {
     "title": "lauren (@poteto) on X",
-    "fetchedAt": "2026-12-07T06:19:51.334Z"
+    "fetchedAt": "2026-12-10T12:19:36.602Z"
   },
   "counts": {
-    "candidates": 4061,
-    "kept": 0,
-    "rejected": 0,
-    "pending": 1
+    "candidates": 4179,
+    "kept": 7,
+    "rejected": 108,
+    "pending": 8
   }
 }
