@@ -82,7 +82,8 @@ npm test                     # unit tests
 
 | Backend | Set | Notes |
 |---|---|---|
-| OpenRouter | `OPENROUTER_API_KEY`, optional `DISTILL_MODEL` | what CI uses by default |
+| GitHub Models | nothing — the workflow's own `GITHUB_TOKEN` with `models: read` | what CI falls back to when no key secret exists (free tier) |
+| OpenRouter | `OPENROUTER_API_KEY`, optional `DISTILL_MODEL` | takes priority when set |
 | Any OpenAI-compatible API | `DISTILL_BASE_URL`, `DISTILL_API_KEY`, `DISTILL_MODEL` | DeepSeek, Groq, vLLM, a local server… |
 | `agy` CLI (Gemini) | `agy` on `PATH`, optional `AGY_MODEL` | great locally, **not usable in GitHub Actions** — it's a signed-in CLI |
 
