@@ -15,6 +15,7 @@ on:
 
 permissions:
   contents: write
+  models: read
 
 concurrency:
   group: daily
@@ -40,9 +41,11 @@ jobs:
         if: ${{ !inputs.scan_only }}
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-          DISTILL_MODEL: ${{ vars.DISTILL_MODEL || 'deepseek/deepseek-chat' }}
-          DISTILL_BASE_URL: ${{ secrets.DISTILL_BASE_URL }}
-          DISTILL_API_KEY: ${{ secrets.DISTILL_API_KEY }}
+          DISTILL_MODEL: ${{ vars.DISTILL_MODEL || 'openai/gpt-4o-mini' }}
+          # Fallback when no API key secret is set: GitHub Models on the workflow's
+          # own token (free tier, OpenAI-compatible) - no extra secret needed.
+          DISTILL_BASE_URL: ${{ secrets.DISTILL_BASE_URL || 'https://models.github.ai/inference' }}
+          DISTILL_API_KEY: ${{ secrets.DISTILL_API_KEY || secrets.GITHUB_TOKEN }}
         run: node scripts/ingest.mjs
 
       - name: Build
