@@ -1230,7 +1230,7 @@
       "contentHash": "2eaa4c704811",
       "mediaPending": false,
       "renderedPending": false,
-      "retries": 1
+      "retries": 2
     },
     "2050262260074057780": {
       "status": "rejected",
@@ -26518,7 +26518,7 @@
       },
       "contentHash": "a9c31a52cbb5",
       "mediaPending": false,
-      "retries": 1
+      "retries": 2
     },
     "2128268755528712301": {
       "status": "rejected",
@@ -26620,7 +26620,7 @@
       "contentHash": "b13f5356af47",
       "mediaPending": false,
       "renderedPending": false,
-      "retries": 1
+      "retries": 2
     },
     "2128594552529506386": {
       "status": "rejected",
@@ -26722,6 +26722,11 @@
       "at": "2026-12-10T12:19:37.015Z",
       "why": "short"
     },
+    "2129276932025881087": {
+      "status": "rejected",
+      "at": "2026-12-11T06:40:56.709Z",
+      "why": "short"
+    },
     "2129302748898484386": {
       "status": "pending",
       "at": "2026-12-10T12:19:37.001Z",
@@ -26747,7 +26752,7 @@
       "contentHash": "6419ed7aa8ae",
       "mediaPending": false,
       "renderedPending": false,
-      "retries": 1
+      "retries": 2
     },
     "2129303436437164266": {
       "status": "rejected",
@@ -26822,7 +26827,7 @@
       "contentHash": "f43d546c1ab8",
       "mediaPending": false,
       "renderedPending": false,
-      "retries": 1
+      "retries": 2
     },
     "2129383034919293293": {
       "status": "rejected",
@@ -26853,6 +26858,11 @@
       "status": "rejected",
       "at": "2026-12-10T12:19:37.212Z",
       "why": "short"
+    },
+    "2129623012693725272": {
+      "status": "rejected",
+      "at": "2026-12-11T06:40:56.695Z",
+      "why": "reply-shaped"
     },
     "2129624509712138361": {
       "status": "rejected",
@@ -26894,6 +26904,11 @@
       "at": "2026-12-10T12:19:37.302Z",
       "why": "short"
     },
+    "2129653164315910550": {
+      "status": "rejected",
+      "at": "2026-12-11T06:40:56.707Z",
+      "why": "short"
+    },
     "2129653851854958772": {
       "status": "rejected",
       "at": "2026-12-10T12:19:37.326Z",
@@ -26908,6 +26923,11 @@
       "status": "rejected",
       "at": "2026-12-10T12:19:37.367Z",
       "why": "reply-shaped"
+    },
+    "2129659987463168423": {
+      "status": "rejected",
+      "at": "2026-12-11T06:40:56.714Z",
+      "why": "not-author"
     },
     "2129662071524725004": {
       "status": "rejected",
@@ -26934,6 +26954,11 @@
       "at": "2026-12-10T12:19:37.394Z",
       "why": "short"
     },
+    "2129694266599587903": {
+      "status": "rejected",
+      "at": "2026-12-11T06:40:56.701Z",
+      "why": "reply-shaped"
+    },
     "2129695258489590050": {
       "status": "rejected",
       "at": "2026-12-10T12:19:37.414Z",
@@ -26954,6 +26979,11 @@
       "at": "2026-12-10T12:19:37.481Z",
       "why": "reply-shaped"
     },
+    "2129699172777603338": {
+      "status": "rejected",
+      "at": "2026-12-11T06:40:56.704Z",
+      "why": "short"
+    },
     "2129717113413906588": {
       "status": "rejected",
       "at": "2026-12-10T12:19:37.460Z",
@@ -26963,6 +26993,16 @@
       "status": "rejected",
       "at": "2026-12-10T12:19:37.467Z",
       "why": "short"
+    },
+    "2130005254737444895": {
+      "status": "rejected",
+      "at": "2026-12-11T06:40:56.713Z",
+      "why": "short"
+    },
+    "2130013041517580617": {
+      "status": "rejected",
+      "at": "2026-12-11T06:40:56.715Z",
+      "why": "not-author"
     },
     "2130013920987430942": {
       "status": "rejected",
@@ -26997,7 +27037,7 @@
       "contentHash": "fd7376d27d59",
       "mediaPending": false,
       "renderedPending": false,
-      "retries": 1
+      "retries": 2
     },
     "2130038420743618656": {
       "status": "rejected",
@@ -27007,6 +27047,11 @@
     "2130042446151045522": {
       "status": "rejected",
       "at": "2026-12-10T12:19:37.545Z",
+      "why": "reply-shaped"
+    },
+    "2130043464859476063": {
+      "status": "rejected",
+      "at": "2026-12-11T06:40:56.879Z",
       "why": "reply-shaped"
     },
     "2130043797228908683": {
@@ -27039,11 +27084,16 @@
       "contentHash": "68d707d8f12d",
       "mediaPending": false,
       "renderedPending": false,
-      "retries": 1
+      "retries": 2
     },
     "2130048297712636033": {
       "status": "rejected",
       "at": "2026-12-10T12:19:37.624Z",
+      "why": "short"
+    },
+    "2130048681361735981": {
+      "status": "rejected",
+      "at": "2026-12-11T06:40:56.888Z",
       "why": "short"
     },
     "2130052681280434425": {
@@ -27090,6 +27140,11 @@
       "at": "2026-12-10T12:19:37.696Z",
       "why": "short"
     },
+    "2130075631274623336": {
+      "status": "rejected",
+      "at": "2026-12-11T06:40:56.906Z",
+      "why": "reply-shaped"
+    },
     "2130076668438200546": {
       "status": "rejected",
       "at": "2026-12-10T12:19:37.751Z",
@@ -27100,14 +27155,34 @@
       "at": "2026-12-10T12:19:37.707Z",
       "why": "short"
     },
+    "2130080052738203742": {
+      "status": "rejected",
+      "at": "2026-12-11T06:40:56.902Z",
+      "why": "reply-shaped"
+    },
+    "2130094254751965591": {
+      "status": "rejected",
+      "at": "2026-12-11T06:40:56.909Z",
+      "why": "reply-shaped"
+    },
     "2130098368341000695": {
       "status": "rejected",
       "at": "2026-12-10T12:19:37.734Z",
       "why": "short"
     },
+    "2130098575799685305": {
+      "status": "rejected",
+      "at": "2026-12-11T06:40:56.907Z",
+      "why": "short"
+    },
     "2130099172061934031": {
       "status": "rejected",
       "at": "2026-12-10T12:19:37.714Z",
+      "why": "reply-shaped"
+    },
+    "2130101150418346219": {
+      "status": "rejected",
+      "at": "2026-12-11T06:40:56.915Z",
       "why": "reply-shaped"
     },
     "2130101474701324401": {
@@ -27135,6 +27210,11 @@
       "at": "2026-12-10T12:19:37.815Z",
       "why": "short"
     },
+    "2130137334977040827": {
+      "status": "rejected",
+      "at": "2026-12-11T06:40:56.916Z",
+      "why": "short"
+    },
     "2130140424144671043": {
       "status": "rejected",
       "at": "2026-12-10T12:19:37.823Z",
@@ -27154,6 +27234,11 @@
       "status": "rejected",
       "at": "2026-12-10T12:19:37.831Z",
       "why": "reply-shaped"
+    },
+    "2130170003983081566": {
+      "status": "rejected",
+      "at": "2026-12-11T06:40:57.065Z",
+      "why": "short"
     },
     "2130174684885143676": {
       "status": "rejected",
@@ -27180,10 +27265,20 @@
       "at": "2026-12-10T12:19:37.910Z",
       "why": "reply-shaped"
     },
+    "2130186375077281948": {
+      "status": "rejected",
+      "at": "2026-12-11T06:40:57.078Z",
+      "why": "short"
+    },
     "2130189695036309685": {
       "status": "rejected",
       "at": "2026-12-10T12:19:37.931Z",
       "why": "short"
+    },
+    "2130190356708737172": {
+      "status": "rejected",
+      "at": "2026-12-11T06:40:57.102Z",
+      "why": "reply-shaped"
     },
     "2130191231678353627": {
       "status": "rejected",
@@ -27193,6 +27288,15 @@
     "2130193957325848713": {
       "status": "missing",
       "at": "2026-12-10T12:19:37.926Z"
+    },
+    "2130196087793193335": {
+      "status": "rejected",
+      "at": "2026-12-11T06:40:57.100Z",
+      "why": "short"
+    },
+    "2130200394261499909": {
+      "status": "missing",
+      "at": "2026-12-11T06:40:57.081Z"
     },
     "2130209627895914566": {
       "status": "rejected",
@@ -27308,7 +27412,179 @@
       "contentHash": "6f810cb15518",
       "mediaPending": false,
       "renderedPending": false,
+      "retries": 2
+    },
+    "2130694951734558828": {
+      "status": "rejected",
+      "at": "2026-12-11T06:40:57.111Z",
+      "why": "short"
+    },
+    "2130720250438230217": {
+      "status": "pending",
+      "at": "2026-12-11T06:40:57.113Z",
+      "tweet": {
+        "id": "2130720250438230217",
+        "url": "https://x.com/poteto/status/2130720250438230217",
+        "author": "@poteto",
+        "authorName": "lauren",
+        "authorAvatar": "https://pbs.twimg.com/profile_images/2093473719830315008/oo09g1Ov_normal.jpg",
+        "createdAt": "2026-12-09T17:44:29.000Z",
+        "text": "some of the most interesting software and games are gonna be built by people who’ve never coded in their lives but have built up a lot of taste\n\nalso, delusional goals work!",
+        "rawText": "some of the most interesting software and games are gonna be built by people who’ve never coded in their lives but have built up a lot of taste\n\nalso, delusional goals work!  https://t.co/TqrxwASSfO",
+        "media": [
+          {
+            "type": "video",
+            "url": "https://pbs.twimg.com/amplify_video_thumb/2130495336833552384/img/uRb8q171mDV7JGbF?format=jpg&name=large",
+            "width": 720,
+            "height": 1280,
+            "alt": "",
+            "kind": "video",
+            "cached": null
+          }
+        ],
+        "quoted": null,
+        "replyingTo": null,
+        "isRetweet": false,
+        "metrics": {
+          "likes": 8330,
+          "views": null
+        },
+        "rendered": null
+      },
+      "contentHash": "d15ec1ccf87f",
+      "mediaPending": false,
+      "renderedPending": false,
       "retries": 1
+    },
+    "2130748988177752271": {
+      "status": "rejected",
+      "at": "2026-12-11T06:40:57.106Z",
+      "why": "short"
+    },
+    "2130760224055214122": {
+      "status": "rejected",
+      "at": "2026-12-11T06:40:57.258Z",
+      "why": "short"
+    },
+    "2130762547565592929": {
+      "status": "rejected",
+      "at": "2026-12-11T06:40:57.268Z",
+      "why": "short"
+    },
+    "2130774035722117358": {
+      "status": "rejected",
+      "at": "2026-12-11T06:40:57.266Z",
+      "why": "short"
+    },
+    "2130775010784825811": {
+      "status": "rejected",
+      "at": "2026-12-11T06:40:57.288Z",
+      "why": "short"
+    },
+    "2130775153617608926": {
+      "status": "rejected",
+      "at": "2026-12-11T06:40:57.292Z",
+      "why": "short"
+    },
+    "2130789964938203239": {
+      "status": "rejected",
+      "at": "2026-12-11T06:40:57.302Z",
+      "why": "not-author"
+    },
+    "2130793356083003546": {
+      "status": "rejected",
+      "at": "2026-12-11T06:40:57.325Z",
+      "why": "not-author"
+    },
+    "2130810986537885779": {
+      "status": "pending",
+      "at": "2026-12-11T06:41:01.559Z",
+      "tweet": {
+        "id": "2130810986537885779",
+        "url": "https://x.com/poteto/status/2130810986537885779",
+        "author": "@poteto",
+        "authorName": "lauren",
+        "authorAvatar": "https://pbs.twimg.com/profile_images/2093473719830315008/oo09g1Ov_normal.jpg",
+        "createdAt": "2026-12-09T23:45:02.000Z",
+        "text": "i'm working on a new way to frame how the job of the software engineer is changing/evolving. does this resonate?\n\nit's also why i'm creating a new programming language: the language you choose is a form of agent harness",
+        "rawText": "i'm working on a new way to frame how the job of the software engineer is changing/evolving. does this resonate?\n\nit's also why i'm creating a new programming language: the language you choose is a form of agent harness https://t.co/J4sBuekkKT",
+        "media": [
+          {
+            "type": "photo",
+            "url": "https://pbs.twimg.com/media/HZIojNqWAAE5CI2?format=jpg&name=large",
+            "width": 1780,
+            "height": 1184,
+            "alt": "",
+            "kind": "photo",
+            "cached": "assets/source/media/2130810986537885779-1.jpg"
+          }
+        ],
+        "quoted": null,
+        "replyingTo": null,
+        "isRetweet": false,
+        "metrics": {
+          "likes": 8279,
+          "views": null
+        },
+        "rendered": {
+          "text": "## Conversation\n*\ni'm working on a new way to frame how the job of the software engineer is changing/evolving. does this resonate? it's also why i'm creating a new programming language: the language you choose is a form of agent harness\n*   turns out computer science is not dead after all\n*   also like think about how much value to the world the maintainers of Lean have brought to mathematicians who might not know how to code\n*   one real world example Uber built Vibe as an internal forward-deployed engineer to help employees build with AI. Tackling enterprise AI’s challenges: access control, data, ownership, and verification, all while working with any compatible agent. 30k+ apps built. 25k+ users.\n*   1. Disagree with the bottom 2. Anyone can build != anyone can build something useful, valuable or sellable. And not everyone can sell either. 2. Disagree on direction. Wrong way. See chart, (this is kind old & outdated now.) Pushing downward on the stack more towards",
+          "fetchedAt": "2026-12-11T06:41:01.559Z"
+        }
+      },
+      "contentHash": "502cd2548551",
+      "mediaPending": false,
+      "renderedPending": false,
+      "retries": 1
+    },
+    "2130816063491186772": {
+      "status": "rejected",
+      "at": "2026-12-11T06:40:57.443Z",
+      "why": "reply-shaped"
+    },
+    "2130818087310311526": {
+      "status": "rejected",
+      "at": "2026-12-11T06:40:57.644Z",
+      "why": "reply-shaped"
+    },
+    "2130819641778012596": {
+      "status": "rejected",
+      "at": "2026-12-11T06:40:57.460Z",
+      "why": "reply-shaped"
+    },
+    "2130820658011517434": {
+      "status": "rejected",
+      "at": "2026-12-11T06:40:57.470Z",
+      "why": "short"
+    },
+    "2130820774428860920": {
+      "status": "rejected",
+      "at": "2026-12-11T06:40:57.487Z",
+      "why": "short"
+    },
+    "2130822294343983128": {
+      "status": "rejected",
+      "at": "2026-12-11T06:40:57.507Z",
+      "why": "short"
+    },
+    "2130835870576202005": {
+      "status": "rejected",
+      "at": "2026-12-11T06:40:57.522Z",
+      "why": "reply-shaped"
+    },
+    "2130849577058308498": {
+      "status": "rejected",
+      "at": "2026-12-11T06:40:57.632Z",
+      "why": "short"
+    },
+    "2130862011382947984": {
+      "status": "rejected",
+      "at": "2026-12-11T06:40:57.645Z",
+      "why": "short"
+    },
+    "2130887907292410163": {
+      "status": "rejected",
+      "at": "2026-12-11T06:40:57.685Z",
+      "why": "not-author"
     }
   }
 }
