@@ -1230,7 +1230,7 @@
       "contentHash": "2eaa4c704811",
       "mediaPending": false,
       "renderedPending": false,
-      "retries": 2
+      "retries": 3
     },
     "2050262260074057780": {
       "status": "rejected",
@@ -26518,7 +26518,7 @@
       },
       "contentHash": "a9c31a52cbb5",
       "mediaPending": false,
-      "retries": 2
+      "retries": 3
     },
     "2128268755528712301": {
       "status": "rejected",
@@ -26620,7 +26620,7 @@
       "contentHash": "b13f5356af47",
       "mediaPending": false,
       "renderedPending": false,
-      "retries": 2
+      "retries": 3
     },
     "2128594552529506386": {
       "status": "rejected",
@@ -26752,7 +26752,7 @@
       "contentHash": "6419ed7aa8ae",
       "mediaPending": false,
       "renderedPending": false,
-      "retries": 2
+      "retries": 3
     },
     "2129303436437164266": {
       "status": "rejected",
@@ -26827,7 +26827,7 @@
       "contentHash": "f43d546c1ab8",
       "mediaPending": false,
       "renderedPending": false,
-      "retries": 2
+      "retries": 3
     },
     "2129383034919293293": {
       "status": "rejected",
@@ -26984,6 +26984,11 @@
       "at": "2026-12-11T06:40:56.704Z",
       "why": "short"
     },
+    "2129699260832882856": {
+      "status": "rejected",
+      "at": "2026-12-12T06:39:31.597Z",
+      "why": "not-author"
+    },
     "2129717113413906588": {
       "status": "rejected",
       "at": "2026-12-10T12:19:37.460Z",
@@ -27037,7 +27042,17 @@
       "contentHash": "fd7376d27d59",
       "mediaPending": false,
       "renderedPending": false,
-      "retries": 2
+      "retries": 3
+    },
+    "2130036092456018224": {
+      "status": "rejected",
+      "at": "2026-12-12T06:39:31.581Z",
+      "why": "reply-shaped"
+    },
+    "2130036243622990052": {
+      "status": "rejected",
+      "at": "2026-12-12T06:39:31.613Z",
+      "why": "not-author"
     },
     "2130038420743618656": {
       "status": "rejected",
@@ -27084,7 +27099,7 @@
       "contentHash": "68d707d8f12d",
       "mediaPending": false,
       "renderedPending": false,
-      "retries": 2
+      "retries": 3
     },
     "2130048297712636033": {
       "status": "rejected",
@@ -27095,6 +27110,11 @@
       "status": "rejected",
       "at": "2026-12-11T06:40:56.888Z",
       "why": "short"
+    },
+    "2130051332526489634": {
+      "status": "rejected",
+      "at": "2026-12-12T06:39:31.613Z",
+      "why": "reply-shaped"
     },
     "2130052681280434425": {
       "status": "rejected",
@@ -27109,6 +27129,21 @@
     "2130057305530270187": {
       "status": "rejected",
       "at": "2026-12-10T12:19:37.614Z",
+      "why": "not-author"
+    },
+    "2130059137123807518": {
+      "status": "rejected",
+      "at": "2026-12-12T06:39:31.622Z",
+      "why": "short"
+    },
+    "2130059661785133223": {
+      "status": "rejected",
+      "at": "2026-12-12T06:39:31.614Z",
+      "why": "reply-shaped"
+    },
+    "2130059882724499836": {
+      "status": "rejected",
+      "at": "2026-12-12T06:39:31.632Z",
       "why": "not-author"
     },
     "2130060264095817899": {
@@ -27140,6 +27175,16 @@
       "at": "2026-12-10T12:19:37.696Z",
       "why": "short"
     },
+    "2130074724189303104": {
+      "status": "rejected",
+      "at": "2026-12-12T06:39:31.630Z",
+      "why": "reply-shaped"
+    },
+    "2130074928355434618": {
+      "status": "rejected",
+      "at": "2026-12-12T06:39:31.753Z",
+      "why": "short"
+    },
     "2130075631274623336": {
       "status": "rejected",
       "at": "2026-12-11T06:40:56.906Z",
@@ -27159,6 +27204,11 @@
       "status": "rejected",
       "at": "2026-12-11T06:40:56.902Z",
       "why": "reply-shaped"
+    },
+    "2130093421725413663": {
+      "status": "rejected",
+      "at": "2026-12-12T06:39:31.776Z",
+      "why": "short"
     },
     "2130094254751965591": {
       "status": "rejected",
@@ -27200,6 +27250,11 @@
       "at": "2026-12-10T12:19:37.819Z",
       "why": "not-author"
     },
+    "2130133484932858104": {
+      "status": "rejected",
+      "at": "2026-12-12T06:39:31.797Z",
+      "why": "reply-shaped"
+    },
     "2130136029373804932": {
       "status": "rejected",
       "at": "2026-12-10T12:19:37.792Z",
@@ -27213,6 +27268,11 @@
     "2130137334977040827": {
       "status": "rejected",
       "at": "2026-12-11T06:40:56.916Z",
+      "why": "short"
+    },
+    "2130138090958164029": {
+      "status": "rejected",
+      "at": "2026-12-12T06:39:31.813Z",
       "why": "short"
     },
     "2130140424144671043": {
@@ -27253,6 +27313,11 @@
     "2130178209178112191": {
       "status": "rejected",
       "at": "2026-12-10T12:19:37.894Z",
+      "why": "reply-shaped"
+    },
+    "2130181103583400368": {
+      "status": "rejected",
+      "at": "2026-12-12T06:39:31.800Z",
       "why": "reply-shaped"
     },
     "2130183219127460228": {
@@ -27313,9 +27378,29 @@
       "at": "2026-12-10T12:19:37.982Z",
       "why": "short"
     },
+    "2130306159123009934": {
+      "status": "rejected",
+      "at": "2026-12-12T06:39:31.798Z",
+      "why": "short"
+    },
     "2130351618386460813": {
       "status": "rejected",
       "at": "2026-12-10T12:19:38.027Z",
+      "why": "short"
+    },
+    "2130375344829993249": {
+      "status": "rejected",
+      "at": "2026-12-12T06:39:31.806Z",
+      "why": "short"
+    },
+    "2130375523469607277": {
+      "status": "rejected",
+      "at": "2026-12-12T06:39:31.801Z",
+      "why": "reply-shaped"
+    },
+    "2130375754114298200": {
+      "status": "rejected",
+      "at": "2026-12-12T06:39:31.950Z",
       "why": "short"
     },
     "2130376229849354339": {
@@ -27348,6 +27433,11 @@
       "at": "2026-12-10T12:19:38.069Z",
       "why": "reply-shaped"
     },
+    "2130408343391076561": {
+      "status": "rejected",
+      "at": "2026-12-12T06:39:31.945Z",
+      "why": "reply-shaped"
+    },
     "2130416612415328414": {
       "status": "rejected",
       "at": "2026-12-10T12:19:38.102Z",
@@ -27357,6 +27447,11 @@
       "status": "rejected",
       "at": "2026-12-10T12:19:38.163Z",
       "why": "reply-shaped"
+    },
+    "2130427031381012924": {
+      "status": "rejected",
+      "at": "2026-12-12T06:39:31.975Z",
+      "why": "short"
     },
     "2130427148045636015": {
       "status": "missing",
@@ -27387,6 +27482,16 @@
       "at": "2026-12-10T12:19:38.187Z",
       "why": "short"
     },
+    "2130473257619149079": {
+      "status": "rejected",
+      "at": "2026-12-12T06:39:31.980Z",
+      "why": "reply-shaped"
+    },
+    "2130475562875703367": {
+      "status": "rejected",
+      "at": "2026-12-12T06:39:31.992Z",
+      "why": "short"
+    },
     "2130563337302004007": {
       "status": "pending",
       "at": "2026-12-10T12:19:38.146Z",
@@ -27412,7 +27517,7 @@
       "contentHash": "6f810cb15518",
       "mediaPending": false,
       "renderedPending": false,
-      "retries": 2
+      "retries": 3
     },
     "2130694951734558828": {
       "status": "rejected",
@@ -27454,7 +27559,7 @@
       "contentHash": "d15ec1ccf87f",
       "mediaPending": false,
       "renderedPending": false,
-      "retries": 1
+      "retries": 2
     },
     "2130748988177752271": {
       "status": "rejected",
@@ -27534,7 +27639,12 @@
       "contentHash": "502cd2548551",
       "mediaPending": false,
       "renderedPending": false,
-      "retries": 1
+      "retries": 2
+    },
+    "2130814202428194898": {
+      "status": "rejected",
+      "at": "2026-12-12T06:39:31.977Z",
+      "why": "reply-shaped"
     },
     "2130816063491186772": {
       "status": "rejected",
@@ -27585,6 +27695,86 @@
       "status": "rejected",
       "at": "2026-12-11T06:40:57.685Z",
       "why": "not-author"
+    },
+    "2130894980352983076": {
+      "status": "rejected",
+      "at": "2026-12-12T06:39:31.981Z",
+      "why": "reply-shaped"
+    },
+    "2131089406530588958": {
+      "status": "rejected",
+      "at": "2026-12-12T06:39:31.998Z",
+      "why": "short"
+    },
+    "2131092185181462807": {
+      "status": "rejected",
+      "at": "2026-12-12T06:39:32.126Z",
+      "why": "reply-shaped"
+    },
+    "2131101157288513668": {
+      "status": "rejected",
+      "at": "2026-12-12T06:39:32.128Z",
+      "why": "reply-shaped"
+    },
+    "2131150856091586700": {
+      "status": "rejected",
+      "at": "2026-12-12T06:39:32.173Z",
+      "why": "not-author"
+    },
+    "2131167573282587015": {
+      "status": "rejected",
+      "at": "2026-12-12T06:39:32.148Z",
+      "why": "short"
+    },
+    "2131168945348767916": {
+      "status": "rejected",
+      "at": "2026-12-12T06:39:32.179Z",
+      "why": "reply-shaped"
+    },
+    "2131214714243817880": {
+      "status": "rejected",
+      "at": "2026-12-12T06:39:32.168Z",
+      "why": "reply-shaped"
+    },
+    "2131223386085027879": {
+      "status": "rejected",
+      "at": "2026-12-12T06:39:32.177Z",
+      "why": "reply-shaped"
+    },
+    "2131223616629191101": {
+      "status": "rejected",
+      "at": "2026-12-12T06:39:32.193Z",
+      "why": "short"
+    },
+    "2131228440674124064": {
+      "status": "rejected",
+      "at": "2026-12-12T06:39:32.298Z",
+      "why": "short"
+    },
+    "2131232008990835168": {
+      "status": "rejected",
+      "at": "2026-12-12T06:39:32.303Z",
+      "why": "reply-shaped"
+    },
+    "2131232736782549241": {
+      "status": "rejected",
+      "at": "2026-12-12T06:39:32.321Z",
+      "why": "short"
+    },
+    "2131239705173799002": {
+      "status": "rejected",
+      "at": "2026-12-12T06:39:32.353Z",
+      "why": "reply-shaped"
+    },
+    "2131252096146227412": {
+      "status": "rejected",
+      "at": "2026-12-12T06:39:32.353Z",
+      "why": "reply-shaped"
+    },
+    "2131253240755015923": {
+      "status": "rejected",
+      "at": "2026-12-12T06:39:32.355Z",
+      "why": "short"
     }
   }
 }
