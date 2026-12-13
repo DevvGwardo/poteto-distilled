@@ -1,5 +1,10 @@
 {
   "processed": {
+    "1348044775887233024": {
+      "status": "rejected",
+      "at": "2026-12-13T05:17:57.636Z",
+      "reason": "error x4: Unexpected token 'O', \"OK\r\n\" is not valid JSON"
+    },
     "2051749708826321060": {
       "status": "rejected",
       "at": "2026-12-07T03:52:33.657Z",
@@ -1202,11 +1207,46 @@
       "status": "rejected",
       "at": "2026-12-07T04:16:38.108Z",
       "reason": "Brief plug for pstack's /reframe referencing unspecified words from an unincluded parent post, with no standalone prompting technique."
+    },
+    "2128255283873153398": {
+      "status": "rejected",
+      "at": "2026-12-13T05:17:57.656Z",
+      "reason": "error x4: Unexpected token 'O', \"OK\r\n\" is not valid JSON"
+    },
+    "2128593148456898836": {
+      "status": "rejected",
+      "at": "2026-12-13T05:17:57.657Z",
+      "reason": "error x4: Unexpected token 'O', \"OK\r\n\" is not valid JSON"
+    },
+    "2129302748898484386": {
+      "status": "rejected",
+      "at": "2026-12-13T05:17:57.745Z",
+      "reason": "error x4: Unexpected token 'O', \"OK\r\n\" is not valid JSON"
+    },
+    "2129382835240710394": {
+      "status": "rejected",
+      "at": "2026-12-13T05:17:57.759Z",
+      "reason": "error x4: Unexpected token 'O', \"OK\r\n\" is not valid JSON"
+    },
+    "2130034239722971458": {
+      "status": "rejected",
+      "at": "2026-12-13T05:17:57.770Z",
+      "reason": "error x4: Unexpected token 'O', \"OK\r\n\" is not valid JSON"
+    },
+    "2130046873268334977": {
+      "status": "rejected",
+      "at": "2026-12-13T05:17:57.807Z",
+      "reason": "error x4: Unexpected token 'O', \"OK\r\n\" is not valid JSON"
+    },
+    "2130563337302004007": {
+      "status": "rejected",
+      "at": "2026-12-13T05:17:57.831Z",
+      "reason": "error x4: Unexpected token 'O', \"OK\r\n\" is not valid JSON"
     }
   },
   "scanned": {
     "1348044775887233024": {
-      "status": "pending",
+      "status": "rejected",
       "at": "2026-12-10T12:19:36.758Z",
       "tweet": {
         "id": "1348044775887233024",
@@ -1230,7 +1270,7 @@
       "contentHash": "2eaa4c704811",
       "mediaPending": false,
       "renderedPending": false,
-      "retries": 3
+      "retries": 4
     },
     "2050262260074057780": {
       "status": "rejected",
@@ -26496,7 +26536,7 @@
       "why": "not-author"
     },
     "2128255283873153398": {
-      "status": "pending",
+      "status": "rejected",
       "at": "2026-12-07T03:51:17.416Z",
       "tweet": {
         "id": "2121673563489140863",
@@ -26518,7 +26558,7 @@
       },
       "contentHash": "a9c31a52cbb5",
       "mediaPending": false,
-      "retries": 3
+      "retries": 4
     },
     "2128268755528712301": {
       "status": "rejected",
@@ -26596,7 +26636,7 @@
       "why": "short"
     },
     "2128593148456898836": {
-      "status": "pending",
+      "status": "rejected",
       "at": "2026-12-10T12:19:36.764Z",
       "tweet": {
         "id": "2128593148456898836",
@@ -26620,7 +26660,7 @@
       "contentHash": "b13f5356af47",
       "mediaPending": false,
       "renderedPending": false,
-      "retries": 3
+      "retries": 4
     },
     "2128594552529506386": {
       "status": "rejected",
@@ -26728,7 +26768,7 @@
       "why": "short"
     },
     "2129302748898484386": {
-      "status": "pending",
+      "status": "rejected",
       "at": "2026-12-10T12:19:37.001Z",
       "tweet": {
         "id": "2129302748898484386",
@@ -26752,7 +26792,7 @@
       "contentHash": "6419ed7aa8ae",
       "mediaPending": false,
       "renderedPending": false,
-      "retries": 3
+      "retries": 4
     },
     "2129303436437164266": {
       "status": "rejected",
@@ -26800,7 +26840,7 @@
       "why": "short"
     },
     "2129382835240710394": {
-      "status": "pending",
+      "status": "rejected",
       "at": "2026-12-10T12:19:37.143Z",
       "tweet": {
         "id": "2129382835240710394",
@@ -26827,7 +26867,7 @@
       "contentHash": "f43d546c1ab8",
       "mediaPending": false,
       "renderedPending": false,
-      "retries": 3
+      "retries": 4
     },
     "2129383034919293293": {
       "status": "rejected",
@@ -27015,7 +27055,7 @@
       "why": "short"
     },
     "2130034239722971458": {
-      "status": "pending",
+      "status": "rejected",
       "at": "2026-12-10T12:19:37.498Z",
       "tweet": {
         "id": "2130034239722971458",
@@ -27042,7 +27082,7 @@
       "contentHash": "fd7376d27d59",
       "mediaPending": false,
       "renderedPending": false,
-      "retries": 3
+      "retries": 4
     },
     "2130036092456018224": {
       "status": "rejected",
@@ -27075,7 +27115,7 @@
       "why": "short"
     },
     "2130046873268334977": {
-      "status": "pending",
+      "status": "rejected",
       "at": "2026-12-10T12:19:37.549Z",
       "tweet": {
         "id": "2130046873268334977",
@@ -27099,7 +27139,7 @@
       "contentHash": "68d707d8f12d",
       "mediaPending": false,
       "renderedPending": false,
-      "retries": 3
+      "retries": 4
     },
     "2130048297712636033": {
       "status": "rejected",
@@ -27335,6 +27375,11 @@
       "at": "2026-12-11T06:40:57.078Z",
       "why": "short"
     },
+    "2130187669695336808": {
+      "status": "rejected",
+      "at": "2026-12-13T05:17:57.382Z",
+      "why": "short"
+    },
     "2130189695036309685": {
       "status": "rejected",
       "at": "2026-12-10T12:19:37.931Z",
@@ -27378,15 +27423,64 @@
       "at": "2026-12-10T12:19:37.982Z",
       "why": "short"
     },
+    "2130302552046731399": {
+      "status": "rejected",
+      "at": "2026-12-13T05:17:57.378Z",
+      "why": "short"
+    },
+    "2130305883779522991": {
+      "status": "missing",
+      "at": "2026-12-13T05:17:57.376Z"
+    },
     "2130306159123009934": {
       "status": "rejected",
       "at": "2026-12-12T06:39:31.798Z",
       "why": "short"
     },
+    "2130306877506679129": {
+      "status": "rejected",
+      "at": "2026-12-13T05:17:57.402Z",
+      "why": "reply-shaped"
+    },
     "2130351618386460813": {
       "status": "rejected",
       "at": "2026-12-10T12:19:38.027Z",
       "why": "short"
+    },
+    "2130365704641626346": {
+      "status": "rejected",
+      "at": "2026-12-13T05:17:57.397Z",
+      "why": "short"
+    },
+    "2130372149483393160": {
+      "status": "pending",
+      "at": "2026-12-13T05:17:57.389Z",
+      "tweet": {
+        "id": "2130372149483393160",
+        "url": "https://x.com/poteto/status/2130372149483393160",
+        "author": "@poteto",
+        "authorName": "lauren",
+        "authorAvatar": "https://pbs.twimg.com/profile_images/2093473719830315008/oo09g1Ov_normal.jpg",
+        "createdAt": "2026-12-08T18:41:15.000Z",
+        "text": "if you're new to grok @bot or trying it out again after a while, check out my guide for a mental model on how to use it for work!\n\nif you're still finding it difficult, let me know why in the comments",
+        "rawText": "if you're new to grok @bot or trying it out again after a while, check out my guide for a mental model on how to use it for work!\n\nif you're still finding it difficult, let me know why in the comments",
+        "media": [],
+        "quoted": {
+          "text": "I think a lot of people aren't using Grok Bot to its full potential, because knowing how to automate things is actually quite a difficult skill to learn. I wrote this post to break down how I approach automating anything with Grok Bot!",
+          "author": "@poteto"
+        },
+        "replyingTo": null,
+        "isRetweet": false,
+        "metrics": {
+          "likes": 2664,
+          "views": null
+        },
+        "rendered": null
+      },
+      "contentHash": "b93972c3f440",
+      "mediaPending": false,
+      "renderedPending": false,
+      "retries": 1
     },
     "2130375344829993249": {
       "status": "rejected",
@@ -27408,10 +27502,20 @@
       "at": "2026-12-10T12:19:38.007Z",
       "why": "reply-shaped"
     },
+    "2130380605074604506": {
+      "status": "rejected",
+      "at": "2026-12-13T05:17:57.404Z",
+      "why": "short"
+    },
     "2130381260514025589": {
       "status": "rejected",
       "at": "2026-12-10T12:19:38.009Z",
       "why": "not-author"
+    },
+    "2130386717831999780": {
+      "status": "rejected",
+      "at": "2026-12-13T05:17:57.426Z",
+      "why": "reply-shaped"
     },
     "2130387630336667679": {
       "status": "rejected",
@@ -27467,6 +27571,11 @@
       "at": "2026-12-10T12:19:38.127Z",
       "why": "short"
     },
+    "2130447437747703910": {
+      "status": "rejected",
+      "at": "2026-12-13T05:17:57.454Z",
+      "why": "short"
+    },
     "2130468615451455917": {
       "status": "rejected",
       "at": "2026-12-10T12:19:38.116Z",
@@ -27493,7 +27602,7 @@
       "why": "short"
     },
     "2130563337302004007": {
-      "status": "pending",
+      "status": "rejected",
       "at": "2026-12-10T12:19:38.146Z",
       "tweet": {
         "id": "2130563337302004007",
@@ -27517,12 +27626,17 @@
       "contentHash": "6f810cb15518",
       "mediaPending": false,
       "renderedPending": false,
-      "retries": 3
+      "retries": 4
     },
     "2130694951734558828": {
       "status": "rejected",
       "at": "2026-12-11T06:40:57.111Z",
       "why": "short"
+    },
+    "2130701222621679926": {
+      "status": "rejected",
+      "at": "2026-12-13T05:17:57.456Z",
+      "why": "not-author"
     },
     "2130720250438230217": {
       "status": "pending",
@@ -27559,7 +27673,12 @@
       "contentHash": "d15ec1ccf87f",
       "mediaPending": false,
       "renderedPending": false,
-      "retries": 2
+      "retries": 3
+    },
+    "2130746164744204491": {
+      "status": "rejected",
+      "at": "2026-12-13T05:17:57.473Z",
+      "why": "not-author"
     },
     "2130748988177752271": {
       "status": "rejected",
@@ -27639,7 +27758,7 @@
       "contentHash": "502cd2548551",
       "mediaPending": false,
       "renderedPending": false,
-      "retries": 2
+      "retries": 3
     },
     "2130814202428194898": {
       "status": "rejected",
@@ -27701,6 +27820,11 @@
       "at": "2026-12-12T06:39:31.981Z",
       "why": "reply-shaped"
     },
+    "2131088345623359526": {
+      "status": "rejected",
+      "at": "2026-12-13T05:17:57.467Z",
+      "why": "short"
+    },
     "2131089406530588958": {
       "status": "rejected",
       "at": "2026-12-12T06:39:31.998Z",
@@ -27709,6 +27833,11 @@
     "2131092185181462807": {
       "status": "rejected",
       "at": "2026-12-12T06:39:32.126Z",
+      "why": "reply-shaped"
+    },
+    "2131094604867084360": {
+      "status": "rejected",
+      "at": "2026-12-13T05:17:57.481Z",
       "why": "reply-shaped"
     },
     "2131101157288513668": {
@@ -27720,6 +27849,11 @@
       "status": "rejected",
       "at": "2026-12-12T06:39:32.173Z",
       "why": "not-author"
+    },
+    "2131151112724250905": {
+      "status": "rejected",
+      "at": "2026-12-13T05:17:57.475Z",
+      "why": "short"
     },
     "2131167573282587015": {
       "status": "rejected",
@@ -27744,6 +27878,11 @@
     "2131223616629191101": {
       "status": "rejected",
       "at": "2026-12-12T06:39:32.193Z",
+      "why": "short"
+    },
+    "2131223922339373227": {
+      "status": "rejected",
+      "at": "2026-12-13T05:17:57.491Z",
       "why": "short"
     },
     "2131228440674124064": {
@@ -27774,6 +27913,31 @@
     "2131253240755015923": {
       "status": "rejected",
       "at": "2026-12-12T06:39:32.355Z",
+      "why": "short"
+    },
+    "2131283341597106297": {
+      "status": "rejected",
+      "at": "2026-12-13T05:17:57.501Z",
+      "why": "short"
+    },
+    "2131297203998036158": {
+      "status": "rejected",
+      "at": "2026-12-13T05:17:57.535Z",
+      "why": "short"
+    },
+    "2131417362972954814": {
+      "status": "rejected",
+      "at": "2026-12-13T05:17:57.537Z",
+      "why": "short"
+    },
+    "2131455850737017327": {
+      "status": "rejected",
+      "at": "2026-12-13T05:17:57.540Z",
+      "why": "short"
+    },
+    "2131489958393446786": {
+      "status": "rejected",
+      "at": "2026-12-13T05:17:57.550Z",
       "why": "short"
     }
   }
