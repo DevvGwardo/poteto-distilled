@@ -1242,6 +1242,16 @@
       "status": "rejected",
       "at": "2026-12-13T05:17:57.831Z",
       "reason": "error x4: Unexpected token 'O', \"OK\r\n\" is not valid JSON"
+    },
+    "2130720250438230217": {
+      "status": "rejected",
+      "at": "2026-12-14T04:28:36.226Z",
+      "reason": "error x4: Unexpected token 'O', \"OK\r\n\" is not valid JSON"
+    },
+    "2130810986537885779": {
+      "status": "rejected",
+      "at": "2026-12-14T04:28:36.227Z",
+      "reason": "error x4: Unexpected token 'O', \"OK\r\n\" is not valid JSON"
     }
   },
   "scanned": {
@@ -27480,7 +27490,7 @@
       "contentHash": "b93972c3f440",
       "mediaPending": false,
       "renderedPending": false,
-      "retries": 1
+      "retries": 2
     },
     "2130375344829993249": {
       "status": "rejected",
@@ -27639,7 +27649,7 @@
       "why": "not-author"
     },
     "2130720250438230217": {
-      "status": "pending",
+      "status": "rejected",
       "at": "2026-12-11T06:40:57.113Z",
       "tweet": {
         "id": "2130720250438230217",
@@ -27673,7 +27683,7 @@
       "contentHash": "d15ec1ccf87f",
       "mediaPending": false,
       "renderedPending": false,
-      "retries": 3
+      "retries": 4
     },
     "2130746164744204491": {
       "status": "rejected",
@@ -27721,7 +27731,7 @@
       "why": "not-author"
     },
     "2130810986537885779": {
-      "status": "pending",
+      "status": "rejected",
       "at": "2026-12-11T06:41:01.559Z",
       "tweet": {
         "id": "2130810986537885779",
@@ -27758,7 +27768,7 @@
       "contentHash": "502cd2548551",
       "mediaPending": false,
       "renderedPending": false,
-      "retries": 3
+      "retries": 4
     },
     "2130814202428194898": {
       "status": "rejected",
