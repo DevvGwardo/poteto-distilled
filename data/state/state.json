@@ -28089,7 +28089,7 @@
       "contentHash": "31ee2d5f2c96",
       "mediaPending": false,
       "renderedPending": false,
-      "retries": 2
+      "retries": 3
     },
     "2131783551976636550": {
       "status": "rejected",
@@ -28259,7 +28259,7 @@
       "contentHash": "177f30c1d61f",
       "mediaPending": false,
       "renderedPending": false,
-      "retries": 1
+      "retries": 2
     },
     "2132280461514924209": {
       "status": "rejected",
@@ -28316,6 +28316,10 @@
       "at": "2026-12-15T10:53:57.102Z",
       "why": "not-author"
     },
+    "2132372617130901651": {
+      "status": "missing",
+      "at": "2026-12-16T21:51:24.506Z"
+    },
     "2132372676937421277": {
       "status": "rejected",
       "at": "2026-12-15T10:53:57.135Z",
@@ -28325,6 +28329,116 @@
       "status": "rejected",
       "at": "2026-12-15T10:53:57.124Z",
       "why": "reply-shaped"
+    },
+    "2132613841792242138": {
+      "status": "missing",
+      "at": "2026-12-16T21:51:24.545Z"
+    },
+    "2132614003549778325": {
+      "status": "rejected",
+      "at": "2026-12-16T21:51:24.518Z",
+      "why": "short"
+    },
+    "2132685573051843012": {
+      "status": "rejected",
+      "at": "2026-12-16T21:51:24.525Z",
+      "why": "short"
+    },
+    "2132686599775539602": {
+      "status": "rejected",
+      "at": "2026-12-16T21:51:24.526Z",
+      "why": "not-author"
+    },
+    "2132743491524726917": {
+      "status": "rejected",
+      "at": "2026-12-16T21:51:24.531Z",
+      "why": "short"
+    },
+    "2132871542547923268": {
+      "status": "rejected",
+      "at": "2026-12-16T21:51:24.519Z",
+      "why": "short"
+    },
+    "2132903442490527817": {
+      "status": "rejected",
+      "at": "2026-12-16T21:51:24.528Z",
+      "why": "not-author"
+    },
+    "2132930086185877951": {
+      "status": "rejected",
+      "at": "2026-12-16T21:51:24.694Z",
+      "why": "short"
+    },
+    "2132948132262727718": {
+      "status": "rejected",
+      "at": "2026-12-16T21:51:24.699Z",
+      "why": "short"
+    },
+    "2132958331811791164": {
+      "status": "rejected",
+      "at": "2026-12-16T21:51:24.694Z",
+      "why": "short"
+    },
+    "2132976372981391438": {
+      "status": "rejected",
+      "at": "2026-12-16T21:51:24.713Z",
+      "why": "short"
+    },
+    "2132991639727849748": {
+      "status": "pending",
+      "at": "2026-12-16T21:51:24.700Z",
+      "tweet": {
+        "id": "2132991639727849748",
+        "url": "https://x.com/poteto/status/2132991639727849748",
+        "author": "@poteto",
+        "authorName": "lauren",
+        "authorAvatar": "https://pbs.twimg.com/profile_images/2093473719830315008/oo09g1Ov_normal.jpg",
+        "createdAt": "2026-12-16T00:10:10.000Z",
+        "text": "embrace the slop\n\nthere is a style of painting called speedpainting, where artists sometimes throw some random strokes on a canvas, usually with a palette knife or a large brush, in order to create entropy and find some interesting shapes that emerge from that chaos. they then",
+        "rawText": "embrace the slop\n\nthere is a style of painting called speedpainting, where artists sometimes throw some random strokes on a canvas, usually with a palette knife or a large brush, in order to create entropy and find some interesting shapes that emerge from that chaos. they then",
+        "media": [],
+        "quoted": null,
+        "replyingTo": null,
+        "isRetweet": false,
+        "metrics": {
+          "likes": 2822,
+          "views": null
+        },
+        "rendered": null
+      },
+      "contentHash": "4a03c9ed4bb4",
+      "mediaPending": false,
+      "renderedPending": false,
+      "retries": 1
+    },
+    "2132999256802046229": {
+      "status": "rejected",
+      "at": "2026-12-16T21:51:24.719Z",
+      "why": "reply-shaped"
+    },
+    "2133011611761967504": {
+      "status": "missing",
+      "at": "2026-12-16T21:51:24.684Z"
+    },
+    "2133011717336813609": {
+      "status": "rejected",
+      "at": "2026-12-16T21:51:24.720Z",
+      "why": "short"
+    },
+    "2133022245236978067": {
+      "status": "rejected",
+      "at": "2026-12-16T21:51:24.858Z",
+      "why": "reply-shaped"
+    },
+    "2133028397316227126": {
+      "status": "rejected",
+      "at": "2026-12-16T21:51:24.888Z",
+      "why": "reply-shaped"
+    },
+    "2133028536512553407": {
+      "status": "rejected",
+      "at": "2026-12-16T21:51:24.879Z",
+      "why": "short"
     }
   }
 }
