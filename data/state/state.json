@@ -1238,6 +1238,11 @@
       "at": "2026-12-13T05:17:57.807Z",
       "reason": "error x4: Unexpected token 'O', \"OK\r\n\" is not valid JSON"
     },
+    "2130372149483393160": {
+      "status": "rejected",
+      "at": "2026-12-16T06:40:17.481Z",
+      "reason": "error x4: Unexpected token 'O', \"OK\r\n\" is not valid JSON"
+    },
     "2130563337302004007": {
       "status": "rejected",
       "at": "2026-12-13T05:17:57.831Z",
@@ -27463,7 +27468,7 @@
       "why": "short"
     },
     "2130372149483393160": {
-      "status": "pending",
+      "status": "rejected",
       "at": "2026-12-13T05:17:57.389Z",
       "tweet": {
         "id": "2130372149483393160",
@@ -27490,7 +27495,7 @@
       "contentHash": "b93972c3f440",
       "mediaPending": false,
       "renderedPending": false,
-      "retries": 3
+      "retries": 4
     },
     "2130375344829993249": {
       "status": "rejected",
@@ -28084,7 +28089,7 @@
       "contentHash": "31ee2d5f2c96",
       "mediaPending": false,
       "renderedPending": false,
-      "retries": 1
+      "retries": 2
     },
     "2131783551976636550": {
       "status": "rejected",
@@ -28195,6 +28200,11 @@
       "at": "2026-12-15T10:53:56.764Z",
       "why": "short"
     },
+    "2132225756017406222": {
+      "status": "rejected",
+      "at": "2026-12-16T06:40:17.343Z",
+      "why": "not-author"
+    },
     "2132239697800048735": {
       "status": "rejected",
       "at": "2026-12-15T10:53:56.778Z",
@@ -28219,6 +28229,43 @@
       "at": "2026-12-15T10:53:56.892Z",
       "why": "short"
     },
+    "2132279637657235527": {
+      "status": "rejected",
+      "at": "2026-12-16T06:40:17.338Z",
+      "why": "short"
+    },
+    "2132279889122476512": {
+      "status": "pending",
+      "at": "2026-12-16T06:40:17.351Z",
+      "tweet": {
+        "id": "2132279889122476512",
+        "url": "https://x.com/poteto/status/2132279889122476512",
+        "author": "@poteto",
+        "authorName": "lauren",
+        "authorAvatar": "https://pbs.twimg.com/profile_images/2093473719830315008/oo09g1Ov_normal.jpg",
+        "createdAt": "2026-12-14T01:01:56.000Z",
+        "text": "i was being genuine btw lmao\n\nknow more words/concepts/mental models = you can describe your vision more clearly",
+        "rawText": "i was being genuine btw lmao\n\nknow more words/concepts/mental models = you can describe your vision more clearly",
+        "media": [],
+        "quoted": null,
+        "replyingTo": "2132279637657235527",
+        "isRetweet": false,
+        "metrics": {
+          "likes": 5436,
+          "views": null
+        },
+        "rendered": null
+      },
+      "contentHash": "177f30c1d61f",
+      "mediaPending": false,
+      "renderedPending": false,
+      "retries": 1
+    },
+    "2132280461514924209": {
+      "status": "rejected",
+      "at": "2026-12-16T06:40:17.355Z",
+      "why": "reply-shaped"
+    },
     "2132284194713960710": {
       "status": "rejected",
       "at": "2026-12-15T10:53:56.920Z",
@@ -28229,9 +28276,19 @@
       "at": "2026-12-15T10:53:56.919Z",
       "why": "short"
     },
+    "2132285317143208087": {
+      "status": "rejected",
+      "at": "2026-12-16T06:40:17.357Z",
+      "why": "short"
+    },
     "2132321158766989330": {
       "status": "rejected",
       "at": "2026-12-15T10:53:57.006Z",
+      "why": "short"
+    },
+    "2132325221256532115": {
+      "status": "rejected",
+      "at": "2026-12-16T06:40:17.348Z",
       "why": "short"
     },
     "2132325891678327175": {
