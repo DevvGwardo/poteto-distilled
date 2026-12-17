@@ -1257,6 +1257,11 @@
       "status": "rejected",
       "at": "2026-12-14T04:28:36.227Z",
       "reason": "error x4: Unexpected token 'O', \"OK\r\n\" is not valid JSON"
+    },
+    "2131783153215766591": {
+      "status": "rejected",
+      "at": "2026-12-17T18:30:05.147Z",
+      "reason": "error x4: Unexpected token 'O', \"OK\r\n\" is not valid JSON"
     }
   },
   "scanned": {
@@ -28065,7 +28070,7 @@
       "why": "short"
     },
     "2131783153215766591": {
-      "status": "pending",
+      "status": "rejected",
       "at": "2026-12-15T10:53:56.198Z",
       "tweet": {
         "id": "2131783153215766591",
@@ -28089,7 +28094,7 @@
       "contentHash": "31ee2d5f2c96",
       "mediaPending": false,
       "renderedPending": false,
-      "retries": 3
+      "retries": 4
     },
     "2131783551976636550": {
       "status": "rejected",
@@ -28259,7 +28264,7 @@
       "contentHash": "177f30c1d61f",
       "mediaPending": false,
       "renderedPending": false,
-      "retries": 2
+      "retries": 3
     },
     "2132280461514924209": {
       "status": "rejected",
@@ -28409,7 +28414,12 @@
       "contentHash": "4a03c9ed4bb4",
       "mediaPending": false,
       "renderedPending": false,
-      "retries": 1
+      "retries": 2
+    },
+    "2132998622258291142": {
+      "status": "rejected",
+      "at": "2026-12-17T18:30:04.935Z",
+      "why": "short"
     },
     "2132999256802046229": {
       "status": "rejected",
@@ -28425,6 +28435,11 @@
       "at": "2026-12-16T21:51:24.720Z",
       "why": "short"
     },
+    "2133014762560868845": {
+      "status": "rejected",
+      "at": "2026-12-17T18:30:04.932Z",
+      "why": "short"
+    },
     "2133022245236978067": {
       "status": "rejected",
       "at": "2026-12-16T21:51:24.858Z",
@@ -28438,6 +28453,78 @@
     "2133028536512553407": {
       "status": "rejected",
       "at": "2026-12-16T21:51:24.879Z",
+      "why": "short"
+    },
+    "2133030454194503680": {
+      "status": "rejected",
+      "at": "2026-12-17T18:30:04.939Z",
+      "why": "short"
+    },
+    "2133061497672855831": {
+      "status": "rejected",
+      "at": "2026-12-17T18:30:05.008Z",
+      "why": "short"
+    },
+    "2133068994714513690": {
+      "status": "rejected",
+      "at": "2026-12-17T18:30:04.983Z",
+      "why": "short"
+    },
+    "2133082280138781159": {
+      "status": "rejected",
+      "at": "2026-12-17T18:30:04.953Z",
+      "why": "short"
+    },
+    "2133083144165499115": {
+      "status": "pending",
+      "at": "2026-12-17T18:30:04.965Z",
+      "tweet": {
+        "id": "2133083144165499115",
+        "url": "https://x.com/poteto/status/2133083144165499115",
+        "author": "@poteto",
+        "authorName": "lauren",
+        "authorAvatar": "https://pbs.twimg.com/profile_images/2093473719830315008/oo09g1Ov_normal.jpg",
+        "createdAt": "2026-12-16T06:13:46.000Z",
+        "text": "\"where what used to be gatekept and prohibitive to experts becomes accessible to a new audience of creators with a whole new meta.\"\n\nxqc redefining the meta with rageprompting",
+        "rawText": "\"where what used to be gatekept and prohibitive to experts becomes accessible to a new audience of creators with a whole new meta.\"\n\nxqc redefining the meta with rageprompting",
+        "media": [],
+        "quoted": null,
+        "replyingTo": "2108697834581340358",
+        "isRetweet": false,
+        "metrics": {
+          "likes": 78,
+          "views": null
+        },
+        "rendered": null
+      },
+      "contentHash": "1928b01546f1",
+      "mediaPending": false,
+      "renderedPending": false,
+      "retries": 1
+    },
+    "2133099351400702054": {
+      "status": "rejected",
+      "at": "2026-12-17T18:30:04.970Z",
+      "why": "short"
+    },
+    "2133100802223055145": {
+      "status": "rejected",
+      "at": "2026-12-17T18:30:05.026Z",
+      "why": "short"
+    },
+    "2133112995723292804": {
+      "status": "rejected",
+      "at": "2026-12-17T18:30:05.025Z",
+      "why": "short"
+    },
+    "2133118156516491459": {
+      "status": "rejected",
+      "at": "2026-12-17T18:30:05.018Z",
+      "why": "short"
+    },
+    "2133122802278654359": {
+      "status": "rejected",
+      "at": "2026-12-17T18:30:05.040Z",
       "why": "short"
     }
   }
