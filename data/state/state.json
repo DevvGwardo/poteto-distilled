@@ -1262,6 +1262,11 @@
       "status": "rejected",
       "at": "2026-12-17T18:30:05.147Z",
       "reason": "error x4: Unexpected token 'O', \"OK\r\n\" is not valid JSON"
+    },
+    "2132279889122476512": {
+      "status": "rejected",
+      "at": "2026-12-18T18:13:11.837Z",
+      "reason": "error x4: Unexpected token 'O', \"OK\r\n\" is not valid JSON"
     }
   },
   "scanned": {
@@ -28240,7 +28245,7 @@
       "why": "short"
     },
     "2132279889122476512": {
-      "status": "pending",
+      "status": "rejected",
       "at": "2026-12-16T06:40:17.351Z",
       "tweet": {
         "id": "2132279889122476512",
@@ -28264,7 +28269,7 @@
       "contentHash": "177f30c1d61f",
       "mediaPending": false,
       "renderedPending": false,
-      "retries": 3
+      "retries": 4
     },
     "2132280461514924209": {
       "status": "rejected",
@@ -28414,7 +28419,7 @@
       "contentHash": "4a03c9ed4bb4",
       "mediaPending": false,
       "renderedPending": false,
-      "retries": 2
+      "retries": 3
     },
     "2132998622258291142": {
       "status": "rejected",
@@ -28500,7 +28505,7 @@
       "contentHash": "1928b01546f1",
       "mediaPending": false,
       "renderedPending": false,
-      "retries": 1
+      "retries": 2
     },
     "2133099351400702054": {
       "status": "rejected",
@@ -28525,6 +28530,75 @@
     "2133122802278654359": {
       "status": "rejected",
       "at": "2026-12-17T18:30:05.040Z",
+      "why": "short"
+    },
+    "2133261333084975430": {
+      "status": "rejected",
+      "at": "2026-12-18T18:13:11.669Z",
+      "why": "not-author"
+    },
+    "2133354043712184437": {
+      "status": "rejected",
+      "at": "2026-12-18T18:13:11.664Z",
+      "why": "not-author"
+    },
+    "2133362069214994474": {
+      "status": "rejected",
+      "at": "2026-12-18T18:13:11.683Z",
+      "why": "short"
+    },
+    "2133398629218210138": {
+      "status": "pending",
+      "at": "2026-12-18T18:13:11.692Z",
+      "tweet": {
+        "id": "2133398629218210138",
+        "url": "https://x.com/poteto/status/2133398629218210138",
+        "author": "@poteto",
+        "authorName": "lauren",
+        "authorAvatar": "https://pbs.twimg.com/profile_images/2093473719830315008/oo09g1Ov_normal.jpg",
+        "createdAt": "2026-12-17T03:07:24.000Z",
+        "text": "a lot of people dunk on counting PRs and commits, but i think they're missing the point. the goal is not to ship a ton of PRs, but it's a useful informational proxy metric for eng leaders to start conversations with outliers\n\nif someone is outshipping everyone (both in terms of",
+        "rawText": "a lot of people dunk on counting PRs and commits, but i think they're missing the point. the goal is not to ship a ton of PRs, but it's a useful informational proxy metric for eng leaders to start conversations with outliers\n\nif someone is outshipping everyone (both in terms of",
+        "media": [],
+        "quoted": {
+          "text": "Orange is PR velocity at @ShopifyEng. Blue is incidents per 10k PRs.\n\nI’ve spent 35 years in software dreaming of this graph.",
+          "author": "@jmwind"
+        },
+        "replyingTo": null,
+        "isRetweet": false,
+        "metrics": {
+          "likes": 4986,
+          "views": null
+        },
+        "rendered": null
+      },
+      "contentHash": "b4aa9e002e21",
+      "mediaPending": false,
+      "renderedPending": false,
+      "retries": 1
+    },
+    "2133419243115024501": {
+      "status": "rejected",
+      "at": "2026-12-18T18:13:11.682Z",
+      "why": "short"
+    },
+    "2133434913101860950": {
+      "status": "rejected",
+      "at": "2026-12-18T18:13:11.685Z",
+      "why": "reply-shaped"
+    },
+    "2133469747434193393": {
+      "status": "missing",
+      "at": "2026-12-18T18:13:11.667Z"
+    },
+    "2133633906553602101": {
+      "status": "rejected",
+      "at": "2026-12-18T18:13:11.691Z",
+      "why": "short"
+    },
+    "2133651519618895892": {
+      "status": "rejected",
+      "at": "2026-12-18T18:13:11.740Z",
       "why": "short"
     }
   }
