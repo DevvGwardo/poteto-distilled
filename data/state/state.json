@@ -1267,6 +1267,11 @@
       "status": "rejected",
       "at": "2026-12-18T18:13:11.837Z",
       "reason": "error x4: Unexpected token 'O', \"OK\r\n\" is not valid JSON"
+    },
+    "2132991639727849748": {
+      "status": "rejected",
+      "at": "2026-12-19T17:42:50.295Z",
+      "reason": "error x4: Unexpected token 'O', \"OK\r\n\" is not valid JSON"
     }
   },
   "scanned": {
@@ -28395,7 +28400,7 @@
       "why": "short"
     },
     "2132991639727849748": {
-      "status": "pending",
+      "status": "rejected",
       "at": "2026-12-16T21:51:24.700Z",
       "tweet": {
         "id": "2132991639727849748",
@@ -28419,7 +28424,7 @@
       "contentHash": "4a03c9ed4bb4",
       "mediaPending": false,
       "renderedPending": false,
-      "retries": 3
+      "retries": 4
     },
     "2132998622258291142": {
       "status": "rejected",
@@ -28505,7 +28510,7 @@
       "contentHash": "1928b01546f1",
       "mediaPending": false,
       "renderedPending": false,
-      "retries": 2
+      "retries": 3
     },
     "2133099351400702054": {
       "status": "rejected",
@@ -28575,7 +28580,7 @@
       "contentHash": "b4aa9e002e21",
       "mediaPending": false,
       "renderedPending": false,
-      "retries": 1
+      "retries": 2
     },
     "2133419243115024501": {
       "status": "rejected",
@@ -28591,15 +28596,47 @@
       "status": "missing",
       "at": "2026-12-18T18:13:11.667Z"
     },
+    "2133629886053126298": {
+      "status": "missing",
+      "at": "2026-12-19T17:42:50.174Z"
+    },
+    "2133629981427376146": {
+      "status": "missing",
+      "at": "2026-12-19T17:42:50.166Z"
+    },
     "2133633906553602101": {
       "status": "rejected",
       "at": "2026-12-18T18:13:11.691Z",
       "why": "short"
     },
+    "2133637824083898672": {
+      "status": "missing",
+      "at": "2026-12-19T17:42:50.192Z"
+    },
     "2133651519618895892": {
       "status": "rejected",
       "at": "2026-12-18T18:13:11.740Z",
       "why": "short"
+    },
+    "2133708822753747437": {
+      "status": "missing",
+      "at": "2026-12-19T17:42:50.186Z"
+    },
+    "2133708933441413146": {
+      "status": "missing",
+      "at": "2026-12-19T17:42:50.200Z"
+    },
+    "2133772718067925321": {
+      "status": "missing",
+      "at": "2026-12-19T17:42:50.198Z"
+    },
+    "2133780898785202323": {
+      "status": "missing",
+      "at": "2026-12-19T17:42:50.229Z"
+    },
+    "2133791571313381854": {
+      "status": "missing",
+      "at": "2026-12-19T17:42:50.214Z"
     }
   }
 }
