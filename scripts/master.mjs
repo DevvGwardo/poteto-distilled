@@ -42,8 +42,9 @@ export function buildMaster(entries, { principles, target, updatedAt }) {
   const body = [];
   body.push(`# ${target.display}: master prompt`);
   body.push("");
-  const dates = entries.map((e) => e.sources[0].postedAt).sort();
-  body.push(`> The distilled prompting system of ${target.display} (${target.url}) — ${entries.length} entries drawn from posts between ${dates[0].slice(0, 10)} and ${dates.at(-1).slice(0, 10)}, rebuilt daily.`);
+  const dates = entries.map((e) => e.sources?.[0]?.postedAt).filter(Boolean).sort();
+  const range = dates.length ? ` between ${dates[0].slice(0, 10)} and ${dates.at(-1).slice(0, 10)}` : "";
+  body.push(`> The distilled prompting system of ${target.display} (${target.url}) — ${entries.length} entries drawn from posts${range}, rebuilt daily.`);
   body.push("> Paste this as a system prompt, or as the top of a fresh agent session. Every line below is sourced; the source for each entry is linked in the library.");
   body.push("");
   body.push("## Principles");
@@ -89,7 +90,7 @@ export function buildMaster(entries, { principles, target, updatedAt }) {
 }
 
 const oneLine = (s) => s.replace(/\s+/g, " ").replace(/`/g, "'").trim();
-const fmtViews = (e) => (e.views ? `${fmtK(e.views)} views` : dateShort(e.sources?.[0]?.postedAt));
+const fmtViews = (e) => { const v = e.views ?? e.sources?.[0]?.views; return v ? `${fmtK(v)} views` : dateShort(e.sources?.[0]?.postedAt); };
 const dateShort = (iso) => (iso ? new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" }) : "public post");
 export const fmtK = (n) => {
   if (!n && n !== 0) return "";

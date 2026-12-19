@@ -12,7 +12,7 @@
 
 | Public posts read | On topic | Entries | Verbatim prompts | Last update |
 |---:|---:|---:|---:|---|
-| 3,858 | 33 | 32 | 8 | 2026-12-07 |
+| 4,170 | 33 | 32 | 8 | 2026-12-07 |
 
 ## The whole library, as one prompt
 
@@ -51,7 +51,7 @@ Or load it as a Claude Code / OpenCode skill by dropping `POTETO_SKILL.md` into 
 2. **Distil** — for each new post a model answers one question: *is this actually transferable prompting advice?* Announcements, replies, quips and metrics are rejected and never revisited. Kept posts become entries, duplicates are folded into the entry they repeat.
 3. **Build** — regenerate this README, `master-prompt.md`, `POTETO_SKILL.md` and the site in `dist/`.
 
-Status now: **33** posts on topic · **201** rejected · **1** queued.
+Status now: **33** posts on topic · **201** rejected · **16** queued.
 
 ## Full history
 
@@ -82,8 +82,7 @@ npm test                     # unit tests
 
 | Backend | Set | Notes |
 |---|---|---|
-| GitHub Models | nothing — the workflow's own `GITHUB_TOKEN` with `models: read` | what CI falls back to when no key secret exists (free tier) |
-| OpenRouter | `OPENROUTER_API_KEY`, optional `DISTILL_MODEL` | takes priority when set |
+| OpenRouter | `OPENROUTER_API_KEY`, optional `DISTILL_MODEL` | what CI uses by default |
 | Any OpenAI-compatible API | `DISTILL_BASE_URL`, `DISTILL_API_KEY`, `DISTILL_MODEL` | DeepSeek, Groq, vLLM, a local server… |
 | `agy` CLI (Gemini) | `agy` on `PATH`, optional `AGY_MODEL` | great locally, **not usable in GitHub Actions** — it's a signed-in CLI |
 

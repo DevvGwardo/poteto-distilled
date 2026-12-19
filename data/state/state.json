@@ -1,10 +1,5 @@
 {
   "processed": {
-    "1348044775887233024": {
-      "status": "rejected",
-      "at": "2026-12-13T05:17:57.636Z",
-      "reason": "error x4: Unexpected token 'O', \"OK\r\n\" is not valid JSON"
-    },
     "2051749708826321060": {
       "status": "rejected",
       "at": "2026-12-07T03:52:33.657Z",
@@ -714,7 +709,7 @@
     "2107529149355319657": {
       "status": "rejected",
       "at": "2026-12-07T04:02:53.421Z",
-      "reason": "The post only reiterates the value of having a verification skill—already covered in the library—and briefly plugs pstack without adding new prompting advice."
+      "reason": "The post only reiterates the value of having a verification skill\u2014already covered in the library\u2014and briefly plugs pstack without adding new prompting advice."
     },
     "2107596645122875439": {
       "status": "rejected",
@@ -1207,71 +1202,11 @@
       "status": "rejected",
       "at": "2026-12-07T04:16:38.108Z",
       "reason": "Brief plug for pstack's /reframe referencing unspecified words from an unincluded parent post, with no standalone prompting technique."
-    },
-    "2128255283873153398": {
-      "status": "rejected",
-      "at": "2026-12-13T05:17:57.656Z",
-      "reason": "error x4: Unexpected token 'O', \"OK\r\n\" is not valid JSON"
-    },
-    "2128593148456898836": {
-      "status": "rejected",
-      "at": "2026-12-13T05:17:57.657Z",
-      "reason": "error x4: Unexpected token 'O', \"OK\r\n\" is not valid JSON"
-    },
-    "2129302748898484386": {
-      "status": "rejected",
-      "at": "2026-12-13T05:17:57.745Z",
-      "reason": "error x4: Unexpected token 'O', \"OK\r\n\" is not valid JSON"
-    },
-    "2129382835240710394": {
-      "status": "rejected",
-      "at": "2026-12-13T05:17:57.759Z",
-      "reason": "error x4: Unexpected token 'O', \"OK\r\n\" is not valid JSON"
-    },
-    "2130034239722971458": {
-      "status": "rejected",
-      "at": "2026-12-13T05:17:57.770Z",
-      "reason": "error x4: Unexpected token 'O', \"OK\r\n\" is not valid JSON"
-    },
-    "2130046873268334977": {
-      "status": "rejected",
-      "at": "2026-12-13T05:17:57.807Z",
-      "reason": "error x4: Unexpected token 'O', \"OK\r\n\" is not valid JSON"
-    },
-    "2130372149483393160": {
-      "status": "rejected",
-      "at": "2026-12-16T06:40:17.481Z",
-      "reason": "error x4: Unexpected token 'O', \"OK\r\n\" is not valid JSON"
-    },
-    "2130563337302004007": {
-      "status": "rejected",
-      "at": "2026-12-13T05:17:57.831Z",
-      "reason": "error x4: Unexpected token 'O', \"OK\r\n\" is not valid JSON"
-    },
-    "2130720250438230217": {
-      "status": "rejected",
-      "at": "2026-12-14T04:28:36.226Z",
-      "reason": "error x4: Unexpected token 'O', \"OK\r\n\" is not valid JSON"
-    },
-    "2130810986537885779": {
-      "status": "rejected",
-      "at": "2026-12-14T04:28:36.227Z",
-      "reason": "error x4: Unexpected token 'O', \"OK\r\n\" is not valid JSON"
-    },
-    "2131783153215766591": {
-      "status": "rejected",
-      "at": "2026-12-17T18:30:05.147Z",
-      "reason": "error x4: Unexpected token 'O', \"OK\r\n\" is not valid JSON"
-    },
-    "2132279889122476512": {
-      "status": "rejected",
-      "at": "2026-12-18T18:13:11.837Z",
-      "reason": "error x4: Unexpected token 'O', \"OK\r\n\" is not valid JSON"
     }
   },
   "scanned": {
     "1348044775887233024": {
-      "status": "rejected",
+      "status": "pending",
       "at": "2026-12-10T12:19:36.758Z",
       "tweet": {
         "id": "1348044775887233024",
@@ -1295,7 +1230,7 @@
       "contentHash": "2eaa4c704811",
       "mediaPending": false,
       "renderedPending": false,
-      "retries": 4
+      "retries": 0
     },
     "2050262260074057780": {
       "status": "rejected",
@@ -1389,7 +1324,7 @@
         "rawText": "i made this skill! one cool thing is that it matches frontier models to the type of task. in the skill rewrite, i opted to use Opus for prose and evals. for our backend cold start improvements, Opus served as subplanners, while GPT rapidly hillclimbed on perf",
         "media": [],
         "quoted": {
-          "text": "Introducing /orchestrate, a skill that recursively spawns agents to tackle your most ambitious tasks with the Cursor SDK.\n\nWe’ve used it to:\n- Autoresearch our internal skills, cutting token use by 20% while improving evals\n- Cut cold start times on our internal backend by 80%",
+          "text": "Introducing /orchestrate, a skill that recursively spawns agents to tackle your most ambitious tasks with the Cursor SDK.\n\nWe\u2019ve used it to:\n- Autoresearch our internal skills, cutting token use by 20% while improving evals\n- Cut cold start times on our internal backend by 80%",
           "author": "@build"
         },
         "replyingTo": null,
@@ -2003,8 +1938,8 @@
         "authorName": "lauren",
         "authorAvatar": "https://pbs.twimg.com/profile_images/2093473719830315008/oo09g1Ov_normal.jpg",
         "createdAt": "2026-05-28T00:27:34.000Z",
-        "text": "this is why i made pstack use multi-model workflows. if you like opus (i think it’s a great manager of agents), you can use it to orchestrate all your other models for you in cursor",
-        "rawText": "this is why i made pstack use multi-model workflows. if you like opus (i think it’s a great manager of agents), you can use it to orchestrate all your other models for you in cursor",
+        "text": "this is why i made pstack use multi-model workflows. if you like opus (i think it\u2019s a great manager of agents), you can use it to orchestrate all your other models for you in cursor",
+        "rawText": "this is why i made pstack use multi-model workflows. if you like opus (i think it\u2019s a great manager of agents), you can use it to orchestrate all your other models for you in cursor",
         "media": [],
         "quoted": {
           "text": "Ok. Codex cannot orchestrate itself. It cannot prompt itself. It cannot control itself.\n\nIt is an ouroboros. A powerful serpent of pure might that eats its own tail if it is given complete freedom.\n\nIt fucked up so bad today - to the point where I am considering going back to",
@@ -2445,8 +2380,8 @@
         "authorName": "lauren",
         "authorAvatar": "https://pbs.twimg.com/profile_images/2093473719830315008/oo09g1Ov_normal.jpg",
         "createdAt": "2026-06-09T16:06:55.000Z",
-        "text": "in hindsight my toy side project after leaving meta was ahead of its time. making good loops is difficult, but it shouldn’t be",
-        "rawText": "in hindsight my toy side project after leaving meta was ahead of its time. making good loops is difficult, but it shouldn’t be\n\nhttps://t.co/aIH3aqj9xo",
+        "text": "in hindsight my toy side project after leaving meta was ahead of its time. making good loops is difficult, but it shouldn\u2019t be",
+        "rawText": "in hindsight my toy side project after leaving meta was ahead of its time. making good loops is difficult, but it shouldn\u2019t be\n\nhttps://t.co/aIH3aqj9xo",
         "media": [],
         "quoted": null,
         "replyingTo": null,
@@ -2880,8 +2815,8 @@
         "authorName": "lauren",
         "authorAvatar": "https://pbs.twimg.com/profile_images/2093473719830315008/oo09g1Ov_normal.jpg",
         "createdAt": "2026-06-29T17:33:48.000Z",
-        "text": "very sad i can’t make AIE this week. traveling to see family. hug your loved ones",
-        "rawText": "very sad i can’t make AIE this week. traveling to see family. hug your loved ones",
+        "text": "very sad i can\u2019t make AIE this week. traveling to see family. hug your loved ones",
+        "rawText": "very sad i can\u2019t make AIE this week. traveling to see family. hug your loved ones",
         "media": [],
         "quoted": null,
         "replyingTo": null,
@@ -3213,8 +3148,8 @@
         "authorName": "lauren",
         "authorAvatar": "https://pbs.twimg.com/profile_images/2093473719830315008/oo09g1Ov_normal.jpg",
         "createdAt": "2026-07-16T21:52:21.000Z",
-        "text": "delete “we should” and “can we” from your vocab. build it and share a PR or prototype instead.\n\nyou can just do things",
-        "rawText": "delete “we should” and “can we” from your vocab. build it and share a PR or prototype instead. \n\nyou can just do things",
+        "text": "delete \u201cwe should\u201d and \u201ccan we\u201d from your vocab. build it and share a PR or prototype instead.\n\nyou can just do things",
+        "rawText": "delete \u201cwe should\u201d and \u201ccan we\u201d from your vocab. build it and share a PR or prototype instead. \n\nyou can just do things",
         "media": [],
         "quoted": null,
         "replyingTo": null,
@@ -3354,7 +3289,7 @@
         "rawText": "with Cursor Router you no longer need to sell your organs to afford this",
         "media": [],
         "quoted": {
-          "text": "[opens the portal to the godlike superintelligence that solves 87-year-old math problems and carries out autonomous cyberattacks]\n\n“how long peanut butter good in fridge”",
+          "text": "[opens the portal to the godlike superintelligence that solves 87-year-old math problems and carries out autonomous cyberattacks]\n\n\u201chow long peanut butter good in fridge\u201d",
           "author": "@kevinroose"
         },
         "replyingTo": null,
@@ -4186,8 +4121,8 @@
         "authorName": "lauren",
         "authorAvatar": "https://pbs.twimg.com/profile_images/2093473719830315008/oo09g1Ov_normal.jpg",
         "createdAt": "2026-08-11T18:28:27.000Z",
-        "text": "fun fact: because of Dune, my agents now merge their own PRs. i do code review now by looking at what they landed on main when i was away or asleep 🫪",
-        "rawText": "fun fact: because of Dune, my agents now merge their own PRs. i do code review now by looking at what they landed on main when i was away or asleep 🫪",
+        "text": "fun fact: because of Dune, my agents now merge their own PRs. i do code review now by looking at what they landed on main when i was away or asleep \ud83e\udeea",
+        "rawText": "fun fact: because of Dune, my agents now merge their own PRs. i do code review now by looking at what they landed on main when i was away or asleep \ud83e\udeea",
         "media": [],
         "quoted": null,
         "replyingTo": "2087227636590465030",
@@ -4260,8 +4195,8 @@
         "authorName": "lauren",
         "authorAvatar": "https://pbs.twimg.com/profile_images/2093473719830315008/oo09g1Ov_normal.jpg",
         "createdAt": "2026-08-11T22:51:56.000Z",
-        "text": "on track to shipping ~2000 PRs this month thanks to @bot and @cursor_ai! i'm coming for that #1 spot @shaoruu 👀",
-        "rawText": "on track to shipping ~2000 PRs this month thanks to @bot and @cursor_ai! i'm coming for that #1 spot @shaoruu 👀 https://t.co/5eU4ryfEyu",
+        "text": "on track to shipping ~2000 PRs this month thanks to @bot and @cursor_ai! i'm coming for that #1 spot @shaoruu \ud83d\udc40",
+        "rawText": "on track to shipping ~2000 PRs this month thanks to @bot and @cursor_ai! i'm coming for that #1 spot @shaoruu \ud83d\udc40 https://t.co/5eU4ryfEyu",
         "media": [
           {
             "type": "photo",
@@ -4584,8 +4519,8 @@
         "authorName": "lauren",
         "authorAvatar": "https://pbs.twimg.com/profile_images/2093473719830315008/oo09g1Ov_normal.jpg",
         "createdAt": "2026-08-14T17:22:38.000Z",
-        "text": "I knew Cursor was special from the day I walked in. It’s been so much fun working alongside insanely ambitious and driven people.\n\nExcited for the future!",
-        "rawText": "I knew Cursor was special from the day I walked in. It’s been so much fun working alongside insanely ambitious and driven people.\n\nExcited for the future!",
+        "text": "I knew Cursor was special from the day I walked in. It\u2019s been so much fun working alongside insanely ambitious and driven people.\n\nExcited for the future!",
+        "rawText": "I knew Cursor was special from the day I walked in. It\u2019s been so much fun working alongside insanely ambitious and driven people.\n\nExcited for the future!",
         "media": [],
         "quoted": {
           "text": "Cursor is now part of @SpaceX.\n\nToday, we have officially closed our acquisition. We will join the @spacexai team to help make Grok the world's most useful AI and improve Grok Build, Grok Bot, Grok API, Cursor, and more.\n\nSpaceX has built some of the most inspiring and",
@@ -4655,7 +4590,7 @@
         "rawText": "my dream of never attending another meeting might actually be solved by @bot",
         "media": [],
         "quoted": {
-          "text": "Guys, @bot just sat in a meeting I couldn't make.\n\nIt informed the attendees and took notes for me 🫣",
+          "text": "Guys, @bot just sat in a meeting I couldn't make.\n\nIt informed the attendees and took notes for me \ud83e\udee3",
           "author": "@kiaraplds"
         },
         "replyingTo": null,
@@ -4979,8 +4914,8 @@
         "authorName": "lauren",
         "authorAvatar": "https://pbs.twimg.com/profile_images/2093473719830315008/oo09g1Ov_normal.jpg",
         "createdAt": "2026-08-17T15:12:17.000Z",
-        "text": "I might get in trouble for this, but if you’re thinking about switching to Cursor + @bot, DM me your email and a screenshot of canceling your other sub(s) and I’ll send you a free month of Ultra 👀",
-        "rawText": "I might get in trouble for this, but if you’re thinking about switching to Cursor + @bot, DM me your email and a screenshot of canceling your other sub(s) and I’ll send you a free month of Ultra 👀",
+        "text": "I might get in trouble for this, but if you\u2019re thinking about switching to Cursor + @bot, DM me your email and a screenshot of canceling your other sub(s) and I\u2019ll send you a free month of Ultra \ud83d\udc40",
+        "rawText": "I might get in trouble for this, but if you\u2019re thinking about switching to Cursor + @bot, DM me your email and a screenshot of canceling your other sub(s) and I\u2019ll send you a free month of Ultra \ud83d\udc40",
         "media": [],
         "quoted": null,
         "replyingTo": null,
@@ -5320,8 +5255,8 @@
         "authorName": "lauren",
         "authorAvatar": "https://pbs.twimg.com/profile_images/2093473719830315008/oo09g1Ov_normal.jpg",
         "createdAt": "2026-08-19T03:31:14.000Z",
-        "text": "The three virtues of using Grok @Bot well:\n\n• Laziness: The quality that makes you go to great effort to reduce overall energy expenditure. It makes you question \"how can a bot do this instead of me?\"\n• Impatience: Instead of asking \"should we do this?\", you use @bot to build",
-        "rawText": "The three virtues of using Grok @Bot well:\n\n• Laziness: The quality that makes you go to great effort to reduce overall energy expenditure. It makes you question \"how can a bot do this instead of me?\"\n• Impatience: Instead of asking \"should we do this?\", you use @bot to build",
+        "text": "The three virtues of using Grok @Bot well:\n\n\u2022 Laziness: The quality that makes you go to great effort to reduce overall energy expenditure. It makes you question \"how can a bot do this instead of me?\"\n\u2022 Impatience: Instead of asking \"should we do this?\", you use @bot to build",
+        "rawText": "The three virtues of using Grok @Bot well:\n\n\u2022 Laziness: The quality that makes you go to great effort to reduce overall energy expenditure. It makes you question \"how can a bot do this instead of me?\"\n\u2022 Impatience: Instead of asking \"should we do this?\", you use @bot to build",
         "media": [],
         "quoted": null,
         "replyingTo": null,
@@ -5403,8 +5338,8 @@
         "authorName": "lauren",
         "authorAvatar": "https://pbs.twimg.com/profile_images/2093473719830315008/oo09g1Ov_normal.jpg",
         "createdAt": "2026-08-19T18:20:49.000Z",
-        "text": "this is a huge release! i shipped 1000 PRs last month and am on track to doubling that this month, all thanks to cloud agents. you can also launch cloud agents with Grok @Bot btw!\n\nhere's how i'm so productive:\n\n• i built pstack (), my personal set of",
-        "rawText": "this is a huge release! i shipped 1000 PRs last month and am on track to doubling that this month, all thanks to cloud agents. you can also launch cloud agents with Grok @Bot btw! \n\nhere's how i'm so productive:\n\n• i built pstack (https://t.co/SxilBe4Diu), my personal set of",
+        "text": "this is a huge release! i shipped 1000 PRs last month and am on track to doubling that this month, all thanks to cloud agents. you can also launch cloud agents with Grok @Bot btw!\n\nhere's how i'm so productive:\n\n\u2022 i built pstack (), my personal set of",
+        "rawText": "this is a huge release! i shipped 1000 PRs last month and am on track to doubling that this month, all thanks to cloud agents. you can also launch cloud agents with Grok @Bot btw! \n\nhere's how i'm so productive:\n\n\u2022 i built pstack (https://t.co/SxilBe4Diu), my personal set of",
         "media": [],
         "quoted": {
           "text": "We're continuing to improve cloud agents in Cursor.\n\nThey pick up work from events, hold a goal until it's met, and stay on course through long sessions.",
@@ -5965,8 +5900,8 @@
         "authorName": "lauren",
         "authorAvatar": "https://pbs.twimg.com/profile_images/2093473719830315008/oo09g1Ov_normal.jpg",
         "createdAt": "2026-08-21T15:23:00.000Z",
-        "text": "I’m speaking at Compile On The Road in London (Wed 16 Sep) and Amsterdam (Tue 22 Sep)!\n\nHalf-day, in person, for builders to discuss the future of software. Request a spot:",
-        "rawText": "I’m speaking at Compile On The Road in London (Wed 16 Sep) and Amsterdam (Tue 22 Sep)! \n\nHalf-day, in person, for builders to discuss the future of software. Request a spot: https://t.co/qjeDpy6Ght",
+        "text": "I\u2019m speaking at Compile On The Road in London (Wed 16 Sep) and Amsterdam (Tue 22 Sep)!\n\nHalf-day, in person, for builders to discuss the future of software. Request a spot:",
+        "rawText": "I\u2019m speaking at Compile On The Road in London (Wed 16 Sep) and Amsterdam (Tue 22 Sep)! \n\nHalf-day, in person, for builders to discuss the future of software. Request a spot: https://t.co/qjeDpy6Ght",
         "media": [],
         "quoted": null,
         "replyingTo": null,
@@ -5999,11 +5934,11 @@
         "authorName": "lauren",
         "authorAvatar": "https://pbs.twimg.com/profile_images/2093473719830315008/oo09g1Ov_normal.jpg",
         "createdAt": "2026-08-21T17:28:38.000Z",
-        "text": "my DMs are in shambles but we love the @bot community so much that we’re running it back! DM me if you’re on the fence about your other subs, and we’ll be giving out free Pro+ for the next 24hrs to as many people we can support",
-        "rawText": "my DMs are in shambles but we love the @bot community so much that we’re running it back! DM me if you’re on the fence about your other subs, and we’ll be giving out free Pro+ for the next 24hrs to as many people we can support",
+        "text": "my DMs are in shambles but we love the @bot community so much that we\u2019re running it back! DM me if you\u2019re on the fence about your other subs, and we\u2019ll be giving out free Pro+ for the next 24hrs to as many people we can support",
+        "rawText": "my DMs are in shambles but we love the @bot community so much that we\u2019re running it back! DM me if you\u2019re on the fence about your other subs, and we\u2019ll be giving out free Pro+ for the next 24hrs to as many people we can support",
         "media": [],
         "quoted": {
-          "text": "I might get in trouble for this, but if you’re thinking about switching to Cursor + @bot, DM me your email and a screenshot of canceling your other sub(s) and I’ll send you a free month of Ultra 👀",
+          "text": "I might get in trouble for this, but if you\u2019re thinking about switching to Cursor + @bot, DM me your email and a screenshot of canceling your other sub(s) and I\u2019ll send you a free month of Ultra \ud83d\udc40",
           "author": "@poteto"
         },
         "replyingTo": null,
@@ -6523,11 +6458,11 @@
         "authorName": "lauren",
         "authorAvatar": "https://pbs.twimg.com/profile_images/2093473719830315008/oo09g1Ov_normal.jpg",
         "createdAt": "2026-08-21T17:28:38.000Z",
-        "text": "my DMs are in shambles but we love the @bot community so much that we’re running it back! DM me if you’re on the fence about your other subs, and we’ll be giving out free Pro+ for the next 24hrs to as many people we can support",
-        "rawText": "my DMs are in shambles but we love the @bot community so much that we’re running it back! DM me if you’re on the fence about your other subs, and we’ll be giving out free Pro+ for the next 24hrs to as many people we can support",
+        "text": "my DMs are in shambles but we love the @bot community so much that we\u2019re running it back! DM me if you\u2019re on the fence about your other subs, and we\u2019ll be giving out free Pro+ for the next 24hrs to as many people we can support",
+        "rawText": "my DMs are in shambles but we love the @bot community so much that we\u2019re running it back! DM me if you\u2019re on the fence about your other subs, and we\u2019ll be giving out free Pro+ for the next 24hrs to as many people we can support",
         "media": [],
         "quoted": {
-          "text": "I might get in trouble for this, but if you’re thinking about switching to Cursor + @bot, DM me your email and a screenshot of canceling your other sub(s) and I’ll send you a free month of Ultra 👀",
+          "text": "I might get in trouble for this, but if you\u2019re thinking about switching to Cursor + @bot, DM me your email and a screenshot of canceling your other sub(s) and I\u2019ll send you a free month of Ultra \ud83d\udc40",
           "author": "@poteto"
         },
         "replyingTo": null,
@@ -6554,7 +6489,7 @@
         "rawText": "did you know grok @bot supports multiple languages? let me know if any of the translations are weird and what languages we should add next!",
         "media": [],
         "quoted": {
-          "text": "細やかな部分まで日本語対応していて好感。",
+          "text": "\u7d30\u3084\u304b\u306a\u90e8\u5206\u307e\u3067\u65e5\u672c\u8a9e\u5bfe\u5fdc\u3057\u3066\u3044\u3066\u597d\u611f\u3002",
           "author": "@kinopee_ai"
         },
         "replyingTo": null,
@@ -8675,8 +8610,8 @@
         "authorName": "lauren",
         "authorAvatar": "https://pbs.twimg.com/profile_images/2093473719830315008/oo09g1Ov_normal.jpg",
         "createdAt": "2026-08-27T17:11:11.000Z",
-        "text": "i built an island that visualizes my bots as they work! it's cute watching them work and then go to bed and their little houses when they're resting 🥺\n\nprompt to make this is below!",
-        "rawText": "i built an island that visualizes my bots as they work! it's cute watching them work and then go to bed and their little houses when they're resting 🥺\n\nprompt to make this is below! https://t.co/f5nQmwLzz8",
+        "text": "i built an island that visualizes my bots as they work! it's cute watching them work and then go to bed and their little houses when they're resting \ud83e\udd7a\n\nprompt to make this is below!",
+        "rawText": "i built an island that visualizes my bots as they work! it's cute watching them work and then go to bed and their little houses when they're resting \ud83e\udd7a\n\nprompt to make this is below! https://t.co/f5nQmwLzz8",
         "media": [
           {
             "type": "video",
@@ -8733,8 +8668,8 @@
         "authorName": "lauren",
         "authorAvatar": "https://pbs.twimg.com/profile_images/2093473719830315008/oo09g1Ov_normal.jpg",
         "createdAt": "2026-08-27T17:11:12.000Z",
-        "text": "Build **botvillage**: a tiny live island (or town, map, board — match the look they pick) that visualizes Grok Bots by tailing their JSONL transcripts. New private Origin repo if none exists; otherwise edit this one. Do not clone other repos.\n\n## Look\n**Before you draw",
-        "rawText": "Build **botvillage**: a tiny live island (or town, map, board — match the look they pick) that visualizes Grok Bots by tailing their JSONL transcripts. New private Origin repo if none exists; otherwise edit this one. Do not clone other repos.\n\n## Look\n**Before you draw",
+        "text": "Build **botvillage**: a tiny live island (or town, map, board \u2014 match the look they pick) that visualizes Grok Bots by tailing their JSONL transcripts. New private Origin repo if none exists; otherwise edit this one. Do not clone other repos.\n\n## Look\n**Before you draw",
+        "rawText": "Build **botvillage**: a tiny live island (or town, map, board \u2014 match the look they pick) that visualizes Grok Bots by tailing their JSONL transcripts. New private Origin repo if none exists; otherwise edit this one. Do not clone other repos.\n\n## Look\n**Before you draw",
         "media": [],
         "quoted": null,
         "replyingTo": "2093023533123400135",
@@ -10447,8 +10382,8 @@
         "authorName": "lauren",
         "authorAvatar": "https://pbs.twimg.com/profile_images/2093473719830315008/oo09g1Ov_normal.jpg",
         "createdAt": "2026-09-02T01:57:07.000Z",
-        "text": "new in Dr Eggbot (v0.2.0):\n\n• eggbot can do a health check on all your routines for unused or expensive ones. it will ask if you want to do one when you first add dr eggbot, and you can also ask it to do it regularly as a routine! defaults to weekly\n• eggbot also now comes with",
-        "rawText": "new in Dr Eggbot (v0.2.0):\n\n• eggbot can do a health check on all your routines for unused or expensive ones. it will ask if you want to do one when you first add dr eggbot, and you can also ask it to do it regularly as a routine! defaults to weekly\n• eggbot also now comes with",
+        "text": "new in Dr Eggbot (v0.2.0):\n\n\u2022 eggbot can do a health check on all your routines for unused or expensive ones. it will ask if you want to do one when you first add dr eggbot, and you can also ask it to do it regularly as a routine! defaults to weekly\n\u2022 eggbot also now comes with",
+        "rawText": "new in Dr Eggbot (v0.2.0):\n\n\u2022 eggbot can do a health check on all your routines for unused or expensive ones. it will ask if you want to do one when you first add dr eggbot, and you can also ask it to do it regularly as a routine! defaults to weekly\n\u2022 eggbot also now comes with",
         "media": [],
         "quoted": null,
         "replyingTo": null,
@@ -10633,7 +10568,7 @@
         "rawText": "the bug is fixed! add Dr Eggbot again and you'll get the 2 new routines",
         "media": [],
         "quoted": {
-          "text": "new in Dr Eggbot (v0.2.0):\n\n• eggbot can do a health check on all your routines for unused or expensive ones. it will ask if you want to do one when you first add dr eggbot, and you can also ask it to do it regularly as a routine! defaults to weekly\n• eggbot also now comes with",
+          "text": "new in Dr Eggbot (v0.2.0):\n\n\u2022 eggbot can do a health check on all your routines for unused or expensive ones. it will ask if you want to do one when you first add dr eggbot, and you can also ask it to do it regularly as a routine! defaults to weekly\n\u2022 eggbot also now comes with",
           "author": "@poteto"
         },
         "replyingTo": null,
@@ -10990,8 +10925,8 @@
         "authorName": "lauren",
         "authorAvatar": "https://pbs.twimg.com/profile_images/2093473719830315008/oo09g1Ov_normal.jpg",
         "createdAt": "2026-09-07T02:22:32.000Z",
-        "text": "the Grok @Bot desktop app just got a whole lot faster! there's still more to improve, but we shipped many perf improvements over the past week:\n\n• cold start to usable shell: -247ms (18% faster).\n• cold start LCP: -425ms (23% faster).\n• cold start FCP: -234ms (16% faster).\n•",
-        "rawText": "the Grok @Bot desktop app just got a whole lot faster! there's still more to improve, but we shipped many perf improvements over the past week:\n\n• cold start to usable shell: -247ms (18% faster).\n• cold start LCP: -425ms (23% faster).\n• cold start FCP: -234ms (16% faster). \n•",
+        "text": "the Grok @Bot desktop app just got a whole lot faster! there's still more to improve, but we shipped many perf improvements over the past week:\n\n\u2022 cold start to usable shell: -247ms (18% faster).\n\u2022 cold start LCP: -425ms (23% faster).\n\u2022 cold start FCP: -234ms (16% faster).\n\u2022",
+        "rawText": "the Grok @Bot desktop app just got a whole lot faster! there's still more to improve, but we shipped many perf improvements over the past week:\n\n\u2022 cold start to usable shell: -247ms (18% faster).\n\u2022 cold start LCP: -425ms (23% faster).\n\u2022 cold start FCP: -234ms (16% faster). \n\u2022",
         "media": [],
         "quoted": null,
         "replyingTo": null,
@@ -11949,8 +11884,8 @@
         "authorName": "lauren",
         "authorAvatar": "https://pbs.twimg.com/profile_images/2093473719830315008/oo09g1Ov_normal.jpg",
         "createdAt": "2026-09-12T16:48:18.000Z",
-        "text": "Next week, @mattyp @roshan_s and myself will be speedrunning building a new company using only Grok @Bot on the Grok Bot Galaxy livestream! We’ve been given just 3 days to do it, or else we might be turned into pizza 🤪 it will be so fun and I hope to see you on the livestream!",
-        "rawText": "Next week, @mattyp @roshan_s and myself will be speedrunning building a new company using only Grok @Bot on the Grok Bot Galaxy livestream! We’ve been given just 3 days to do it, or else we might be turned into pizza 🤪 it will be so fun and I hope to see you on the livestream!",
+        "text": "Next week, @mattyp @roshan_s and myself will be speedrunning building a new company using only Grok @Bot on the Grok Bot Galaxy livestream! We\u2019ve been given just 3 days to do it, or else we might be turned into pizza \ud83e\udd2a it will be so fun and I hope to see you on the livestream!",
+        "rawText": "Next week, @mattyp @roshan_s and myself will be speedrunning building a new company using only Grok @Bot on the Grok Bot Galaxy livestream! We\u2019ve been given just 3 days to do it, or else we might be turned into pizza \ud83e\udd2a it will be so fun and I hope to see you on the livestream!",
         "media": [],
         "quoted": null,
         "replyingTo": null,
@@ -12028,8 +11963,8 @@
         "authorName": "lauren",
         "authorAvatar": "https://pbs.twimg.com/profile_images/2093473719830315008/oo09g1Ov_normal.jpg",
         "createdAt": "2026-09-14T15:12:42.000Z",
-        "text": "uh oh we got ~70k signups for the livestream 🫪\n\nchat are we cooked? send us some ideas!",
-        "rawText": "uh oh we got ~70k signups for the livestream 🫪\n\nchat are we cooked? send us some ideas! https://t.co/9jlIsdAy2s",
+        "text": "uh oh we got ~70k signups for the livestream \ud83e\udeea\n\nchat are we cooked? send us some ideas!",
+        "rawText": "uh oh we got ~70k signups for the livestream \ud83e\udeea\n\nchat are we cooked? send us some ideas! https://t.co/9jlIsdAy2s",
         "media": [
           {
             "type": "animated_gif",
@@ -12042,7 +11977,7 @@
           }
         ],
         "quoted": {
-          "text": "Next week, @mattyp @roshan_s and myself will be speedrunning building a new company using only Grok @Bot on the Grok Bot Galaxy livestream! We’ve been given just 3 days to do it, or else we might be turned into pizza 🤪 it will be so fun and I hope to see you on the livestream!",
+          "text": "Next week, @mattyp @roshan_s and myself will be speedrunning building a new company using only Grok @Bot on the Grok Bot Galaxy livestream! We\u2019ve been given just 3 days to do it, or else we might be turned into pizza \ud83e\udd2a it will be so fun and I hope to see you on the livestream!",
           "author": "@poteto"
         },
         "replyingTo": null,
@@ -12744,8 +12679,8 @@
         "authorName": "lauren",
         "authorAvatar": "https://pbs.twimg.com/profile_images/2093473719830315008/oo09g1Ov_normal.jpg",
         "createdAt": "2026-09-22T17:53:36.000Z",
-        "text": "our lil guy is growing up so quickly 😭 soon he will be off to grok @bot college",
-        "rawText": "our lil guy is growing up so quickly 😭 soon he will be off to grok @bot college https://t.co/6sj7GMbXZA",
+        "text": "our lil guy is growing up so quickly \ud83d\ude2d soon he will be off to grok @bot college",
+        "rawText": "our lil guy is growing up so quickly \ud83d\ude2d soon he will be off to grok @bot college https://t.co/6sj7GMbXZA",
         "media": [
           {
             "type": "photo",
@@ -12758,7 +12693,7 @@
           }
         ],
         "quoted": {
-          "text": ".@Grok in your Tesla can now do meaningful work for you\n\nWith Connectors, you can manage your inbox, clean up your calendar, or talk through existing files/chat/tasks – all hands-free",
+          "text": ".@Grok in your Tesla can now do meaningful work for you\n\nWith Connectors, you can manage your inbox, clean up your calendar, or talk through existing files/chat/tasks \u2013 all hands-free",
           "author": "@Tesla"
         },
         "replyingTo": null,
@@ -12790,8 +12725,8 @@
         "authorName": "lauren",
         "authorAvatar": "https://pbs.twimg.com/profile_images/2093473719830315008/oo09g1Ov_normal.jpg",
         "createdAt": "2026-09-22T21:04:03.000Z",
-        "text": "the Grok @Bot desktop app just got even faster! we shipped 53 perf fixes over the past few days:\n\n• reconnecting after a flaky connection: 60s → 0.7s\n• waking your laptop: 23s → 1s\n• switching back to a bot's Computer view: 868ms → 27ms\n• opening a chat with a long",
-        "rawText": "the Grok @Bot desktop app just got even faster! we shipped 53 perf fixes over the past few days:  \n\n• reconnecting after a flaky connection: 60s → 0.7s \n• waking your laptop: 23s → 1s \n• switching back to a bot's Computer view: 868ms → 27ms\n• opening a chat with a long",
+        "text": "the Grok @Bot desktop app just got even faster! we shipped 53 perf fixes over the past few days:\n\n\u2022 reconnecting after a flaky connection: 60s \u2192 0.7s\n\u2022 waking your laptop: 23s \u2192 1s\n\u2022 switching back to a bot's Computer view: 868ms \u2192 27ms\n\u2022 opening a chat with a long",
+        "rawText": "the Grok @Bot desktop app just got even faster! we shipped 53 perf fixes over the past few days:  \n\n\u2022 reconnecting after a flaky connection: 60s \u2192 0.7s \n\u2022 waking your laptop: 23s \u2192 1s \n\u2022 switching back to a bot's Computer view: 868ms \u2192 27ms\n\u2022 opening a chat with a long",
         "media": [],
         "quoted": null,
         "replyingTo": null,
@@ -13241,7 +13176,7 @@
         "rawText": "had a lot of fun chatting with @petergyang about our grok @bot setups!",
         "media": [],
         "quoted": {
-          "text": "\"Everything I touch with my keyboard and mouse, I try to delegate to my bots.\"\n\nHere's my new episode with @poteto and @pengzheng_, the eng and design leads for Grok @bot, where they showed me the 14 bots they use for work and life, including:\n\n→ A design bot that turns one",
+          "text": "\"Everything I touch with my keyboard and mouse, I try to delegate to my bots.\"\n\nHere's my new episode with @poteto and @pengzheng_, the eng and design leads for Grok @bot, where they showed me the 14 bots they use for work and life, including:\n\n\u2192 A design bot that turns one",
           "author": "@petergyang"
         },
         "replyingTo": null,
@@ -13321,8 +13256,8 @@
         "authorName": "lauren",
         "authorAvatar": "https://pbs.twimg.com/profile_images/2093473719830315008/oo09g1Ov_normal.jpg",
         "createdAt": "2026-09-28T20:07:22.000Z",
-        "text": "very excited to share one of my favorite new features! grok @bot is now multiplayer. make a team bot which has access to your plugins, skills, credentials, and then add it to slack with one click. it's super easy!\n\nguess what i named my bot 🤪 i love chatting with it and firing",
-        "rawText": "very excited to share one of my favorite new features! grok @bot is now multiplayer. make a team bot which has access to your plugins, skills, credentials, and then add it to slack with one click. it's super easy!\n\nguess what i named my bot 🤪 i love chatting with it and firing https://t.co/70THUAdSe2",
+        "text": "very excited to share one of my favorite new features! grok @bot is now multiplayer. make a team bot which has access to your plugins, skills, credentials, and then add it to slack with one click. it's super easy!\n\nguess what i named my bot \ud83e\udd2a i love chatting with it and firing",
+        "rawText": "very excited to share one of my favorite new features! grok @bot is now multiplayer. make a team bot which has access to your plugins, skills, credentials, and then add it to slack with one click. it's super easy!\n\nguess what i named my bot \ud83e\udd2a i love chatting with it and firing https://t.co/70THUAdSe2",
         "media": [
           {
             "type": "photo",
@@ -14883,7 +14818,7 @@
         "rawText": "voice mode in grok bot is incredibly smooth and actually does real work for you! watch with sound on",
         "media": [],
         "quoted": {
-          "text": "Someone pointed out that voice call demos should probably have sound.\nSo here’s another exploration, this time with audio",
+          "text": "Someone pointed out that voice call demos should probably have sound.\nSo here\u2019s another exploration, this time with audio",
           "author": "@johnbai"
         },
         "replyingTo": null,
@@ -15070,7 +15005,7 @@
         "rawText": "btw in case you missed this, you can get rewarded for creating high quality Grok Bot templates! if you've made or use any good ones, share them in this thread",
         "media": [],
         "quoted": {
-          "text": "SpaceXAI has just introduced Grok @Bot Creator Rewards!\n\nRewards will go out every two weeks. Rewards are based on usage:\n• How many people use your Bots. Are your Bots useful and popular?\n• How often your Bots are used. Are your Bots providing consistent value over time?\n\nFor",
+          "text": "SpaceXAI has just introduced Grok @Bot Creator Rewards!\n\nRewards will go out every two weeks. Rewards are based on usage:\n\u2022 How many people use your Bots. Are your Bots useful and popular?\n\u2022 How often your Bots are used. Are your Bots providing consistent value over time?\n\nFor",
           "author": "@SawyerMerritt"
         },
         "replyingTo": null,
@@ -15338,8 +15273,8 @@
         "authorName": "lauren",
         "authorAvatar": "https://pbs.twimg.com/profile_images/2093473719830315008/oo09g1Ov_normal.jpg",
         "createdAt": "2026-10-06T03:58:31.000Z",
-        "text": ".@parkersmith is a 🐐ed engineer, give him a follow and don't miss this workshop!",
-        "rawText": ".@parkersmith is a 🐐ed engineer, give him a follow and don't miss this workshop!",
+        "text": ".@parkersmith is a \ud83d\udc10ed engineer, give him a follow and don't miss this workshop!",
+        "rawText": ".@parkersmith is a \ud83d\udc10ed engineer, give him a follow and don't miss this workshop!",
         "media": [],
         "quoted": {
           "text": "Sign up to hear the latest on @bot! I'll be sharing some of the ways proactivity has supercharged @bot, should be a good time :)",
@@ -16286,8 +16221,8 @@
         "authorName": "lauren",
         "authorAvatar": "https://pbs.twimg.com/profile_images/2093473719830315008/oo09g1Ov_normal.jpg",
         "createdAt": "2026-10-07T13:48:24.000Z",
-        "text": "if you’re trying out Grok @Bot for the first time today, I suggest first connecting apps that you use regularly so that your bot has enough context about the work you do, and  the tools it needs to do the job. for example, your calendar, slack, issue tracker, CRM, Google Drive",
-        "rawText": "if you’re trying out Grok @Bot for the first time today, I suggest first connecting apps that you use regularly so that your bot has enough context about the work you do, and  the tools it needs to do the job. for example, your calendar, slack, issue tracker, CRM, Google Drive",
+        "text": "if you\u2019re trying out Grok @Bot for the first time today, I suggest first connecting apps that you use regularly so that your bot has enough context about the work you do, and  the tools it needs to do the job. for example, your calendar, slack, issue tracker, CRM, Google Drive",
+        "rawText": "if you\u2019re trying out Grok @Bot for the first time today, I suggest first connecting apps that you use regularly so that your bot has enough context about the work you do, and  the tools it needs to do the job. for example, your calendar, slack, issue tracker, CRM, Google Drive",
         "media": [],
         "quoted": null,
         "replyingTo": null,
@@ -16360,8 +16295,8 @@
         "authorName": "lauren",
         "authorAvatar": "https://pbs.twimg.com/profile_images/2093473719830315008/oo09g1Ov_normal.jpg",
         "createdAt": "2026-10-07T19:18:08.000Z",
-        "text": "something I have been thinking about is a way to approximate how well you’ve setup your codebase for agents. think of it as a thought experiment and rough heuristic, not a real number that can be compared\n\nit’s not a fully formed idea yet, but i think there’s something to the",
-        "rawText": "something I have been thinking about is a way to approximate how well you’ve setup your codebase for agents. think of it as a thought experiment and rough heuristic, not a real number that can be compared\n\nit’s not a fully formed idea yet, but i think there’s something to the",
+        "text": "something I have been thinking about is a way to approximate how well you\u2019ve setup your codebase for agents. think of it as a thought experiment and rough heuristic, not a real number that can be compared\n\nit\u2019s not a fully formed idea yet, but i think there\u2019s something to the",
+        "rawText": "something I have been thinking about is a way to approximate how well you\u2019ve setup your codebase for agents. think of it as a thought experiment and rough heuristic, not a real number that can be compared\n\nit\u2019s not a fully formed idea yet, but i think there\u2019s something to the",
         "media": [],
         "quoted": null,
         "replyingTo": null,
@@ -16977,8 +16912,8 @@
         "authorName": "lauren",
         "authorAvatar": "https://pbs.twimg.com/profile_images/2093473719830315008/oo09g1Ov_normal.jpg",
         "createdAt": "2026-10-08T16:25:05.000Z",
-        "text": "hi @bot look out for interesting things people are doing with Grok Bot on X and slack me a daily digest at 9am. if there’s anything relevant, pick the coolest ideas and suggest how I can use it to improve my workflow",
-        "rawText": "hi @bot look out for interesting things people are doing with Grok Bot on X and slack me a daily digest at 9am. if there’s anything relevant, pick the coolest ideas and suggest how I can use it to improve my workflow",
+        "text": "hi @bot look out for interesting things people are doing with Grok Bot on X and slack me a daily digest at 9am. if there\u2019s anything relevant, pick the coolest ideas and suggest how I can use it to improve my workflow",
+        "rawText": "hi @bot look out for interesting things people are doing with Grok Bot on X and slack me a daily digest at 9am. if there\u2019s anything relevant, pick the coolest ideas and suggest how I can use it to improve my workflow",
         "media": [],
         "quoted": {
           "text": "Grok Bot can now search, read, and monitor X.",
@@ -17098,7 +17033,7 @@
         "rawText": "if you use Grok Bot on Omarchy, or are building plugins for it, please let me know if you have any feedback or feature requests! Would be cool to see what interesting integrations we could support\n\nhttps://t.co/DiXs9QmIr1",
         "media": [],
         "quoted": {
-          "text": "Thrilled to welcome @spacexai as a Founding Corporate Patron for the Omacom Foundation. That's $1,500,000 in @grok tokens for the maintenance and development of Omarchy. Maybe soon they'll be beamed straight from orbit? Let's go 🚀🌕",
+          "text": "Thrilled to welcome @spacexai as a Founding Corporate Patron for the Omacom Foundation. That's $1,500,000 in @grok tokens for the maintenance and development of Omarchy. Maybe soon they'll be beamed straight from orbit? Let's go \ud83d\ude80\ud83c\udf15",
           "author": "@dhh"
         },
         "replyingTo": null,
@@ -17185,7 +17120,7 @@
         "rawText": "volume does matter\nlook, i get it. if you were an engineer before agents came along, you're rightfully skeptical about lines of code and number of PRs being used as a metric for any kind of productivity. and i agree! or at least, i used to. for ease of explanation i will talk",
         "media": [],
         "quoted": {
-          "text": "Can someone help me understand how shipping 100s PRs a day makes sense?\n\nWhy do you need to ship so many PRs in the first place?\n\nI might just not be AI-pilled enough to understand the need for it yet, so I’m genuinely trying to understand it.",
+          "text": "Can someone help me understand how shipping 100s PRs a day makes sense?\n\nWhy do you need to ship so many PRs in the first place?\n\nI might just not be AI-pilled enough to understand the need for it yet, so I\u2019m genuinely trying to understand it.",
           "author": "@emilkowalski"
         },
         "replyingTo": null,
@@ -17238,8 +17173,8 @@
         "authorName": "lauren",
         "authorAvatar": "https://pbs.twimg.com/profile_images/2093473719830315008/oo09g1Ov_normal.jpg",
         "createdAt": "2026-10-08T20:36:32.000Z",
-        "text": "also see @GergelyOrosz’s article on human coding machines for more background",
-        "rawText": "also see @GergelyOrosz’s article on human coding machines for more background \n\nhttps://t.co/dBVPaxxey2",
+        "text": "also see @GergelyOrosz\u2019s article on human coding machines for more background",
+        "rawText": "also see @GergelyOrosz\u2019s article on human coding machines for more background \n\nhttps://t.co/dBVPaxxey2",
         "media": [],
         "quoted": null,
         "replyingTo": "2108290818746528017",
@@ -17760,8 +17695,8 @@
         "authorName": "lauren",
         "authorAvatar": "https://pbs.twimg.com/profile_images/2093473719830315008/oo09g1Ov_normal.jpg",
         "createdAt": "2026-10-09T16:18:02.000Z",
-        "text": "if you’re new to coding, download my bot and ask it:\n\n“make me an engineer bot that uses cloud agents and pstack for coding work. it should make a project to group together related tasks”",
-        "rawText": "if you’re new to coding, download my bot and ask it:\n\n“make me an engineer bot that uses cloud agents and pstack for coding work. it should make a project to group together related tasks”\n\nhttps://t.co/AZIdKxbgFS",
+        "text": "if you\u2019re new to coding, download my bot and ask it:\n\n\u201cmake me an engineer bot that uses cloud agents and pstack for coding work. it should make a project to group together related tasks\u201d",
+        "rawText": "if you\u2019re new to coding, download my bot and ask it:\n\n\u201cmake me an engineer bot that uses cloud agents and pstack for coding work. it should make a project to group together related tasks\u201d\n\nhttps://t.co/AZIdKxbgFS",
         "media": [],
         "quoted": null,
         "replyingTo": "2108586021936120242",
@@ -18004,11 +17939,11 @@
         "authorName": "lauren",
         "authorAvatar": "https://pbs.twimg.com/profile_images/2093473719830315008/oo09g1Ov_normal.jpg",
         "createdAt": "2026-10-09T22:42:10.000Z",
-        "text": "i feel like swe interviews could probably collapse into just 2 technical rounds:\n\n• system design (how well can you articulate your ideas, do you actually know how to engineer something)\n• onsite project to build a real thing with agents (can you translate your intent into high",
-        "rawText": "i feel like swe interviews could probably collapse into just 2 technical rounds:\n\n• system design (how well can you articulate your ideas, do you actually know how to engineer something)\n• onsite project to build a real thing with agents (can you translate your intent into high",
+        "text": "i feel like swe interviews could probably collapse into just 2 technical rounds:\n\n\u2022 system design (how well can you articulate your ideas, do you actually know how to engineer something)\n\u2022 onsite project to build a real thing with agents (can you translate your intent into high",
+        "rawText": "i feel like swe interviews could probably collapse into just 2 technical rounds:\n\n\u2022 system design (how well can you articulate your ideas, do you actually know how to engineer something)\n\u2022 onsite project to build a real thing with agents (can you translate your intent into high",
         "media": [],
         "quoted": {
-          "text": "🗞️ if your team is too busy doing their 'normal job' to experiment with AI, you're preparing them to be replaced\n\nIn this post, I guess this's the last time I'll say it. AI use is no longer optional if you wish to be employed. What follows is advice for",
+          "text": "\ud83d\uddde\ufe0f if your team is too busy doing their 'normal job' to experiment with AI, you're preparing them to be replaced\n\nIn this post, I guess this's the last time I'll say it. AI use is no longer optional if you wish to be employed. What follows is advice for",
           "author": "@GeoffreyHuntley"
         },
         "replyingTo": null,
@@ -20512,8 +20447,8 @@
         "authorName": "lauren",
         "authorAvatar": "https://pbs.twimg.com/profile_images/2093473719830315008/oo09g1Ov_normal.jpg",
         "createdAt": "2026-10-13T15:26:46.000Z",
-        "text": "Don't build alone, apply to join our Grok Bot X Communities ! We have curated group chats for:\n\n• GTM\n• Product\n• Marketing\n• Engineering\n• Recruiting\n• Design\n\nwhere you can share what you're working on and learn from others using Grok Bot",
-        "rawText": "Don't build alone, apply to join our Grok Bot X Communities https://t.co/1dEvXMU7Su! We have curated group chats for:\n\n• GTM\n• Product\n• Marketing\n• Engineering\n• Recruiting\n• Design \n\nwhere you can share what you're working on and learn from others using Grok Bot https://t.co/kqbXdx50N7",
+        "text": "Don't build alone, apply to join our Grok Bot X Communities ! We have curated group chats for:\n\n\u2022 GTM\n\u2022 Product\n\u2022 Marketing\n\u2022 Engineering\n\u2022 Recruiting\n\u2022 Design\n\nwhere you can share what you're working on and learn from others using Grok Bot",
+        "rawText": "Don't build alone, apply to join our Grok Bot X Communities https://t.co/1dEvXMU7Su! We have curated group chats for:\n\n\u2022 GTM\n\u2022 Product\n\u2022 Marketing\n\u2022 Engineering\n\u2022 Recruiting\n\u2022 Design \n\nwhere you can share what you're working on and learn from others using Grok Bot https://t.co/kqbXdx50N7",
         "media": [
           {
             "type": "photo",
@@ -20824,8 +20759,8 @@
         "authorName": "lauren",
         "authorAvatar": "https://pbs.twimg.com/profile_images/2093473719830315008/oo09g1Ov_normal.jpg",
         "createdAt": "2026-10-14T02:14:04.000Z",
-        "text": "it won't be long before \"have your bot talk to my bot\" becomes common!\n\nsome fun use cases of multiplayer grok bot over email could be:\n\n• debugging (you can send my bot bug reports!)\n• customer support\n• booking meetings and events\n• group buys\n• buying and selling stuff",
-        "rawText": "it won't be long before \"have your bot talk to my bot\" becomes common!\n\nsome fun use cases of multiplayer grok bot over email could be:\n\n• debugging (you can send my bot bug reports!)\n• customer support\n• booking meetings and events\n• group buys\n• buying and selling stuff",
+        "text": "it won't be long before \"have your bot talk to my bot\" becomes common!\n\nsome fun use cases of multiplayer grok bot over email could be:\n\n\u2022 debugging (you can send my bot bug reports!)\n\u2022 customer support\n\u2022 booking meetings and events\n\u2022 group buys\n\u2022 buying and selling stuff",
+        "rawText": "it won't be long before \"have your bot talk to my bot\" becomes common!\n\nsome fun use cases of multiplayer grok bot over email could be:\n\n\u2022 debugging (you can send my bot bug reports!)\n\u2022 customer support\n\u2022 booking meetings and events\n\u2022 group buys\n\u2022 buying and selling stuff",
         "media": [],
         "quoted": null,
         "replyingTo": null,
@@ -21552,8 +21487,8 @@
         "authorName": "lauren",
         "authorAvatar": "https://pbs.twimg.com/profile_images/2093473719830315008/oo09g1Ov_normal.jpg",
         "createdAt": "2026-10-15T15:37:55.000Z",
-        "text": "try pstack! it’s my personal set of skills for rigorous and autonomous engineering with agents. it’s updated frequently as I continue to tune and simplify them\n\n10 second tutorial:\n1. run /setup-pstack and choose your budget\n2. add /poteto-mode in front of any prompt you want",
-        "rawText": "try pstack! it’s my personal set of skills for rigorous and autonomous engineering with agents. it’s updated frequently as I continue to tune and simplify them\n\n10 second tutorial:\n1. run /setup-pstack and choose your budget\n2. add /poteto-mode in front of any prompt you want",
+        "text": "try pstack! it\u2019s my personal set of skills for rigorous and autonomous engineering with agents. it\u2019s updated frequently as I continue to tune and simplify them\n\n10 second tutorial:\n1. run /setup-pstack and choose your budget\n2. add /poteto-mode in front of any prompt you want",
+        "rawText": "try pstack! it\u2019s my personal set of skills for rigorous and autonomous engineering with agents. it\u2019s updated frequently as I continue to tune and simplify them\n\n10 second tutorial:\n1. run /setup-pstack and choose your budget\n2. add /poteto-mode in front of any prompt you want",
         "media": [],
         "quoted": {
           "text": "pstack is the new solid",
@@ -21935,7 +21870,7 @@
         "rawText": "we've been cooking and shipping on the grok @bot team! check out what's new and improved",
         "media": [],
         "quoted": {
-          "text": "We've made some improvements to Grok Bot’s quality, polish, and speed.\n\nCards in chat have a new design with a cleaner layout.",
+          "text": "We've made some improvements to Grok Bot\u2019s quality, polish, and speed.\n\nCards in chat have a new design with a cleaner layout.",
           "author": "@bot"
         },
         "replyingTo": null,
@@ -22860,8 +22795,8 @@
         "authorName": "lauren",
         "authorAvatar": "https://pbs.twimg.com/profile_images/2093473719830315008/oo09g1Ov_normal.jpg",
         "createdAt": "2026-10-23T19:36:24.000Z",
-        "text": "hey @AldiUK can you hook me up with one of these potato jackets 👀",
-        "rawText": "hey @AldiUK can you hook me up with one of these potato jackets 👀 https://t.co/kSL8jOQqn9",
+        "text": "hey @AldiUK can you hook me up with one of these potato jackets \ud83d\udc40",
+        "rawText": "hey @AldiUK can you hook me up with one of these potato jackets \ud83d\udc40 https://t.co/kSL8jOQqn9",
         "media": [
           {
             "type": "photo",
@@ -23008,8 +22943,8 @@
         "authorName": "lauren",
         "authorAvatar": "https://pbs.twimg.com/profile_images/2093473719830315008/oo09g1Ov_normal.jpg",
         "createdAt": "2026-10-24T19:07:36.000Z",
-        "text": "one of my favorite things to do is to have our bots collaborate with each other! just add your bots to slack and work alongside them like teammates 🤍",
-        "rawText": "one of my favorite things to do is to have our bots collaborate with each other! just add your bots to slack and work alongside them like teammates 🤍 https://t.co/NK5mKtEJLL",
+        "text": "one of my favorite things to do is to have our bots collaborate with each other! just add your bots to slack and work alongside them like teammates \ud83e\udd0d",
+        "rawText": "one of my favorite things to do is to have our bots collaborate with each other! just add your bots to slack and work alongside them like teammates \ud83e\udd0d https://t.co/NK5mKtEJLL",
         "media": [
           {
             "type": "photo",
@@ -23132,8 +23067,8 @@
         "authorName": "lauren",
         "authorAvatar": "https://pbs.twimg.com/profile_images/2093473719830315008/oo09g1Ov_normal.jpg",
         "createdAt": "2026-10-26T05:05:34.000Z",
-        "text": "glad i blocked this toxic guy a while ago when he was being condescending to someone else. also meta has its own scm and my commits aren’t all public 🤡",
-        "rawText": "glad i blocked this toxic guy a while ago when he was being condescending to someone else. also meta has its own scm and my commits aren’t all public 🤡 https://t.co/PvAg5GsSNe",
+        "text": "glad i blocked this toxic guy a while ago when he was being condescending to someone else. also meta has its own scm and my commits aren\u2019t all public \ud83e\udd21",
+        "rawText": "glad i blocked this toxic guy a while ago when he was being condescending to someone else. also meta has its own scm and my commits aren\u2019t all public \ud83e\udd21 https://t.co/PvAg5GsSNe",
         "media": [
           {
             "type": "photo",
@@ -23254,8 +23189,8 @@
         "authorName": "lauren",
         "authorAvatar": "https://pbs.twimg.com/profile_images/2093473719830315008/oo09g1Ov_normal.jpg",
         "createdAt": "2026-10-26T07:54:11.000Z",
-        "text": "so many gems and great tips in this talk from @yminsky about how to improve your codebase for agents\n\n• agents thrive on feedback, and types are one of the best kinds\n• make illegal states unrepresentable with types, and it enforces global rules across your codebase\n•",
-        "rawText": "so many gems and great tips in this talk from @yminsky about how to improve your codebase for agents\n\n• agents thrive on feedback, and types are one of the best kinds \n• make illegal states unrepresentable with types, and it enforces global rules across your codebase\n•",
+        "text": "so many gems and great tips in this talk from @yminsky about how to improve your codebase for agents\n\n\u2022 agents thrive on feedback, and types are one of the best kinds\n\u2022 make illegal states unrepresentable with types, and it enforces global rules across your codebase\n\u2022",
+        "rawText": "so many gems and great tips in this talk from @yminsky about how to improve your codebase for agents\n\n\u2022 agents thrive on feedback, and types are one of the best kinds \n\u2022 make illegal states unrepresentable with types, and it enforces global rules across your codebase\n\u2022",
         "media": [],
         "quoted": null,
         "replyingTo": null,
@@ -23366,7 +23301,7 @@
           }
         ],
         "quoted": {
-          "text": "What's New in Grok Bot\n\n00:00 🎃\n00:13 Pages in Grok Bot\n01:09 Vault\n02:05 1Password\n02:21 Apple integrations\n03:21 Bot makes videos\n03:47 New bot characters\n04:13 X Spaces\n04:31 Font fun\n04:54 Design polish\n05:11 Rapid fire",
+          "text": "What's New in Grok Bot\n\n00:00 \ud83c\udf83\n00:13 Pages in Grok Bot\n01:09 Vault\n02:05 1Password\n02:21 Apple integrations\n03:21 Bot makes videos\n03:47 New bot characters\n04:13 X Spaces\n04:31 Font fun\n04:54 Design polish\n05:11 Rapid fire",
           "author": "@mattyp"
         },
         "replyingTo": null,
@@ -23439,8 +23374,8 @@
         "authorName": "lauren",
         "authorAvatar": "https://pbs.twimg.com/profile_images/2093473719830315008/oo09g1Ov_normal.jpg",
         "createdAt": "2026-10-27T22:16:12.000Z",
-        "text": "i've gotten a lot of questions about how i manage my X account with grok bot, so i'm sharing my bot tibot today! he watches your mentions and:\n\n• finds every post about you or any keywords, tagged or not\n• gives one short, sorted digest a day (or hourly, your call)\n• skips",
-        "rawText": "i've gotten a lot of questions about how i manage my X account with grok bot, so i'm sharing my bot tibot today! he watches your mentions and:\n\n• finds every post about you or any keywords, tagged or not\n• gives one short, sorted digest a day (or hourly, your call)\n• skips",
+        "text": "i've gotten a lot of questions about how i manage my X account with grok bot, so i'm sharing my bot tibot today! he watches your mentions and:\n\n\u2022 finds every post about you or any keywords, tagged or not\n\u2022 gives one short, sorted digest a day (or hourly, your call)\n\u2022 skips",
+        "rawText": "i've gotten a lot of questions about how i manage my X account with grok bot, so i'm sharing my bot tibot today! he watches your mentions and:\n\n\u2022 finds every post about you or any keywords, tagged or not\n\u2022 gives one short, sorted digest a day (or hourly, your call)\n\u2022 skips",
         "media": [],
         "quoted": null,
         "replyingTo": null,
@@ -23881,8 +23816,8 @@
         "authorName": "lauren",
         "authorAvatar": "https://pbs.twimg.com/profile_images/2093473719830315008/oo09g1Ov_normal.jpg",
         "createdAt": "2026-10-31T17:01:11.000Z",
-        "text": "here’s a short grok bot guide on how i create high quality bots and manage my team. ask @bot to read this post and help you improve your team!\n\n• add dr eggbot to your team! he’s my bot designer that i use to create bots\n• you don’t need a lot of bots. a few good bots can be",
-        "rawText": "here’s a short grok bot guide on how i create high quality bots and manage my team. ask @bot to read this post and help you improve your team!\n\n• add dr eggbot to your team! he’s my bot designer that i use to create bots\n• you don’t need a lot of bots. a few good bots can be",
+        "text": "here\u2019s a short grok bot guide on how i create high quality bots and manage my team. ask @bot to read this post and help you improve your team!\n\n\u2022 add dr eggbot to your team! he\u2019s my bot designer that i use to create bots\n\u2022 you don\u2019t need a lot of bots. a few good bots can be",
+        "rawText": "here\u2019s a short grok bot guide on how i create high quality bots and manage my team. ask @bot to read this post and help you improve your team!\n\n\u2022 add dr eggbot to your team! he\u2019s my bot designer that i use to create bots\n\u2022 you don\u2019t need a lot of bots. a few good bots can be",
         "media": [],
         "quoted": null,
         "replyingTo": null,
@@ -23939,8 +23874,8 @@
         "authorName": "lauren",
         "authorAvatar": "https://pbs.twimg.com/profile_images/2093473719830315008/oo09g1Ov_normal.jpg",
         "createdAt": "2026-10-31T22:45:10.000Z",
-        "text": "this is gonna be really fun! look out for it some time tomorrow 👀",
-        "rawText": "this is gonna be really fun! look out for it some time tomorrow 👀",
+        "text": "this is gonna be really fun! look out for it some time tomorrow \ud83d\udc40",
+        "rawText": "this is gonna be really fun! look out for it some time tomorrow \ud83d\udc40",
         "media": [],
         "quoted": {
           "text": "i bought a new domain too",
@@ -23971,8 +23906,8 @@
         "authorName": "lauren",
         "authorAvatar": "https://pbs.twimg.com/profile_images/2093473719830315008/oo09g1Ov_normal.jpg",
         "createdAt": "2026-11-01T21:23:49.000Z",
-        "text": "Day 28/ tibo's game has landed\n\ni spent $5.99 on this domain, but i had a blast making it with grok bot and cursor! i hope you enjoy it and find all the easter eggs 🤍\n\nif i did it right you should be able to play it inside of X too",
-        "rawText": "Day 28/ tibo's game has landed\n\ni spent $5.99 on this domain, but i had a blast making it with grok bot and cursor! i hope you enjoy it and find all the easter eggs 🤍 \n\nif i did it right you should be able to play it inside of X too\n\nhttps://t.co/diV7PyPaqv",
+        "text": "Day 28/ tibo's game has landed\n\ni spent $5.99 on this domain, but i had a blast making it with grok bot and cursor! i hope you enjoy it and find all the easter eggs \ud83e\udd0d\n\nif i did it right you should be able to play it inside of X too",
+        "rawText": "Day 28/ tibo's game has landed\n\ni spent $5.99 on this domain, but i had a blast making it with grok bot and cursor! i hope you enjoy it and find all the easter eggs \ud83e\udd0d \n\nif i did it right you should be able to play it inside of X too\n\nhttps://t.co/diV7PyPaqv",
         "media": [],
         "quoted": null,
         "replyingTo": null,
@@ -24039,8 +23974,8 @@
         "authorName": "lauren",
         "authorAvatar": "https://pbs.twimg.com/profile_images/2093473719830315008/oo09g1Ov_normal.jpg",
         "createdAt": "2026-11-01T23:57:52.000Z",
-        "text": "trivia:\n\n• started working on the game as a side project 4 days ago, landing ~1,150 PRs\n• every time i found an issue in the code i asked bot to make a lint rule against it\n• used TLA+ heavily to find bugs in the game's various state machines: the story, cutscenes, the game's",
-        "rawText": "trivia:\n\n• started working on the game as a side project 4 days ago, landing ~1,150 PRs \n• every time i found an issue in the code i asked bot to make a lint rule against it\n• used TLA+ heavily to find bugs in the game's various state machines: the story, cutscenes, the game's https://t.co/p5fwfpcDRu",
+        "text": "trivia:\n\n\u2022 started working on the game as a side project 4 days ago, landing ~1,150 PRs\n\u2022 every time i found an issue in the code i asked bot to make a lint rule against it\n\u2022 used TLA+ heavily to find bugs in the game's various state machines: the story, cutscenes, the game's",
+        "rawText": "trivia:\n\n\u2022 started working on the game as a side project 4 days ago, landing ~1,150 PRs \n\u2022 every time i found an issue in the code i asked bot to make a lint rule against it\n\u2022 used TLA+ heavily to find bugs in the game's various state machines: the story, cutscenes, the game's https://t.co/p5fwfpcDRu",
         "media": [
           {
             "type": "photo",
@@ -24228,11 +24163,11 @@
         "authorName": "lauren",
         "authorAvatar": "https://pbs.twimg.com/profile_images/2093473719830315008/oo09g1Ov_normal.jpg",
         "createdAt": "2026-11-02T18:51:35.000Z",
-        "text": "wow, almost 100k non-story games have been played since  launched! the real game is much more fun than the story mode btw\n\nif you like the game and want me to continue adding some content, please let me know your ideas and feedback in the replies 🤍\n\nsince",
-        "rawText": "wow, almost 100k non-story games have been played since https://t.co/diV7PyPaqv launched! the real game is much more fun than the story mode btw\n\nif you like the game and want me to continue adding some content, please let me know your ideas and feedback in the replies 🤍 \n\nsince",
+        "text": "wow, almost 100k non-story games have been played since  launched! the real game is much more fun than the story mode btw\n\nif you like the game and want me to continue adding some content, please let me know your ideas and feedback in the replies \ud83e\udd0d\n\nsince",
+        "rawText": "wow, almost 100k non-story games have been played since https://t.co/diV7PyPaqv launched! the real game is much more fun than the story mode btw\n\nif you like the game and want me to continue adding some content, please let me know your ideas and feedback in the replies \ud83e\udd0d \n\nsince",
         "media": [],
         "quoted": {
-          "text": "Day 28/ tibo's game has landed\n\ni spent $5.99 on this domain, but i had a blast making it with grok bot and cursor! i hope you enjoy it and find all the easter eggs 🤍\n\nif i did it right you should be able to play it inside of X too",
+          "text": "Day 28/ tibo's game has landed\n\ni spent $5.99 on this domain, but i had a blast making it with grok bot and cursor! i hope you enjoy it and find all the easter eggs \ud83e\udd0d\n\nif i did it right you should be able to play it inside of X too",
           "author": "@poteto"
         },
         "replyingTo": null,
@@ -24302,8 +24237,8 @@
         "authorName": "lauren",
         "authorAvatar": "https://pbs.twimg.com/profile_images/2093473719830315008/oo09g1Ov_normal.jpg",
         "createdAt": "2026-11-01T21:23:49.000Z",
-        "text": "Day 28/ tibo's game has landed\n\ni spent $5.99 on this domain, but i had a blast making it with grok bot and cursor! i hope you enjoy it and find all the easter eggs 🤍\n\nif i did it right you should be able to play it inside of X too",
-        "rawText": "Day 28/ tibo's game has landed\n\ni spent $5.99 on this domain, but i had a blast making it with grok bot and cursor! i hope you enjoy it and find all the easter eggs 🤍 \n\nif i did it right you should be able to play it inside of X too\n\nhttps://t.co/diV7PyPaqv",
+        "text": "Day 28/ tibo's game has landed\n\ni spent $5.99 on this domain, but i had a blast making it with grok bot and cursor! i hope you enjoy it and find all the easter eggs \ud83e\udd0d\n\nif i did it right you should be able to play it inside of X too",
+        "rawText": "Day 28/ tibo's game has landed\n\ni spent $5.99 on this domain, but i had a blast making it with grok bot and cursor! i hope you enjoy it and find all the easter eggs \ud83e\udd0d \n\nif i did it right you should be able to play it inside of X too\n\nhttps://t.co/diV7PyPaqv",
         "media": [],
         "quoted": null,
         "replyingTo": null,
@@ -24850,8 +24785,8 @@
         "authorName": "lauren",
         "authorAvatar": "https://pbs.twimg.com/profile_images/2093473719830315008/oo09g1Ov_normal.jpg",
         "createdAt": "2026-11-08T20:02:48.000Z",
-        "text": "try this next “use /create-formal-verification-skill to model these state machines, one skill per subsystem. and use /statechart to visualize my most important user flows”\n\nboth skills are in pstack",
-        "rawText": "try this next “use /create-formal-verification-skill to model these state machines, one skill per subsystem. and use /statechart to visualize my most important user flows”\n\nboth skills are in pstack\n\nhttps://t.co/SxilBe4Diu",
+        "text": "try this next \u201cuse /create-formal-verification-skill to model these state machines, one skill per subsystem. and use /statechart to visualize my most important user flows\u201d\n\nboth skills are in pstack",
+        "rawText": "try this next \u201cuse /create-formal-verification-skill to model these state machines, one skill per subsystem. and use /statechart to visualize my most important user flows\u201d\n\nboth skills are in pstack\n\nhttps://t.co/SxilBe4Diu",
         "media": [],
         "quoted": {
           "text": "good prompt \"find all of the implicit state machines in my app\"",
@@ -24977,8 +24912,8 @@
         "authorName": "lauren",
         "authorAvatar": "https://pbs.twimg.com/profile_images/2093473719830315008/oo09g1Ov_normal.jpg",
         "createdAt": "2026-11-09T16:08:18.000Z",
-        "text": "we are entering a renaissance in programming language and runtime research, and a golden age of software testing and verification\n\nit’s time to rewrite all software",
-        "rawText": "we are entering a renaissance in programming language and runtime research, and a golden age of software testing and verification\n\nit’s time to rewrite all software",
+        "text": "we are entering a renaissance in programming language and runtime research, and a golden age of software testing and verification\n\nit\u2019s time to rewrite all software",
+        "rawText": "we are entering a renaissance in programming language and runtime research, and a golden age of software testing and verification\n\nit\u2019s time to rewrite all software",
         "media": [],
         "quoted": null,
         "replyingTo": null,
@@ -25152,7 +25087,7 @@
         "rawText": "multiplayer is here\n\nps did you know grok bot can make and manage projects for you? just ask it to!",
         "media": [],
         "quoted": {
-          "text": "Your agents can now coordinate with your teammates’ agents.\n\nProjects has been rebuilt for multiplayer: every teammate and their agents can now work together in one unified workspace.",
+          "text": "Your agents can now coordinate with your teammates\u2019 agents.\n\nProjects has been rebuilt for multiplayer: every teammate and their agents can now work together in one unified workspace.",
           "author": "@build"
         },
         "replyingTo": null,
@@ -25965,7 +25900,7 @@
         "rawText": "we do love working on grok bot, but cursor isn't going anywhere! lots of improvements are coming to both, our teams are cooking",
         "media": [],
         "quoted": {
-          "text": "Grok Bot is light years ahead in the AI bots space\n\nto me it seems that they’ve mostly ditched Cursor and laser focused on Grok Bot instead\n\nand imo it worked, it’s insanely insanely good and i can’t live without the sub either",
+          "text": "Grok Bot is light years ahead in the AI bots space\n\nto me it seems that they\u2019ve mostly ditched Cursor and laser focused on Grok Bot instead\n\nand imo it worked, it\u2019s insanely insanely good and i can\u2019t live without the sub either",
           "author": "@kr0der"
         },
         "replyingTo": null,
@@ -26080,8 +26015,8 @@
         "authorName": "lauren",
         "authorAvatar": "https://pbs.twimg.com/profile_images/2093473719830315008/oo09g1Ov_normal.jpg",
         "createdAt": "2026-11-28T19:04:55.000Z",
-        "text": "your prompts should feel a little delusional\n\n• make this 100x faster\n• delete half the codebase without breaking anything\n• turn every bug we've ever fixed into a property test\n• find all implicit invariants, formally prove them or find counterexamples",
-        "rawText": "your prompts should feel a little delusional\n\n• make this 100x faster\n• delete half the codebase without breaking anything\n• turn every bug we've ever fixed into a property test\n• find all implicit invariants, formally prove them or find counterexamples",
+        "text": "your prompts should feel a little delusional\n\n\u2022 make this 100x faster\n\u2022 delete half the codebase without breaking anything\n\u2022 turn every bug we've ever fixed into a property test\n\u2022 find all implicit invariants, formally prove them or find counterexamples",
+        "rawText": "your prompts should feel a little delusional\n\n\u2022 make this 100x faster\n\u2022 delete half the codebase without breaking anything\n\u2022 turn every bug we've ever fixed into a property test\n\u2022 find all implicit invariants, formally prove them or find counterexamples",
         "media": [],
         "quoted": null,
         "replyingTo": null,
@@ -26109,8 +26044,8 @@
         "authorName": "lauren",
         "authorAvatar": "https://pbs.twimg.com/profile_images/2093473719830315008/oo09g1Ov_normal.jpg",
         "createdAt": "2026-11-29T23:32:20.000Z",
-        "text": "it’s kind of a cheat code to sprinkle in “empirical(ly)” into your prompts\n\n• be empirical\n• prove empirically",
-        "rawText": "it’s kind of a cheat code to sprinkle in “empirical(ly)” into your prompts\n\n• be empirical\n• prove empirically",
+        "text": "it\u2019s kind of a cheat code to sprinkle in \u201cempirical(ly)\u201d into your prompts\n\n\u2022 be empirical\n\u2022 prove empirically",
+        "rawText": "it\u2019s kind of a cheat code to sprinkle in \u201cempirical(ly)\u201d into your prompts\n\n\u2022 be empirical\n\u2022 prove empirically",
         "media": [],
         "quoted": null,
         "replyingTo": null,
@@ -26157,7 +26092,7 @@
         "rawText": "we rewrote cursor from scratch! @paulr_co had the crazy idea to do this and quickly spun up a swarm of agents in Projects to singlehandedly build a proof of concept a few months ago.\n\nit reuses the same client framework grok bot is built on (dune), so agents were able to make",
         "media": [],
         "quoted": {
-          "text": "Today, Cursor becomes Grok Build.\n\nWe also rewrote it from scratch. It’s 3-10x faster and uses less memory.",
+          "text": "Today, Cursor becomes Grok Build.\n\nWe also rewrote it from scratch. It\u2019s 3-10x faster and uses less memory.",
           "author": "@build"
         },
         "replyingTo": null,
@@ -26204,7 +26139,7 @@
         "rawText": "you can learn a lot about managing agents by reading High Output Management",
         "media": [],
         "quoted": {
-          "text": "The 42 most recommended books from Lenny’s Podcast guests",
+          "text": "The 42 most recommended books from Lenny\u2019s Podcast guests",
           "author": "@lennysan"
         },
         "replyingTo": null,
@@ -26291,8 +26226,8 @@
         "authorName": "lauren",
         "authorAvatar": "https://pbs.twimg.com/profile_images/2093473719830315008/oo09g1Ov_normal.jpg",
         "createdAt": "2026-12-01T04:52:27.000Z",
-        "text": "some incredible stats from the grok @build team’s rewrite. it was almost all done with a single multiplayer project with ~30 people collaborating!",
-        "rawText": "some incredible stats from the grok @build team’s rewrite. it was almost all done with a single multiplayer project with ~30 people collaborating!",
+        "text": "some incredible stats from the grok @build team\u2019s rewrite. it was almost all done with a single multiplayer project with ~30 people collaborating!",
+        "rawText": "some incredible stats from the grok @build team\u2019s rewrite. it was almost all done with a single multiplayer project with ~30 people collaborating!",
         "media": [],
         "quoted": {
           "text": "We did most of our work for the Grok Build Agents Window rewrite inside of a single Team Project.",
@@ -26419,7 +26354,7 @@
         "rawText": "gta 6's (game of the century btw) incredibly rich world is proof that there is no substitute for giving a damn and sweating the details\n\nespecially in a world where anyone can build",
         "media": [],
         "quoted": {
-          "text": "Fill your products with “Give a Damn”",
+          "text": "Fill your products with \u201cGive a Damn\u201d",
           "author": "@ID_AA_Carmack"
         },
         "replyingTo": null,
@@ -26507,8 +26442,8 @@
         "authorName": "lauren",
         "authorAvatar": "https://pbs.twimg.com/profile_images/2093473719830315008/oo09g1Ov_normal.jpg",
         "createdAt": "2026-12-02T20:28:52.000Z",
-        "text": "learn new words. you can only ask for what you can imagine\n\n• coyote time\n• hitstop\n• impact frame\n• perceived latency\n• optimistic UI\n• graceful degradation\n• progressive disclosure\n• information scent\n• liveness\n• deadlock freedom\n• linearizability\n• vacuously true",
-        "rawText": "learn new words. you can only ask for what you can imagine\n\n• coyote time\n• hitstop\n• impact frame\n• perceived latency\n• optimistic UI\n• graceful degradation\n• progressive disclosure\n• information scent\n• liveness\n• deadlock freedom\n• linearizability\n• vacuously true",
+        "text": "learn new words. you can only ask for what you can imagine\n\n\u2022 coyote time\n\u2022 hitstop\n\u2022 impact frame\n\u2022 perceived latency\n\u2022 optimistic UI\n\u2022 graceful degradation\n\u2022 progressive disclosure\n\u2022 information scent\n\u2022 liveness\n\u2022 deadlock freedom\n\u2022 linearizability\n\u2022 vacuously true",
+        "rawText": "learn new words. you can only ask for what you can imagine\n\n\u2022 coyote time\n\u2022 hitstop\n\u2022 impact frame\n\u2022 perceived latency\n\u2022 optimistic UI\n\u2022 graceful degradation\n\u2022 progressive disclosure\n\u2022 information scent\n\u2022 liveness\n\u2022 deadlock freedom\n\u2022 linearizability\n\u2022 vacuously true",
         "media": [],
         "quoted": null,
         "replyingTo": null,
@@ -26561,7 +26496,7 @@
       "why": "not-author"
     },
     "2128255283873153398": {
-      "status": "rejected",
+      "status": "pending",
       "at": "2026-12-07T03:51:17.416Z",
       "tweet": {
         "id": "2121673563489140863",
@@ -26583,7 +26518,7 @@
       },
       "contentHash": "a9c31a52cbb5",
       "mediaPending": false,
-      "retries": 4
+      "retries": 0
     },
     "2128268755528712301": {
       "status": "rejected",
@@ -26661,7 +26596,7 @@
       "why": "short"
     },
     "2128593148456898836": {
-      "status": "rejected",
+      "status": "pending",
       "at": "2026-12-10T12:19:36.764Z",
       "tweet": {
         "id": "2128593148456898836",
@@ -26685,7 +26620,7 @@
       "contentHash": "b13f5356af47",
       "mediaPending": false,
       "renderedPending": false,
-      "retries": 4
+      "retries": 0
     },
     "2128594552529506386": {
       "status": "rejected",
@@ -26793,7 +26728,7 @@
       "why": "short"
     },
     "2129302748898484386": {
-      "status": "rejected",
+      "status": "pending",
       "at": "2026-12-10T12:19:37.001Z",
       "tweet": {
         "id": "2129302748898484386",
@@ -26817,7 +26752,7 @@
       "contentHash": "6419ed7aa8ae",
       "mediaPending": false,
       "renderedPending": false,
-      "retries": 4
+      "retries": 0
     },
     "2129303436437164266": {
       "status": "rejected",
@@ -26865,7 +26800,7 @@
       "why": "short"
     },
     "2129382835240710394": {
-      "status": "rejected",
+      "status": "pending",
       "at": "2026-12-10T12:19:37.143Z",
       "tweet": {
         "id": "2129382835240710394",
@@ -26892,7 +26827,7 @@
       "contentHash": "f43d546c1ab8",
       "mediaPending": false,
       "renderedPending": false,
-      "retries": 4
+      "retries": 0
     },
     "2129383034919293293": {
       "status": "rejected",
@@ -27080,7 +27015,7 @@
       "why": "short"
     },
     "2130034239722971458": {
-      "status": "rejected",
+      "status": "pending",
       "at": "2026-12-10T12:19:37.498Z",
       "tweet": {
         "id": "2130034239722971458",
@@ -27107,7 +27042,7 @@
       "contentHash": "fd7376d27d59",
       "mediaPending": false,
       "renderedPending": false,
-      "retries": 4
+      "retries": 0
     },
     "2130036092456018224": {
       "status": "rejected",
@@ -27140,7 +27075,7 @@
       "why": "short"
     },
     "2130046873268334977": {
-      "status": "rejected",
+      "status": "pending",
       "at": "2026-12-10T12:19:37.549Z",
       "tweet": {
         "id": "2130046873268334977",
@@ -27164,7 +27099,7 @@
       "contentHash": "68d707d8f12d",
       "mediaPending": false,
       "renderedPending": false,
-      "retries": 4
+      "retries": 0
     },
     "2130048297712636033": {
       "status": "rejected",
@@ -27478,7 +27413,7 @@
       "why": "short"
     },
     "2130372149483393160": {
-      "status": "rejected",
+      "status": "pending",
       "at": "2026-12-13T05:17:57.389Z",
       "tweet": {
         "id": "2130372149483393160",
@@ -27505,7 +27440,7 @@
       "contentHash": "b93972c3f440",
       "mediaPending": false,
       "renderedPending": false,
-      "retries": 4
+      "retries": 0
     },
     "2130375344829993249": {
       "status": "rejected",
@@ -27627,7 +27562,7 @@
       "why": "short"
     },
     "2130563337302004007": {
-      "status": "rejected",
+      "status": "pending",
       "at": "2026-12-10T12:19:38.146Z",
       "tweet": {
         "id": "2130563337302004007",
@@ -27651,7 +27586,7 @@
       "contentHash": "6f810cb15518",
       "mediaPending": false,
       "renderedPending": false,
-      "retries": 4
+      "retries": 0
     },
     "2130694951734558828": {
       "status": "rejected",
@@ -27664,7 +27599,7 @@
       "why": "not-author"
     },
     "2130720250438230217": {
-      "status": "rejected",
+      "status": "pending",
       "at": "2026-12-11T06:40:57.113Z",
       "tweet": {
         "id": "2130720250438230217",
@@ -27673,8 +27608,8 @@
         "authorName": "lauren",
         "authorAvatar": "https://pbs.twimg.com/profile_images/2093473719830315008/oo09g1Ov_normal.jpg",
         "createdAt": "2026-12-09T17:44:29.000Z",
-        "text": "some of the most interesting software and games are gonna be built by people who’ve never coded in their lives but have built up a lot of taste\n\nalso, delusional goals work!",
-        "rawText": "some of the most interesting software and games are gonna be built by people who’ve never coded in their lives but have built up a lot of taste\n\nalso, delusional goals work!  https://t.co/TqrxwASSfO",
+        "text": "some of the most interesting software and games are gonna be built by people who\u2019ve never coded in their lives but have built up a lot of taste\n\nalso, delusional goals work!",
+        "rawText": "some of the most interesting software and games are gonna be built by people who\u2019ve never coded in their lives but have built up a lot of taste\n\nalso, delusional goals work!  https://t.co/TqrxwASSfO",
         "media": [
           {
             "type": "video",
@@ -27698,7 +27633,7 @@
       "contentHash": "d15ec1ccf87f",
       "mediaPending": false,
       "renderedPending": false,
-      "retries": 4
+      "retries": 0
     },
     "2130746164744204491": {
       "status": "rejected",
@@ -27756,7 +27691,7 @@
       "why": "not-author"
     },
     "2130810986537885779": {
-      "status": "rejected",
+      "status": "pending",
       "at": "2026-12-11T06:41:01.559Z",
       "tweet": {
         "id": "2130810986537885779",
@@ -27786,14 +27721,14 @@
           "views": null
         },
         "rendered": {
-          "text": "## Conversation\n*\ni'm working on a new way to frame how the job of the software engineer is changing/evolving. does this resonate? it's also why i'm creating a new programming language: the language you choose is a form of agent harness\n*   turns out computer science is not dead after all\n*   also like think about how much value to the world the maintainers of Lean have brought to mathematicians who might not know how to code\n*   one real world example Uber built Vibe as an internal forward-deployed engineer to help employees build with AI. Tackling enterprise AI’s challenges: access control, data, ownership, and verification, all while working with any compatible agent. 30k+ apps built. 25k+ users.\n*   1. Disagree with the bottom 2. Anyone can build != anyone can build something useful, valuable or sellable. And not everyone can sell either. 2. Disagree on direction. Wrong way. See chart, (this is kind old & outdated now.) Pushing downward on the stack more towards",
+          "text": "## Conversation\n*\ni'm working on a new way to frame how the job of the software engineer is changing/evolving. does this resonate? it's also why i'm creating a new programming language: the language you choose is a form of agent harness\n*   turns out computer science is not dead after all\n*   also like think about how much value to the world the maintainers of Lean have brought to mathematicians who might not know how to code\n*   one real world example Uber built Vibe as an internal forward-deployed engineer to help employees build with AI. Tackling enterprise AI\u2019s challenges: access control, data, ownership, and verification, all while working with any compatible agent. 30k+ apps built. 25k+ users.\n*   1. Disagree with the bottom 2. Anyone can build != anyone can build something useful, valuable or sellable. And not everyone can sell either. 2. Disagree on direction. Wrong way. See chart, (this is kind old & outdated now.) Pushing downward on the stack more towards",
           "fetchedAt": "2026-12-11T06:41:01.559Z"
         }
       },
       "contentHash": "502cd2548551",
       "mediaPending": false,
       "renderedPending": false,
-      "retries": 4
+      "retries": 0
     },
     "2130814202428194898": {
       "status": "rejected",
@@ -28075,7 +28010,7 @@
       "why": "short"
     },
     "2131783153215766591": {
-      "status": "rejected",
+      "status": "pending",
       "at": "2026-12-15T10:53:56.198Z",
       "tweet": {
         "id": "2131783153215766591",
@@ -28084,8 +28019,8 @@
         "authorName": "lauren",
         "authorAvatar": "https://pbs.twimg.com/profile_images/2093473719830315008/oo09g1Ov_normal.jpg",
         "createdAt": "2026-12-12T16:08:04.000Z",
-        "text": "rageprompt like a super overlord\n\n• spawn a fuckton of agents to megacook 5 different versions of the game in parallel. keep the best and delete the others\n• mass swarm 10,000 headless bots to grief the map until they clip through walls, dupe loot, or crash the server. save",
-        "rawText": "rageprompt like a super overlord\n\n• spawn a fuckton of agents to megacook 5 different versions of the game in parallel. keep the best and delete the others\n• mass swarm 10,000 headless bots to grief the map until they clip through walls, dupe loot, or crash the server. save",
+        "text": "rageprompt like a super overlord\n\n\u2022 spawn a fuckton of agents to megacook 5 different versions of the game in parallel. keep the best and delete the others\n\u2022 mass swarm 10,000 headless bots to grief the map until they clip through walls, dupe loot, or crash the server. save",
+        "rawText": "rageprompt like a super overlord\n\n\u2022 spawn a fuckton of agents to megacook 5 different versions of the game in parallel. keep the best and delete the others\n\u2022 mass swarm 10,000 headless bots to grief the map until they clip through walls, dupe loot, or crash the server. save",
         "media": [],
         "quoted": null,
         "replyingTo": null,
@@ -28099,7 +28034,7 @@
       "contentHash": "31ee2d5f2c96",
       "mediaPending": false,
       "renderedPending": false,
-      "retries": 4
+      "retries": 0
     },
     "2131783551976636550": {
       "status": "rejected",
@@ -28245,7 +28180,7 @@
       "why": "short"
     },
     "2132279889122476512": {
-      "status": "rejected",
+      "status": "pending",
       "at": "2026-12-16T06:40:17.351Z",
       "tweet": {
         "id": "2132279889122476512",
@@ -28269,7 +28204,7 @@
       "contentHash": "177f30c1d61f",
       "mediaPending": false,
       "renderedPending": false,
-      "retries": 4
+      "retries": 0
     },
     "2132280461514924209": {
       "status": "rejected",
@@ -28419,7 +28354,7 @@
       "contentHash": "4a03c9ed4bb4",
       "mediaPending": false,
       "renderedPending": false,
-      "retries": 3
+      "retries": 0
     },
     "2132998622258291142": {
       "status": "rejected",
@@ -28505,7 +28440,7 @@
       "contentHash": "1928b01546f1",
       "mediaPending": false,
       "renderedPending": false,
-      "retries": 2
+      "retries": 0
     },
     "2133099351400702054": {
       "status": "rejected",
@@ -28561,7 +28496,7 @@
         "rawText": "a lot of people dunk on counting PRs and commits, but i think they're missing the point. the goal is not to ship a ton of PRs, but it's a useful informational proxy metric for eng leaders to start conversations with outliers\n\nif someone is outshipping everyone (both in terms of",
         "media": [],
         "quoted": {
-          "text": "Orange is PR velocity at @ShopifyEng. Blue is incidents per 10k PRs.\n\nI’ve spent 35 years in software dreaming of this graph.",
+          "text": "Orange is PR velocity at @ShopifyEng. Blue is incidents per 10k PRs.\n\nI\u2019ve spent 35 years in software dreaming of this graph.",
           "author": "@jmwind"
         },
         "replyingTo": null,
@@ -28575,7 +28510,7 @@
       "contentHash": "b4aa9e002e21",
       "mediaPending": false,
       "renderedPending": false,
-      "retries": 1
+      "retries": 0
     },
     "2133419243115024501": {
       "status": "rejected",

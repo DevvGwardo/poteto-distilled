@@ -1,7 +1,7 @@
 // Step 2: distil the queue of pending posts into data/entries.json.
 // A work queue with a budget, so any backend can chew through the backlog over
 // several days without blowing limits. Rejected posts are never revisited.
-import { readConfig, loadState, saveState, writeJSON, readJSON, getProvider, pool, log } from "./lib.mjs";
+import { readConfig, loadState, saveState, writeJSON, readJSON, getProvider, isProviderError, pool, log } from "./lib.mjs";
 import { distillPost } from "./distill.mjs";
 import { dedupe } from "./dedupe.mjs";
 
@@ -44,11 +44,13 @@ export async function ingest({ limit, force = [], concurrency = 1 } = {}) {
 
   let added = 0,
     processed = 0,
-    failed = 0;
+    failed = 0,
+    providerFailure = null;
   const recent = () => entries.slice(-24).map(({ title, summary }) => ({ title, summary }));
   log(`distilling ${queue.length} posts via ${provider.name} (concurrency ${concurrency})`);
 
   await pool(queue, concurrency, async ([id, rec]) => {
+    if (providerFailure) return;
     const at = new Date().toISOString();
     try {
       const res = await distillPost(rec.tweet, recent());
@@ -91,13 +93,19 @@ export async function ingest({ limit, force = [], concurrency = 1 } = {}) {
       }
     } catch (e) {
       failed++;
-      const quota = /limit|quota|429|exhaust/i.test(e.message);
-      state.scanned[id].retries = quota ? state.scanned[id].retries || 0 : (state.scanned[id].retries || 0) + 1;
-      if (!quota && state.scanned[id].retries > 3) {
-        state.scanned[id].status = "rejected";
-        state.processed[id] = { status: "rejected", at, reason: `error x${state.scanned[id].retries}: ${e.message}` };
+      const providerErr = isProviderError(e);
+      if (providerErr) {
+        providerFailure ||= e;
+        state.scanned[id].status = "pending";
+        log(`  ✗ ${id}: ${e.message.slice(0, 160)} (provider error — left pending, aborting batch)`);
+      } else {
+        state.scanned[id].retries = (state.scanned[id].retries || 0) + 1;
+        if (state.scanned[id].retries > 3) {
+          state.scanned[id].status = "rejected";
+          state.processed[id] = { status: "rejected", at, reason: `error x${state.scanned[id].retries}: ${e.message}` };
+        }
+        log(`  ✗ ${id}: ${e.message.slice(0, 160)}`);
       }
-      log(`  ✗ ${id}: ${e.message.slice(0, 160)}${quota ? " (quota — left pending)" : ""}`);
     }
     saveState(state);
     writeJSON("data/entries.json", entries.sort((a, b) => (a.addedAt < b.addedAt ? -1 : 1)));
@@ -105,15 +113,22 @@ export async function ingest({ limit, force = [], concurrency = 1 } = {}) {
 
   const pending = Object.values(state.scanned).filter((s) => s.status === "pending").length;
   log(`ingest done — ${added} entries added, ${processed} on topic, ${failed} failed, ${pending} still pending (${entries.length} total)`);
-  return { added, processed, failed, pending, total: entries.length };
+  return { added, processed, failed, pending, total: entries.length, providerError: providerFailure ? providerFailure.message : null };
 }
 
 if (process.argv[1]?.endsWith("ingest.mjs")) {
   const limit = process.env.INGEST_LIMIT ? Number(process.env.INGEST_LIMIT) : undefined;
   const force = (process.env.FORCE_IDS || "").split(",").map((s) => s.trim()).filter(Boolean);
   const concurrency = Number(process.env.INGEST_CONCURRENCY || (process.env.AGY_CONCURRENCY || 3));
-  ingest({ limit, force, concurrency }).catch((e) => {
-    console.error(e.message);
-    process.exit(1);
-  });
+  ingest({ limit, force, concurrency })
+    .then((res) => {
+      if (res.providerError && res.processed === 0 && res.added === 0) {
+        console.error(`Aborted due to model provider error: ${res.providerError}`);
+        process.exit(1);
+      }
+    })
+    .catch((e) => {
+      console.error(e.message);
+      process.exit(1);
+    });
 }

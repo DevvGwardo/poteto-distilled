@@ -1,7 +1,7 @@
 // The "engram": ask a model, once per new post, to decide whether the post
 // contains transferable generic-agent-style prompting advice, and if so turn it
 // into one or more atomic prompt entries with a faithful, verbatim prompt.
-import { modelJSON, contentKey } from "./lib.mjs";
+import { modelJSON } from "./lib.mjs";
 
 const SYSTEM = `You are the curator of a public prompt library called "poteto, distilled".
 You receive public posts from @poteto (lauren, who builds Grok Bot / Grok Build at SpaceX AI).
@@ -57,15 +57,19 @@ export async function distillPost(tweet, previous = []) {
     .join("\n");
   const out = await modelJSON(SYSTEM, user);
   if (!out.relevant || !Array.isArray(out.entries)) return { relevant: false, reason: out.reason || "abstained", entries: [] };
+  const verbatimSource = [tweet.text, tweet.quoted?.text, tweet.rendered?.text, mediaNotes].filter(Boolean).join("\n");
   const entries = out.entries
     .filter((e) => e && e.title && e.insight && (e.verbatimPrompt || e.expansion))
-    .map((e) => ({
-      ...e,
-      category: normalizeCategory(e.category),
-      verbatimPrompt: findVerbatim(e.verbatimPrompt, tweet.text),
-      prompted: !!e.verbatimPrompt,
-      tags: Array.isArray(e.tags) ? e.tags : [],
-    }));
+    .map((e) => {
+      const verbatimPrompt = findVerbatim(e.verbatimPrompt, verbatimSource);
+      return {
+        ...e,
+        category: normalizeCategory(e.category),
+        verbatimPrompt,
+        prompted: !!verbatimPrompt,
+        tags: Array.isArray(e.tags) ? e.tags : [],
+      };
+    });
   if (!entries.length) return { relevant: false, reason: "relevant but no prompt-bearing entry", entries: [] };
   return { relevant: true, reason: out.reason || "", entries };
 }
