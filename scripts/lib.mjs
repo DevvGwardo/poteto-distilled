@@ -157,7 +157,28 @@ function extractJSON(text) {
   }
 }
 
+export function parseOpenAICompatibleResponse(raw, { status = 200, contentType = "" } = {}) {
+  let j;
+  try {
+    j = JSON.parse(raw);
+  } catch {
+    const snippet = String(raw || "").replace(/\s+/g, " ").trim().slice(0, 200);
+    throw new Error(`model returned invalid JSON (HTTP ${status}${contentType ? `, ${contentType}` : ""}): ${snippet || "<empty>"}`);
+  }
+  const content = j?.choices?.[0]?.message?.content;
+  if (typeof content !== "string" || !content.trim()) {
+    throw new Error(`model returned empty completion (HTTP ${status})`);
+  }
+  return content;
+}
+
+export function isProviderError(err) {
+  const msg = String(err?.message || err || "");
+  return /limit|quota|exhaust|\b(401|403|404|429|5\d\d)\b|no model provider|missing DISTILL_MODEL|model returned (?:invalid JSON|non-JSON)|model returned empty completion|timed out|fetch failed|ECONNREFUSED|ENOTFOUND|EAI_AGAIN|ETIMEDOUT|Unexpected token/i.test(msg);
+}
+
 async function callOpenAICompatible({ baseURL, apiKey, model, system, user, maxTokens = 4000, temperature = 0.2 }) {
+  if (!model) throw new Error("missing DISTILL_MODEL for openai-compatible provider");
   const res = await fetchWithRetry(`${baseURL.replace(/\/$/, "")}/chat/completions`, {
     method: "POST",
     headers: { "content-type": "application/json", authorization: `Bearer ${apiKey}` },
@@ -173,9 +194,12 @@ async function callOpenAICompatible({ baseURL, apiKey, model, system, user, maxT
     }),
     timeoutMs: 180000,
   });
-  if (!res.ok) throw new Error(`model HTTP ${res.status}: ${(await res.text()).slice(0, 300)}`);
-  const j = await res.json();
-  return j.choices?.[0]?.message?.content || "";
+  const raw = await res.text();
+  if (!res.ok) throw new Error(`model HTTP ${res.status}: ${raw.slice(0, 300)}`);
+  return parseOpenAICompatibleResponse(raw, {
+    status: res.status,
+    contentType: res.headers?.get?.("content-type") || "",
+  });
 }
 
 function run(cmd, args, { input, timeoutMs = 240000 } = {}) {
