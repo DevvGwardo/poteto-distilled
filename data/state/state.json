@@ -1272,6 +1272,11 @@
       "status": "rejected",
       "at": "2026-12-19T17:42:50.295Z",
       "reason": "error x4: Unexpected token 'O', \"OK\r\n\" is not valid JSON"
+    },
+    "2133083144165499115": {
+      "status": "rejected",
+      "at": "2026-12-20T17:50:45.288Z",
+      "reason": "error x4: Unexpected token 'O', \"OK\r\n\" is not valid JSON"
     }
   },
   "scanned": {
@@ -28486,7 +28491,7 @@
       "why": "short"
     },
     "2133083144165499115": {
-      "status": "pending",
+      "status": "rejected",
       "at": "2026-12-17T18:30:04.965Z",
       "tweet": {
         "id": "2133083144165499115",
@@ -28510,7 +28515,7 @@
       "contentHash": "1928b01546f1",
       "mediaPending": false,
       "renderedPending": false,
-      "retries": 3
+      "retries": 4
     },
     "2133099351400702054": {
       "status": "rejected",
@@ -28580,7 +28585,7 @@
       "contentHash": "b4aa9e002e21",
       "mediaPending": false,
       "renderedPending": false,
-      "retries": 2
+      "retries": 3
     },
     "2133419243115024501": {
       "status": "rejected",
@@ -28637,6 +28642,30 @@
     "2133791571313381854": {
       "status": "missing",
       "at": "2026-12-19T17:42:50.214Z"
+    },
+    "2133977208784048207": {
+      "status": "missing",
+      "at": "2026-12-20T17:50:45.154Z"
+    },
+    "2133977929516569068": {
+      "status": "missing",
+      "at": "2026-12-20T17:50:45.168Z"
+    },
+    "2134054287609352525": {
+      "status": "missing",
+      "at": "2026-12-20T17:50:45.178Z"
+    },
+    "2134054998640414777": {
+      "status": "missing",
+      "at": "2026-12-20T17:50:45.176Z"
+    },
+    "2134063598297350455": {
+      "status": "missing",
+      "at": "2026-12-20T17:50:45.184Z"
+    },
+    "2134075869329309985": {
+      "status": "missing",
+      "at": "2026-12-20T17:50:45.189Z"
     }
   }
 }
