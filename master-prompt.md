@@ -1,6 +1,6 @@
 # @poteto: master prompt
 
-> The distilled prompting system of @poteto (https://x.com/poteto) — 32 entries drawn from posts between 2026-05-07 and 2026-12-02, rebuilt daily.
+> The distilled prompting system of @poteto (https://x.com/poteto) — 37 entries drawn from posts between 2026-05-07 and 2026-12-16, rebuilt daily.
 > Paste this as a system prompt, or as the top of a fresh agent session. Every line below is sourced; the source for each entry is linked in the library.
 
 ## Principles
@@ -24,23 +24,26 @@
 
 ## Prompt cheat sheet
 
+- `we need to go way faster. way, way, way, way, way, way faster. impress me. i believe in u big dawg` — Push Aggressively For Speed
+- `mass swarm 10,000 headless bots to grief the map until they clip through walls, dupe loot, or crash the server.` — Adversarial Headless Swarm Stress Test
+- `spawn a fuckton of agents to megacook 5 different versions of the game in parallel. keep the best and delete the others` — Spawn Parallel Variants And Keep The Best
+- `hey @bot read this whole quoted thread and suggest ideas for how you can help me with my work and my life` — Mine Community Threads for Agent Ideas
+- `hi @bot look out for interesting things people are doing with Grok Bot on X and slack me a daily digest at 9am. if there’s anything relevant, pick the coolest ideas and suggest how I can use it to improve my workflow` — Schedule Daily Workflow Improvement Digests
 - `• be empirical • prove empirically` — Sprinkle 'Empirical(ly)' Into Your Prompts
 - `use /create-formal-verification-skill to model these state machines, one skill per subsystem. and use /statechart to visualize my most important user flows` — Model Implicit State Machines Per Subsystem
-- `hey @bot read this whole quoted thread and suggest ideas for how you can help me with my work and my life` — Mine Community Threads for Agent Ideas
 - `make me an engineer bot that uses cloud agents and pstack for coding work. it should make a project to group together related tasks` — Bootstrap an Engineer Bot via Meta-Prompt
-- `hi @bot look out for interesting things people are doing with Grok Bot on X and slack me a daily digest at 9am. if there’s anything relevant, pick the coolest ideas and suggest how I can use it to improve my workflow` — Schedule Daily Workflow Improvement Digests
 - `• make this 100x faster • delete half the codebase without breaking anything • turn every bug we've ever fixed into a property test • find all implicit invariants, formally prove them or find counterexamples` — Write Slightly Delusional High-Ambition Prompts
 - `/bro catch me up on everything since my last message, and if there are any action items for me give me enough context (exec summary) to make a call` — Ask for Decision-Ready Catch-Up Summaries
 - `restate in your own words what you think my goals are and what the problem i'm trying to solve is` — Have the Agent Restate Your Goals
 
 ## Highest-reach prompts
 
+- `spawn a fuckton of agents to megacook 5 different versions of the game in parallel. keep the best and delete the others` _(Dec 12, 2026, 2026-12-12)_
+- `mass swarm 10,000 headless bots to grief the map until they clip through walls, dupe loot, or crash the server.` _(Dec 12, 2026, 2026-12-12)_
+- `we need to go way faster. way, way, way, way, way, way faster. impress me. i believe in u big dawg` _(Dec 9, 2026, 2026-12-09)_
 - `• be empirical • prove empirically` _(Nov 29, 2026, 2026-11-29)_
 - `• make this 100x faster • delete half the codebase without breaking anything • turn every bug we've ever fixed into a property test • find all implicit invariants, formally prove them or find counterexamples` _(Nov 28, 2026, 2026-11-28)_
 - `use /create-formal-verification-skill to model these state machines, one skill per subsystem. and use /statechart to visualize my most important user flows` _(Nov 8, 2026, 2026-11-08)_
-- `/bro catch me up on everything since my last message, and if there are any action items for me give me enough context (exec summary) to make a call` _(Oct 10, 2026, 2026-10-10)_
-- `hey @bot read this whole quoted thread and suggest ideas for how you can help me with my work and my life` _(Oct 10, 2026, 2026-10-10)_
-- `make me an engineer bot that uses cloud agents and pstack for coding work. it should make a project to group together related tasks` _(Oct 9, 2026, 2026-10-09)_
 
 ---
 

@@ -12,7 +12,7 @@
 
 | Public posts read | On topic | Entries | Verbatim prompts | Last update |
 |---:|---:|---:|---:|---|
-| 3,858 | 33 | 32 | 8 | 2026-12-07 |
+| 4,170 | 37 | 37 | 11 | 2026-12-21 |
 
 ## The whole library, as one prompt
 
@@ -27,21 +27,17 @@ Or load it as a Claude Code / OpenCode skill by dropping `POTETO_SKILL.md` into 
 
 ## Highlighted
 
-> • be empirical
-> • prove empirically
+> spawn a fuckton of agents to megacook 5 different versions of the game in parallel. keep the best and delete the others
 >
-> — [Sprinkle 'Empirical(ly)' Into Your Prompts](https://x.com/poteto/status/2127183911050690606)
+> — [Spawn Parallel Variants And Keep The Best](https://x.com/poteto/status/2131783153215766591)
 
-> • make this 100x faster
-> • delete half the codebase without breaking anything
-> • turn every bug we've ever fixed into a property test
-> • find all implicit invariants, formally prove them or find counterexamples
+> mass swarm 10,000 headless bots to grief the map until they clip through walls, dupe loot, or crash the server.
 >
-> — [Write Slightly Delusional High-Ambition Prompts](https://x.com/poteto/status/2126754224843473374)
+> — [Adversarial Headless Swarm Stress Test](https://x.com/poteto/status/2131783153215766591)
 
-> use /create-formal-verification-skill to model these state machines, one skill per subsystem. and use /statechart to visualize my most important user flows
+> we need to go way faster. way, way, way, way, way, way faster. impress me. i believe in u big dawg
 >
-> — [Model Implicit State Machines Per Subsystem](https://x.com/poteto/status/2119521036660314339)
+> — [Push Aggressively For Speed](https://x.com/poteto/status/2130563337302004007)
 
 ## How it stays current
 
@@ -51,7 +47,7 @@ Or load it as a Claude Code / OpenCode skill by dropping `POTETO_SKILL.md` into 
 2. **Distil** — for each new post a model answers one question: *is this actually transferable prompting advice?* Announcements, replies, quips and metrics are rejected and never revisited. Kept posts become entries, duplicates are folded into the entry they repeat.
 3. **Build** — regenerate this README, `master-prompt.md`, `POTETO_SKILL.md` and the site in `dist/`.
 
-Status now: **33** posts on topic · **201** rejected · **1** queued.
+Status now: **37** posts on topic · **213** rejected · **0** queued.
 
 ## Full history
 
@@ -82,8 +78,7 @@ npm test                     # unit tests
 
 | Backend | Set | Notes |
 |---|---|---|
-| GitHub Models | nothing — the workflow's own `GITHUB_TOKEN` with `models: read` | what CI falls back to when no key secret exists (free tier) |
-| OpenRouter | `OPENROUTER_API_KEY`, optional `DISTILL_MODEL` | takes priority when set |
+| OpenRouter | `OPENROUTER_API_KEY`, optional `DISTILL_MODEL` | what CI uses by default |
 | Any OpenAI-compatible API | `DISTILL_BASE_URL`, `DISTILL_API_KEY`, `DISTILL_MODEL` | DeepSeek, Groq, vLLM, a local server… |
 | `agy` CLI (Gemini) | `agy` on `PATH`, optional `AGY_MODEL` | great locally, **not usable in GitHub Actions** — it's a signed-in CLI |
 

@@ -1,5 +1,97 @@
 [
  {
+  "id": "2026-12-16-embrace-slop-for-creative",
+  "title": "Embrace Slop For Creative Entropy",
+  "category": "exploration",
+  "summary": "Borrow speedpainting’s entropy step: let agents generate rough, chaotic drafts first so interesting shapes and directions emerge.",
+  "insight": "Demanding polished, final-quality output on the first prompt locks exploration into predictable, generic results. Treating early agent generations like speedpainting strokes—intentionally loose and high-entropy—lets you spot unexpected ideas worth refining while discarding the rest.",
+  "prompt": null,
+  "expansion": "[distilled] Generate several rough, divergent, high-entropy first drafts without worrying about polish yet so we can inspect what interesting shapes or directions emerge before refining the best one.",
+  "tags": [
+   "exploration",
+   "iteration",
+   "creativity",
+   "drafting"
+  ],
+  "url": "https://x.com/poteto/status/2132991639727849748",
+  "postedAt": "2026-12-16T00:10:10.000Z",
+  "views": null
+ },
+ {
+  "id": "2026-12-12-adversarial-headless-swarm-stress",
+  "title": "Adversarial Headless Swarm Stress Test",
+  "category": "verification",
+  "summary": "Deploy a mass swarm of headless bots to actively try to break your app through edge cases, exploits, and crashes.",
+  "insight": "Happy-path tests rarely catch clipping, state-duplication exploits, race conditions, or server crashes under chaotic input. Prompting an agent to build and run an adversarial headless bot swarm surfaces high-severity failure modes automatically before real users hit them.",
+  "prompt": "mass swarm 10,000 headless bots to grief the map until they clip through walls, dupe loot, or crash the server.",
+  "expansion": null,
+  "tags": [
+   "verification",
+   "adversarial-testing",
+   "stress-test",
+   "bots",
+   "rageprompting"
+  ],
+  "url": "https://x.com/poteto/status/2131783153215766591",
+  "postedAt": "2026-12-12T16:08:04.000Z",
+  "views": null
+ },
+ {
+  "id": "2026-12-12-spawn-parallel-variants-and",
+  "title": "Spawn Parallel Variants And Keep The Best",
+  "category": "delegation",
+  "summary": "Fan out multiple parallel agents to build competing versions of the same feature, keep the winner, and delete the rest.",
+  "insight": "Rather than committing early to a single design and iterating slowly, parallelizing independent agent attempts lets you explore divergent architectures and mechanics simultaneously. Comparing finished artifacts makes selection easy and eliminates sunk-cost attachment to weaker approaches.",
+  "prompt": "spawn a fuckton of agents to megacook 5 different versions of the game in parallel. keep the best and delete the others",
+  "expansion": null,
+  "tags": [
+   "parallel",
+   "multi-agent",
+   "delegation",
+   "exploration",
+   "rageprompting"
+  ],
+  "url": "https://x.com/poteto/status/2131783153215766591",
+  "postedAt": "2026-12-12T16:08:04.000Z",
+  "views": null
+ },
+ {
+  "id": "2026-12-09-push-aggressively-for-speed",
+  "title": "Push Aggressively For Speed",
+  "category": "phrasing",
+  "summary": "Use an emphatic, playful push to break agents out of timid incremental optimizations and aim for step-change speedups.",
+  "insight": "Default coding-agent edits tend to be conservative, yielding small percentage gains when a much faster algorithm or architecture is available. A blunt, high-ambition nudge resets the bar so the agent stops polishing the slow path and searches for fundamentally faster approaches.",
+  "prompt": "we need to go way faster. way, way, way, way, way, way faster. impress me. i believe in u big dawg",
+  "expansion": null,
+  "tags": [
+   "performance",
+   "ambition",
+   "phrasing",
+   "optimization"
+  ],
+  "url": "https://x.com/poteto/status/2130563337302004007",
+  "postedAt": "2026-12-09T07:20:58.000Z",
+  "views": null
+ },
+ {
+  "id": "2026-12-03-prefer-code-over-unstructured",
+  "title": "Prefer Code Over Unstructured Text",
+  "category": "spec",
+  "summary": "Encode invariants in code instead of prose docs, and run evals to verify whether unstructured text actually helps or hurts model performance.",
+  "insight": "Unstructured markdown instructions and sprawling prose comments can degrade agent accuracy by adding noisy or contradictory context. Running evals against your repo docs reveals when text hurts performance; moving rules into types, tests, linters, or explicit code structure makes the contract unambiguous for agents.",
+  "prompt": null,
+  "expansion": "[distilled] Audit the unstructured prose instructions in this codebase, propose which rules can be enforced directly in code, types, or tests instead, and set up an eval to compare model performance with and without the extra text.",
+  "tags": [
+   "context-engineering",
+   "evals",
+   "code-structure",
+   "harness"
+  ],
+  "url": "https://x.com/poteto/status/2128593148456898836",
+  "postedAt": "2026-12-03T20:52:08.000Z",
+  "views": null
+ },
+ {
   "id": "2026-12-02-use-precise-domain-vocabulary",
   "title": "Use Precise Domain Vocabulary in Prompts",
   "category": "phrasing",

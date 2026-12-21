@@ -2,8 +2,8 @@
   "processed": {
     "1348044775887233024": {
       "status": "rejected",
-      "at": "2026-12-13T05:17:57.636Z",
-      "reason": "error x4: Unexpected token 'O', \"OK\r\n\" is not valid JSON"
+      "at": "2026-12-21T14:58:26.870Z",
+      "reason": "Joke about senior engineers saying \"it depends\" with no prompting technique or workflow advice."
     },
     "2051749708826321060": {
       "status": "rejected",
@@ -1210,73 +1210,82 @@
     },
     "2128255283873153398": {
       "status": "rejected",
-      "at": "2026-12-13T05:17:57.656Z",
-      "reason": "error x4: Unexpected token 'O', \"OK\r\n\" is not valid JSON"
+      "at": "2026-12-21T14:58:26.870Z",
+      "reason": "Event talk promotion for AIE talk without concrete prompting guidance."
     },
     "2128593148456898836": {
-      "status": "rejected",
-      "at": "2026-12-13T05:17:57.657Z",
-      "reason": "error x4: Unexpected token 'O', \"OK\r\n\" is not valid JSON"
+      "status": "distilled",
+      "at": "2026-12-21T14:58:26.870Z",
+      "entries": 1,
+      "reason": "Concrete context-engineering habit: replace unstructured text with code and validate with evals."
     },
     "2129302748898484386": {
       "status": "rejected",
-      "at": "2026-12-13T05:17:57.745Z",
-      "reason": "error x4: Unexpected token 'O', \"OK\r\n\" is not valid JSON"
+      "at": "2026-12-21T14:58:26.870Z",
+      "reason": "Product announcement introducing the Samwise bot without a reusable prompt or workflow."
     },
     "2129382835240710394": {
       "status": "rejected",
-      "at": "2026-12-13T05:17:57.759Z",
-      "reason": "error x4: Unexpected token 'O', \"OK\r\n\" is not valid JSON"
+      "at": "2026-12-21T14:58:26.870Z",
+      "reason": "Brief high-level opinion on software factories versus individual excellence, with no actionable prompt."
     },
     "2130034239722971458": {
       "status": "rejected",
-      "at": "2026-12-13T05:17:57.770Z",
-      "reason": "error x4: Unexpected token 'O', \"OK\r\n\" is not valid JSON"
+      "at": "2026-12-21T14:58:26.870Z",
+      "reason": "Product promotion and case metric for multiplayer agents rather than a concrete prompting technique."
     },
     "2130046873268334977": {
       "status": "rejected",
-      "at": "2026-12-13T05:17:57.807Z",
-      "reason": "error x4: Unexpected token 'O', \"OK\r\n\" is not valid JSON"
+      "at": "2026-12-21T14:58:26.870Z",
+      "reason": "Industry terminology commentary about the phrase \"software factory\" with no prompting advice."
     },
     "2130372149483393160": {
       "status": "rejected",
-      "at": "2026-12-16T06:40:17.481Z",
-      "reason": "error x4: Unexpected token 'O', \"OK\r\n\" is not valid JSON"
+      "at": "2026-12-21T14:58:26.870Z",
+      "reason": "Promotional link to a Grok Bot guide without transferable prompting advice in the post itself."
     },
     "2130563337302004007": {
-      "status": "rejected",
-      "at": "2026-12-13T05:17:57.831Z",
-      "reason": "error x4: Unexpected token 'O', \"OK\r\n\" is not valid JSON"
+      "status": "distilled",
+      "at": "2026-12-21T14:58:26.870Z",
+      "entries": 1,
+      "reason": "Concrete verbatim prompt phrasing for pushing agents toward dramatic speed improvements."
     },
     "2130720250438230217": {
       "status": "rejected",
-      "at": "2026-12-14T04:28:36.226Z",
-      "reason": "error x4: Unexpected token 'O', \"OK\r\n\" is not valid JSON"
+      "at": "2026-12-21T14:58:26.870Z",
+      "reason": "Brief observation about taste and delusional goals attached to a video clip, with no new copyable prompt technique."
     },
     "2130810986537885779": {
       "status": "rejected",
-      "at": "2026-12-14T04:28:36.227Z",
-      "reason": "error x4: Unexpected token 'O', \"OK\r\n\" is not valid JSON"
+      "at": "2026-12-21T14:58:26.870Z",
+      "reason": "Teaser and discussion question about creating a new programming language without an actionable prompting pattern."
     },
     "2131783153215766591": {
-      "status": "rejected",
-      "at": "2026-12-17T18:30:05.147Z",
-      "reason": "error x4: Unexpected token 'O', \"OK\r\n\" is not valid JSON"
+      "status": "distilled",
+      "at": "2026-12-21T14:58:26.870Z",
+      "entries": 2,
+      "reason": "Two concrete verbatim rageprompting patterns: parallel variant exploration and adversarial bot-swarm testing."
     },
     "2132279889122476512": {
       "status": "rejected",
-      "at": "2026-12-18T18:13:11.837Z",
-      "reason": "error x4: Unexpected token 'O', \"OK\r\n\" is not valid JSON"
+      "at": "2026-12-21T14:58:26.870Z",
+      "reason": "Brief meta-remark about vocabulary clarity rather than a concrete prompting technique or workflow."
     },
     "2132991639727849748": {
-      "status": "rejected",
-      "at": "2026-12-19T17:42:50.295Z",
-      "reason": "error x4: Unexpected token 'O', \"OK\r\n\" is not valid JSON"
+      "status": "distilled",
+      "at": "2026-12-21T14:58:26.870Z",
+      "entries": 1,
+      "reason": "Named prompting concept (\"embrace the slop\") using high-entropy early drafts to discover emergent ideas."
     },
     "2133083144165499115": {
       "status": "rejected",
-      "at": "2026-12-20T17:50:45.288Z",
-      "reason": "error x4: Unexpected token 'O', \"OK\r\n\" is not valid JSON"
+      "at": "2026-12-21T14:58:26.870Z",
+      "reason": "Short quote commentary about rageprompting without a concrete prompting pattern or phrasing."
+    },
+    "2133398629218210138": {
+      "status": "rejected",
+      "at": "2026-12-21T14:58:26.870Z",
+      "reason": "Engineering leadership opinion about PR/commit counts as proxy metrics, not a reusable agent-prompting technique."
     }
   },
   "scanned": {
@@ -1305,7 +1314,7 @@
       "contentHash": "2eaa4c704811",
       "mediaPending": false,
       "renderedPending": false,
-      "retries": 4
+      "retries": 0
     },
     "2050262260074057780": {
       "status": "rejected",
@@ -26593,7 +26602,7 @@
       },
       "contentHash": "a9c31a52cbb5",
       "mediaPending": false,
-      "retries": 4
+      "retries": 0
     },
     "2128268755528712301": {
       "status": "rejected",
@@ -26671,7 +26680,7 @@
       "why": "short"
     },
     "2128593148456898836": {
-      "status": "rejected",
+      "status": "distilled",
       "at": "2026-12-10T12:19:36.764Z",
       "tweet": {
         "id": "2128593148456898836",
@@ -26695,7 +26704,7 @@
       "contentHash": "b13f5356af47",
       "mediaPending": false,
       "renderedPending": false,
-      "retries": 4
+      "retries": 0
     },
     "2128594552529506386": {
       "status": "rejected",
@@ -26827,7 +26836,7 @@
       "contentHash": "6419ed7aa8ae",
       "mediaPending": false,
       "renderedPending": false,
-      "retries": 4
+      "retries": 0
     },
     "2129303436437164266": {
       "status": "rejected",
@@ -26902,7 +26911,7 @@
       "contentHash": "f43d546c1ab8",
       "mediaPending": false,
       "renderedPending": false,
-      "retries": 4
+      "retries": 0
     },
     "2129383034919293293": {
       "status": "rejected",
@@ -27117,7 +27126,7 @@
       "contentHash": "fd7376d27d59",
       "mediaPending": false,
       "renderedPending": false,
-      "retries": 4
+      "retries": 0
     },
     "2130036092456018224": {
       "status": "rejected",
@@ -27174,7 +27183,7 @@
       "contentHash": "68d707d8f12d",
       "mediaPending": false,
       "renderedPending": false,
-      "retries": 4
+      "retries": 0
     },
     "2130048297712636033": {
       "status": "rejected",
@@ -27515,7 +27524,7 @@
       "contentHash": "b93972c3f440",
       "mediaPending": false,
       "renderedPending": false,
-      "retries": 4
+      "retries": 0
     },
     "2130375344829993249": {
       "status": "rejected",
@@ -27637,7 +27646,7 @@
       "why": "short"
     },
     "2130563337302004007": {
-      "status": "rejected",
+      "status": "distilled",
       "at": "2026-12-10T12:19:38.146Z",
       "tweet": {
         "id": "2130563337302004007",
@@ -27661,7 +27670,7 @@
       "contentHash": "6f810cb15518",
       "mediaPending": false,
       "renderedPending": false,
-      "retries": 4
+      "retries": 0
     },
     "2130694951734558828": {
       "status": "rejected",
@@ -27708,7 +27717,7 @@
       "contentHash": "d15ec1ccf87f",
       "mediaPending": false,
       "renderedPending": false,
-      "retries": 4
+      "retries": 0
     },
     "2130746164744204491": {
       "status": "rejected",
@@ -27803,7 +27812,7 @@
       "contentHash": "502cd2548551",
       "mediaPending": false,
       "renderedPending": false,
-      "retries": 4
+      "retries": 0
     },
     "2130814202428194898": {
       "status": "rejected",
@@ -28085,7 +28094,7 @@
       "why": "short"
     },
     "2131783153215766591": {
-      "status": "rejected",
+      "status": "distilled",
       "at": "2026-12-15T10:53:56.198Z",
       "tweet": {
         "id": "2131783153215766591",
@@ -28109,7 +28118,7 @@
       "contentHash": "31ee2d5f2c96",
       "mediaPending": false,
       "renderedPending": false,
-      "retries": 4
+      "retries": 0
     },
     "2131783551976636550": {
       "status": "rejected",
@@ -28279,7 +28288,7 @@
       "contentHash": "177f30c1d61f",
       "mediaPending": false,
       "renderedPending": false,
-      "retries": 4
+      "retries": 0
     },
     "2132280461514924209": {
       "status": "rejected",
@@ -28405,7 +28414,7 @@
       "why": "short"
     },
     "2132991639727849748": {
-      "status": "rejected",
+      "status": "distilled",
       "at": "2026-12-16T21:51:24.700Z",
       "tweet": {
         "id": "2132991639727849748",
@@ -28429,7 +28438,7 @@
       "contentHash": "4a03c9ed4bb4",
       "mediaPending": false,
       "renderedPending": false,
-      "retries": 4
+      "retries": 0
     },
     "2132998622258291142": {
       "status": "rejected",
@@ -28515,7 +28524,7 @@
       "contentHash": "1928b01546f1",
       "mediaPending": false,
       "renderedPending": false,
-      "retries": 4
+      "retries": 0
     },
     "2133099351400702054": {
       "status": "rejected",
@@ -28558,7 +28567,7 @@
       "why": "short"
     },
     "2133398629218210138": {
-      "status": "pending",
+      "status": "rejected",
       "at": "2026-12-18T18:13:11.692Z",
       "tweet": {
         "id": "2133398629218210138",
@@ -28585,7 +28594,7 @@
       "contentHash": "b4aa9e002e21",
       "mediaPending": false,
       "renderedPending": false,
-      "retries": 3
+      "retries": 0
     },
     "2133419243115024501": {
       "status": "rejected",
