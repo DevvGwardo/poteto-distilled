@@ -36,7 +36,15 @@ export function buildSite({ outDir = "dist" } = {}) {
 
   // Media cleanup: keep only files still referenced.
   const mediaDir = path("assets/source/media");
-  const keep = new Set(entries.flatMap((e) => e.sources.flatMap((s) => (s.media || []).map((m) => m.cached).filter(Boolean))).map((p) => p.split("/").pop()));
+  const pendingMedia = Object.values(state.scanned || {})
+    .filter((s) => s.status === "pending")
+    .flatMap((s) => (s.tweet?.media || []).map((m) => m.cached).filter(Boolean));
+  const keep = new Set(
+    [
+      ...entries.flatMap((e) => e.sources.flatMap((s) => (s.media || []).map((m) => m.cached).filter(Boolean))),
+      ...pendingMedia,
+    ].map((p) => p.split("/").pop()),
+  );
   if (existsSync(mediaDir)) {
     for (const f of readdirSync(mediaDir)) if (!keep.has(f)) rmSync(path("assets/source/media", f), { force: true });
   }
@@ -232,4 +240,8 @@ Force one with \`DISTILL_PROVIDER=openrouter|openai-compatible|agy\`.
 Code is MIT. Quoted prompts and post text belong to their author; they are reproduced for commentary and with attribution.
 `;
   writeFileSync(path("README.md"), md);
+}
+
+if (process.argv[1]?.endsWith("build.mjs")) {
+  buildSite();
 }

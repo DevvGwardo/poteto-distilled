@@ -33,16 +33,22 @@ export function dedupe(entries) {
       continue;
     }
     const near = best && best.sim >= 0.6 ? best.entry.id : null;
-    e._key = key;
-    e.duplicateOf = near || undefined;
-    if (near) e.similarity = Number(best.sim.toFixed(2));
     if (near) {
-      // Same idea restated: fold the extra sources in and drop the variant.
+      // Same idea restated: fold unique extra sources in and drop the variant.
       dropped.push({ id: e.id, into: near, merged: true });
       const target = kept.find((k) => k.id === near);
-      target.sources = [...target.sources, ...e.sources].slice(0, 4);
+      const seen = new Set(target.sources.map((s) => s.url).filter(Boolean));
+      const merged = [...target.sources];
+      for (const s of e.sources) {
+        if (!s.url || !seen.has(s.url)) {
+          if (s.url) seen.add(s.url);
+          merged.push(s);
+        }
+      }
+      target.sources = merged.slice(0, 4);
       continue;
     }
+    e._key = key;
     perPost.set(post, n + 1);
     kept.push(e);
   }
